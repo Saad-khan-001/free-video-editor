@@ -13,6 +13,10 @@
 <meta name="author" content="Free Video Editor">
 <meta name="application-name" content="Free Video Editor">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Static-hosting CSP: no external scripts, fonts, images or network calls.
+     Inline script/style are this single file itself; blob:/data: cover the
+     user's own media, canvas export and the SVG favicon. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://saad-khan-001.github.io/free-video-editor/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Free Video Editor">
@@ -166,7 +170,7 @@ html[data-theme="dark"] #status{color:#2dd4bf}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.45rem 0}
-.chips button{border-radius:999px;font-size:.87rem;min-height:40px}
+.chips button{border-radius:999px;font-size:.87rem;min-height:44px}
 .slider-row{display:grid;grid-template-columns:104px 1fr 50px;gap:.6rem;align-items:center;margin:.1rem 0}
 .slider-row label{margin:0}
 .slider-row output{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;
@@ -180,7 +184,7 @@ html[data-theme="dark"] #status{color:#2dd4bf}
 .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
   background:var(--panel);border:1px solid var(--line);padding:.18rem .5rem;border-radius:999px;color:var(--muted)}
 .item .row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
-.item .row button{min-height:38px;font-size:.85rem}
+.item .row button{min-height:44px;font-size:.85rem}
 .cap-grid{display:grid;grid-template-columns:80px 80px 1fr auto;gap:.45rem;align-items:center}
 .scene{border:1px solid var(--line-soft);border-radius:var(--radius);padding:.8rem;margin:.55rem 0;background:var(--panel-2)}
 .scene h3{margin:0 0 .3rem;font-size:.95rem}
@@ -213,7 +217,7 @@ html[data-theme="light"] .tl-playhead{background:var(--ink)}
   border-top:7px solid #fff}
 html[data-theme="light"] .tl-playhead::before{border-top-color:var(--ink)}
 .tl-bottom{display:flex;align-items:center;gap:.5rem;margin-top:4px}
-.tl-bottom button{min-height:36px;font-size:.83rem;padding:.35rem .7rem}
+.tl-bottom button{min-height:44px;font-size:.83rem;padding:.35rem .7rem}
 .tl-bottom #seek{flex:1}
 
 /* ---------- below the editor (SEO / help) ---------- */
@@ -226,8 +230,16 @@ html[data-theme="light"] .tl-playhead::before{border-top-color:var(--ink)}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin:.9rem 0 .2rem}
 .tools a{display:flex;flex-direction:column;gap:.3rem;border:1px solid var(--line-soft);
   background:var(--panel-2);border-radius:var(--radius);color:var(--ink);
-  text-decoration:none;padding:.95rem}
+  text-decoration:none;padding:.95rem;position:relative;min-height:132px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tools a:hover{border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow)}
+.tools a:active{background:var(--accent-soft);border-color:var(--accent)}
+.tools a.selected{border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent)}
+.tools a.selected::after{content:"Open in editor";position:absolute;top:.7rem;right:.7rem;
+  background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;
+  padding:.22rem .55rem;border-radius:999px}
+.tools a.selected .open::before{content:"\2713 "}
 .tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);
   font-weight:700;font-size:.78rem}
 .tools h3{margin:0;font-size:.98rem}
@@ -242,7 +254,7 @@ html[data-theme="dark"] .tools .open{color:#b3a1ff}
 .step p{margin:0;color:var(--muted);font-size:.9rem}
 details{border:1px solid var(--line-soft);border-radius:var(--radius);
   padding:.75rem .95rem;margin:.55rem 0;background:var(--panel-2)}
-summary{cursor:pointer;font-weight:650;min-height:38px;display:flex;align-items:center}
+summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}
 details p,details li{font-size:.92rem;line-height:1.6;color:var(--muted)}
 details b{color:var(--ink)}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:var(--ink);
@@ -251,8 +263,19 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:var
 footer{max-width:1120px;margin:0 auto;padding:20px 16px 30px;color:var(--muted);
   font-size:.9rem;line-height:1.6}
 footer nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.6rem 0}
-footer nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:.3rem 0}
+footer nav a{color:var(--muted);text-decoration:none;font-weight:600;
+  padding:.55rem 0;display:inline-flex;align-items:center;min-height:44px}
 footer nav a:hover{color:var(--ink)}
+/* keep scroll targets clear of the sticky top bar */
+.editor-shell,.settings,.below section[id]{scroll-margin-top:66px}
+/* confirmation toast when a tool card/link opens a tool */
+#toolToast{position:fixed;left:50%;z-index:80;pointer-events:none;
+  bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);
+  transform:translate(-50%,16px);opacity:0;transition:opacity .22s ease,transform .22s ease;
+  background:var(--ink);color:var(--panel);font-weight:650;font-size:.92rem;text-align:center;
+  padding:.7rem 1.1rem;border-radius:999px;box-shadow:0 12px 32px rgba(20,22,34,.35);
+  width:max-content;max-width:calc(100vw - 32px)}
+#toolToast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- mobile: preview, timeline, tool chips, settings ---------- */
 @media(max-width:920px){
@@ -477,7 +500,7 @@ footer nav a:hover{color:var(--ink)}
       <div class="cap-grid">
         <input type="number" id="newCapStart" min="0" step="0.1" value="0" aria-label="Caption start seconds">
         <input type="number" id="newCapEnd" min="0" step="0.1" value="2" aria-label="Caption end seconds">
-        <input type="text" id="newCapText" placeholder="Caption text…" aria-label="Caption text">
+        <input type="text" id="newCapText" maxlength="220" placeholder="Caption text…" aria-label="Caption text">
         <button type="button" class="primary" id="addCapBtn">Add</button>
       </div>
       <div class="chips">
@@ -512,7 +535,7 @@ footer nav a:hover{color:var(--ink)}
 
       <h2>Voiceover (browser voice)</h2>
       <label for="ttsText">Voiceover script</label>
-      <textarea id="ttsText" placeholder="Type what the voice should say…">Welcome to my video. Today we learn something new.</textarea>
+      <textarea id="ttsText" maxlength="1200" placeholder="Type what the voice should say…">Welcome to my video. Today we learn something new.</textarea>
       <div class="grid2">
         <div><label for="ttsVoice">Voice</label><select id="ttsVoice"></select></div>
         <div><label for="ttsLang">Language filter</label>
@@ -569,7 +592,7 @@ footer nav a:hover{color:var(--ink)}
     <div class="panel" id="panel-story">
       <h2>Script → storyboard + captions</h2>
       <label for="scriptText">Your script (one sentence per scene works best)</label>
-      <textarea id="scriptText" style="min-height:130px" placeholder="Hook sentence. Second point. Example. Call to action.">Stop scrolling, this trick saves you one hour every day. First, open the free editor and add your clip. Then tap auto-cut and watch the silences disappear. Add captions so people can watch without sound. Export, post, and tell me your result in the comments.</textarea>
+      <textarea id="scriptText" maxlength="20000" style="min-height:130px" placeholder="Hook sentence. Second point. Example. Call to action.">Stop scrolling, this trick saves you one hour every day. First, open the free editor and add your clip. Then tap auto-cut and watch the silences disappear. Add captions so people can watch without sound. Export, post, and tell me your result in the comments.</textarea>
       <div class="chips">
         <button type="button" class="primary" id="storyBtn">Make storyboard</button>
         <button type="button" id="scriptCaptionsBtn">Make captions from script</button>
@@ -606,7 +629,7 @@ footer nav a:hover{color:var(--ink)}
         <div><label for="exportQuality">Quality</label>
           <select id="exportQuality"><option value="2500000">Smaller file</option>
           <option value="6000000" selected>Balanced</option><option value="12000000">High quality</option></select></div>
-        <div><label for="exportName">File name</label><input type="text" id="exportName" value="my-video"></div>
+        <div><label for="exportName">File name</label><input type="text" id="exportName" maxlength="60" value="my-video"></div>
       </div>
       <div class="note" id="exportInfo">Checking what this browser can export…</div>
       <p class="small">Export records in real time, so a 30-second clip takes about 30 seconds. Keep this tab open and visible while it records. Trim, auto-cut skips, titles, burned captions, colour, zoom, B-roll and cleaned audio are included.</p>
@@ -828,6 +851,7 @@ Cross-Origin-Opener-Policy: same-origin</pre>
   music and stock clips you use, and for checking exports before publishing.</p>
 </footer>
 
+<div id="toolToast" aria-hidden="true"></div>
 <input type="file" id="fileInput" class="hidden" multiple accept="video/*,audio/*,image/*">
 <input type="file" id="srtInput" class="hidden" accept=".srt,text/plain">
 <input type="file" id="projectInput" class="hidden" accept=".json,application/json">
@@ -886,7 +910,19 @@ function isPlaying(){var md=mode();
   return state.playing}
 function safeName(name,fallback){
   var n=String(name||"").replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-").replace(/\s+/g," ").trim();
-  n=n.replace(/^\.+/, ""); if(!n)n=fallback||"file"; return n.slice(0,90)}
+  n=n.replace(/^\.+/, "").replace(/[. ]+$/,"");
+  if(!n)n=fallback||"file";
+  if(/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(n))n="_"+n;
+  return n.slice(0,90)}
+function exportBase(){
+  var n=safeName($("exportName").value,"my-video")
+    .replace(/\.(mp4|webm|mov|srt|json|txt|png)$/i,"").replace(/[. ]+$/,"");
+  return n||"my-video"}
+/* CSV cell: quote, and neutralise spreadsheet formula injection
+   (a name/tag starting with = + - @ must stay plain text in Excel). */
+function csvCell(v){var t=String(v==null?"":v);
+  if(/^[=+\-@\t\r|%]/.test(t))t="'"+t;
+  return '"'+t.replace(/"/g,'""')+'"'}
 function el(tag,cls,text){var e=document.createElement(tag);
   if(cls)e.className=cls; if(text!=null)e.textContent=text; return e}
 function clearNode(n){while(n.firstChild)n.removeChild(n.firstChild)}
@@ -911,16 +947,85 @@ var TOOLS=[
 ];
 function showTab(name){
   document.querySelectorAll(".tabs button").forEach(function(b){
-    b.classList.toggle("on",b.dataset.tab===name)});
+    var on=b.dataset.tab===name;
+    b.classList.toggle("on",on);
+    if(on)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
   document.querySelectorAll(".panel").forEach(function(p){
     p.classList.toggle("active",p.id==="panel-"+name)});
 }
+/* Canonical deep-link slug for each editor tab, so the rail, the tool
+   cards and the URL hash always agree about which tool is open. */
+var TAB_SLUG={edit:"video-editor",autocut:"auto-cut",captions:"captions",
+  text:"motion-titles",audio:"audio-cleanup",effects:"video-effects",
+  colour:"colour-grading",resize:"video-resize",broll:"b-roll-finder",
+  story:"storyboard",files:"media-organizer",templates:"templates",export:"export"};
+var currentToolSlug=null,toastTimer=null,suppressHashChange=false;
+function toolBySlug(slug){return TOOLS.filter(function(t){return t[4]===slug})[0]||null}
+function toolLabel(tool){
+  var h=document.querySelector('#toolGrid a[href="#/tool/'+tool[4]+'"] h3');
+  return h?h.textContent.trim():tool[1]}
+function showToast(msg){var t=$("toolToast");if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show")},3600)}
+function markSelectedTool(slug){
+  document.querySelectorAll("#toolGrid a").forEach(function(a){
+    var on=!!slug&&a.getAttribute("href")==="#/tool/"+slug;
+    a.classList.toggle("selected",on);
+    if(on)a.setAttribute("aria-current","true");
+    else a.removeAttribute("aria-current")})}
+function setToolHash(slug){
+  var target="#/tool/"+slug;
+  if(window.location.hash===target)return;
+  try{history.pushState(null,"",target)}
+  catch(e){suppressHashChange=true;window.location.hash=target}}
+function scrollToEditor(instant){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Desktop: the whole editor. Mobile: the settings panel, where the
+     opened tool's controls are — scrolling only to the preview would
+     again look like the tap did nothing. */
+  var target=window.innerWidth<=920?document.querySelector(".settings"):$("editor");
+  if(!target)return;
+  requestAnimationFrame(function(){
+    target.scrollIntoView({behavior:(instant||reduce)?"auto":"smooth",block:"start"})})}
+function openTool(slug,opts){
+  opts=opts||{};
+  var tool=toolBySlug(slug);if(!tool)return false;
+  currentToolSlug=slug;
+  showTab(tool[3]);
+  var label=toolLabel(tool);
+  $("toolTitle").textContent=label;
+  $("toolDesc").textContent=tool[5];
+  document.title=tool[1]+" Free Online \u2014 No Watermark | Free Video Editor";
+  setMetaDesc(tool[5]);
+  markSelectedTool(slug);
+  if(opts.updateHash!==false)setToolHash(slug);
+  if(opts.scroll)scrollToEditor(opts.instant);
+  if(opts.announce!==false){
+    showToast("\u2713 "+label+" opened");
+    status(label+" opened. Its settings are ready in the editor.")}
+  return true}
+function syncTabRoute(tab){
+  var slug=TAB_SLUG[tab];if(!slug)return;
+  currentToolSlug=slug;markSelectedTool(slug);setToolHash(slug)}
 document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click",function(){showTab(b.dataset.tab);
     if(b.dataset.title){$("toolTitle").textContent=b.dataset.title;
       $("toolDesc").textContent=b.dataset.desc||""}
-    if(window.innerWidth<=920)document.querySelector(".settings")
-      .scrollIntoView({behavior:"smooth",block:"start"})})});
+    syncTabRoute(b.dataset.tab);
+    if(window.innerWidth<=920)scrollToEditor()})});
+/* Every #/tool/... link — tool cards, how-to steps, FAQ and footer —
+   opens that tool in the editor and scrolls to it. Intercepting the
+   click (instead of only listening for hashchange) also makes tapping
+   the already-selected card work, when the hash would not change. */
+document.addEventListener("click",function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target;
+  while(a&&!(a.tagName==="A"&&a.getAttribute&&
+    (a.getAttribute("href")||"").indexOf("#/tool/")===0))a=a.parentNode;
+  if(!a)return;
+  e.preventDefault();
+  openTool(a.getAttribute("href").slice(7),{scroll:true,announce:true})});
 /* ---------- theme (light editor default, dark on tap; not stored) ---------- */
 $("themeBtn").addEventListener("click",function(){
   var light=document.documentElement.getAttribute("data-theme")!=="light";
@@ -940,23 +1045,30 @@ $("themeBtn").addEventListener("click",function(){
     g.appendChild(a)})})();
 function setMetaDesc(text){var m=document.querySelector('meta[name="description"]');
   if(m)m.setAttribute("content",text)}
-function applyRoute(){
+function applyRoute(opts){
+  opts=opts||{};
   var hash=window.location.hash||"";
   var m=hash.match(/^#\/tool\/([a-z0-9-]+)$/);
-  if(m){var tool=TOOLS.filter(function(t){return t[4]===m[1]})[0];
-    if(tool){showTab(tool[3]);
-      $("toolTitle").textContent=tool[1]+" — free, no watermark";
-      $("toolDesc").textContent=tool[5];
-      document.title=tool[1]+" Free Online \u2014 No Watermark | Free Video Editor";
-      setMetaDesc(tool[5]);
-      return}}
+  if(m){
+    if(openTool(m[1],{scroll:!!opts.scroll,instant:!!opts.instant,
+      announce:!!opts.announce,updateHash:false}))return;
+    /* Unknown tool slug: fall through to the plain editor below. */
+  }else if(hash&&hash.indexOf("#/")!==0){
+    /* Plain in-page anchor (#tools, #faq): let the browser scroll
+       there and leave the currently open tool untouched. */
+    return;
+  }
+  currentToolSlug=null;
   showTab("edit");
+  markSelectedTool(null);
   $("toolTitle").textContent="Edit";
   $("toolDesc").textContent="Trim the start and end, change speed, then export. Drag the purple handles on the timeline below.";
   document.title="Free Video Editor Online \u2014 No Watermark, Auto-Cut & Captions";
   setMetaDesc("Edit video free online with no watermark and no sign-up: auto-cut silences, captions & SRT subtitles, resize for Reels, Shorts and YouTube, colour grading, storyboard and export. Files stay on your device.");
 }
-window.addEventListener("hashchange",applyRoute);
+window.addEventListener("hashchange",function(){
+  if(suppressHashChange){suppressHashChange=false;return}
+  applyRoute({scroll:true,announce:true})});
 
 /* ---------- grade sliders ---------- */
 (function buildGrade(){var box=$("gradeSliders");
@@ -1252,28 +1364,37 @@ function kindOf(file){if(file.type.indexOf("video/")===0)return"video";
   if(file.type.indexOf("audio/")===0)return"audio";
   if(file.type.indexOf("image/")===0)return"image";return null}
 function probeMedia(m){return new Promise(function(resolve){
+  function checkDims(){if(m.w>12000||m.h>12000||m.w*m.h>100000000)
+    m.error="That file is "+m.w+"×"+m.h+" — too large for safe browser editing. Resize it smaller first."}
   if(m.kind==="image"){var img=new Image();m.img=img;
-    img.onload=function(){m.w=img.naturalWidth;m.h=img.naturalHeight;m.duration=5;resolve()};
+    img.onload=function(){m.w=img.naturalWidth;m.h=img.naturalHeight;m.duration=5;
+      checkDims();resolve()};
     img.onerror=function(){m.error="Image could not be read.";resolve()};
     img.src=m.url;return}
   var v=document.createElement(m.kind);v.preload="metadata";v.src=m.url;
   v.onloadedmetadata=function(){m.duration=isFinite(v.duration)?v.duration:0;
-    m.w=v.videoWidth||0;m.h=v.videoHeight||0;resolve()};
-  v.onerror=function(){m.error="This codec may not play in this browser. Try MP4 (H.264) or WebM.";resolve()};
+    m.w=v.videoWidth||0;m.h=v.videoHeight||0;checkDims();
+    v.removeAttribute("src");resolve()};
+  v.onerror=function(){m.error="This codec may not play in this browser. Try MP4 (H.264) or WebM.";
+    v.removeAttribute("src");resolve()};
   setTimeout(resolve,6000)})}
 function addFiles(fileList){
   var files=Array.prototype.slice.call(fileList||[]);
   if(!files.length)return;
-  var added=[];
+  var added=[],skipped=[];
+  if(files.length>30){skipped.push((files.length-30)+" extra file(s) over the 30-at-a-time limit");
+    files=files.slice(0,30)}
   files.forEach(function(file){
+    if(state.media.length>=60){skipped.push("“"+file.name+"” (60-file project limit)");return}
     var kind=kindOf(file);
-    if(!kind){status("Skipped “"+file.name+"” — only video, audio and image files are accepted.");return}
-    if(file.size===0){status("Skipped “"+file.name+"” — the file is empty.");return}
-    if(file.size>MAX_FILE){status("Skipped “"+file.name+"” — over the 500 MB safety limit for browser memory.");return}
+    if(!kind){skipped.push("“"+file.name+"” (only video, audio and image files are accepted)");return}
+    if(file.size===0){skipped.push("“"+file.name+"” (empty file)");return}
+    if(file.size>MAX_FILE){skipped.push("“"+file.name+"” (over the 500 MB safety limit)");return}
     var m={id:state.uid++,file:file,url:URL.createObjectURL(file),kind:kind,
       name:safeName(file.name,"media"),tags:"",duration:0,w:0,h:0,error:""};
     state.media.push(m);added.push(m)});
-  if(!added.length){renderMedia();return}
+  if(!added.length){renderMedia();
+    if(skipped.length)status("Skipped "+skipped.join("; ")+".");return}
   status("Loading "+added.length+" file(s)…");
   Promise.all(added.map(probeMedia)).then(function(){
     var firstVideo=added.filter(function(m){return m.kind==="video"&&!m.error})[0];
@@ -1284,8 +1405,9 @@ function addFiles(fileList){
     if(brollCandidate&&!state.brollId)setBroll(brollCandidate.id,true);
     renderMedia();refreshBrollSelect();
     var bad=added.filter(function(m){return m.error});
-    status(bad.length?("Added, but: "+bad[0].error):
-      ("Ready. "+added.length+" file(s) added — nothing was uploaded."));
+    status((bad.length?("Added, but: "+bad[0].error):
+      ("Ready. "+added.length+" file(s) added — nothing was uploaded."))+
+      (skipped.length?" Skipped "+skipped.join("; ")+".":""));
   })}
 function setMain(id,quiet){var m=state.media.filter(function(x){return x.id===id})[0];
   if(!m)return;pauseAll();state.demo=false;state.mainId=id;state.removed=[];
@@ -1310,6 +1432,11 @@ function refreshBrollSelect(){var sel=$("brollSelect");clearNode(sel);
   sel.value=state.brollId||""}
 $("brollSelect").addEventListener("change",function(){
   setBroll(this.value?+this.value:null)});
+["brollStart","brollEnd"].forEach(function(id){
+  $(id).addEventListener("change",function(){
+    var s=Math.max(0,+$("brollStart").value||0),e=+$("brollEnd").value||0;
+    if(e<=s){$("brollEnd").value=(s+3).toFixed(1);
+      status("B-roll end must be after its start — set to "+(s+3).toFixed(1)+"s.")}})});
 function renderMedia(){var box=$("mediaList");clearNode(box);
   if(!state.media.length){box.appendChild(el("p","small",
     "No files yet. Add a video, audio or images — rename them, tag them, set the main clip and B-roll here."));return}
@@ -1349,9 +1476,10 @@ function removeMedia(id){var idx=-1;
   if(idx<0)return;var m=state.media[idx];
   URL.revokeObjectURL(m.url);state.media.splice(idx,1);
   if(state.mainId===id){state.mainId=null;state.demo=true;state.duration=10;
-    pauseAll();setTrim(0,10,true);setTime(0);
+    pauseAll();videoEl.removeAttribute("src");audioEl.removeAttribute("src");
+    setTrim(0,10,true);setTime(0);
     $("sourceLabel").textContent="Demo scene — upload your video to replace it."}
-  if(state.brollId===id)state.brollId=null;
+  if(state.brollId===id){state.brollId=null;brollVideoEl.removeAttribute("src")}
   renderMedia();refreshBrollSelect();updateUploadCard();status("Removed "+m.name)}
 $("sortFiles").addEventListener("change",function(){var v=this.value;
   if(v==="name")state.media.sort(function(a,b){return a.name.localeCompare(b.name)});
@@ -1359,11 +1487,10 @@ $("sortFiles").addEventListener("change",function(){var v=this.value;
   if(v==="size")state.media.sort(function(a,b){return b.file.size-a.file.size});
   renderMedia()});
 $("manifestBtn").addEventListener("click",function(){
-  function csv(s){return '"'+String(s).replace(/"/g,'""')+'"'}
   var rows=[["name","type","size_mb","duration_sec","width","height","tags","role"].join(",")];
-  state.media.forEach(function(m){rows.push([csv(m.name),m.kind,
+  state.media.forEach(function(m){rows.push([csvCell(m.name),m.kind,
     (m.file.size/1048576).toFixed(2),(m.duration||0).toFixed(1),m.w||"",m.h||"",
-    csv(m.tags),m.id===state.mainId?"main":(m.id===state.brollId?"broll":"")].join(","))});
+    csvCell(m.tags),m.id===state.mainId?"main":(m.id===state.brollId?"broll":"")].join(","))});
   downloadText(rows.join("\n"),"media-list.csv","text/csv");status("Media list downloaded.")});
 $("demoBtn").addEventListener("click",function(){pauseAll();state.demo=true;
   state.duration=10;setTrim(0,10,true);setTime(0);
@@ -1378,7 +1505,8 @@ function updateUploadCard(){$("uploadCard").classList.toggle("hidden",!state.dem
     return clamp((e.clientX-r.left)/Math.max(1,r.width),0,1)*(state.duration||0)}
   track.addEventListener("pointerdown",function(e){
     drag=(e.target.id==="tlStart")?"start":(e.target.id==="tlEnd")?"end":"seek";
-    track.setPointerCapture(e.pointerId);move(e)});
+    try{track.setPointerCapture(e.pointerId)}catch(err){}
+    move(e)});
   track.addEventListener("pointermove",function(e){if(drag)move(e)});
   track.addEventListener("pointerup",function(){drag=null});
   track.addEventListener("pointercancel",function(){drag=null});
@@ -1394,6 +1522,10 @@ var stage=$("stage");
 ["dragleave","drop"].forEach(function(ev){stage.addEventListener(ev,function(e){
   e.preventDefault();stage.classList.remove("dragover")})});
 stage.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
+/* A drop that misses the preview must never replace this page with the
+   file (that would lose the whole edit). */
+["dragover","drop"].forEach(function(ev){
+  window.addEventListener(ev,function(e){e.preventDefault()})});
 
 /* ---------- captions ---------- */
 function sortCaptions(){state.captions.sort(function(a,b){return a.start-b.start})}
@@ -1429,9 +1561,10 @@ $("capClear").addEventListener("click",function(){state.captions=[];renderCaptio
   status("Captions cleared.")});
 function srtText(){sortCaptions();
   return state.captions.map(function(c,i){
-    return (i+1)+"\n"+fmtSRT(c.start)+" --> "+fmtSRT(c.end)+"\n"+c.text+"\n"}).join("\n")}
+    return (i+1)+"\n"+fmtSRT(c.start)+" --> "+fmtSRT(c.end)+"\n"+
+      String(c.text).replace(/\s*[\r\n]+\s*/g," ")+"\n"}).join("\n")}
 function downloadSRT(){if(!state.captions.length){status("No captions to export yet.");return}
-  downloadText(srtText(),safeName($("exportName").value,"my-video")+".srt","text/plain");
+  downloadText(srtText(),exportBase()+".srt","text/plain");
   status("SRT subtitles downloaded. Upload them with your video on YouTube.")}
 $("srtDownload").addEventListener("click",downloadSRT);
 $("expSrtBtn").addEventListener("click",downloadSRT);
@@ -1440,8 +1573,9 @@ $("srtInput").addEventListener("change",function(){
   var f=$("srtInput").files[0];$("srtInput").value="";if(!f)return;
   if(f.size>1024*1024){status("SRT file is over the 1 MB safety limit.");return}
   f.text().then(function(txt){
-    function parseT(s){var p=s.trim().split(/[:,]/).map(Number);
-      return (p[0]||0)*3600+(p[1]||0)*60+(p[2]||0)+(p[3]||0)/1000}
+    function parseT(s){var p=String(s||"").trim().split(/[:,]/).map(Number);
+      var t=(p[0]||0)*3600+(p[1]||0)*60+(p[2]||0)+(p[3]||0)/1000;
+      return isFinite(t)?clamp(t,0,86400):0}
     var blocks=txt.replace(/\r/g,"").split(/\n\n+/),out=[];
     blocks.forEach(function(b){var lines=b.split("\n").filter(Boolean);
       var ti=lines.findIndex(function(l){return l.indexOf("-->")>0});
@@ -1450,7 +1584,8 @@ $("srtInput").addEventListener("change",function(){
       if(text&&out.length<2000)out.push({start:parseT(parts[0]),
         end:Math.max(parseT(parts[0])+0.1,parseT(parts[1])),text:text})});
     if(!out.length){status("No valid captions found in that SRT file.");return}
-    state.captions=out;renderCaptions();status(out.length+" captions imported.")});
+    state.captions=out;renderCaptions();status(out.length+" captions imported.")})
+  .catch(function(){status("Could not read that SRT file.")});
 });
 
 /* dictation (only on user tap) */
@@ -1497,6 +1632,19 @@ function connectSource(elm,key){
     sourcesMade[key]=true}catch(e){}}
 videoEl.addEventListener("play",function(){connectSource(videoEl,"video")});
 audioEl.addEventListener("play",function(){connectSource(audioEl,"audio")});
+[[videoEl,"video"],[audioEl,"audio"]].forEach(function(pair){
+  var elm=pair[0],kind=pair[1];
+  function onMeta(){if(mode()!==kind||state.exporting)return;
+    var d=elm.duration;
+    if(isFinite(d)&&d>0&&Math.abs(d-state.duration)>0.05){
+      var wasFull=state.trimEnd>=state.duration-0.05;
+      state.duration=d;
+      if(wasFull)setTrim(state.trimStart,d,true);else syncSeek()}}
+  elm.addEventListener("loadedmetadata",onMeta);
+  elm.addEventListener("durationchange",onMeta);
+  elm.addEventListener("error",function(){
+    if(mode()===kind&&elm.getAttribute("src"))
+      status("This file could not be played in this browser. Try MP4 (H.264) or WebM.")})});
 function applyAudioSettings(){if(!masterGain)return;
   masterGain.gain.value=$("muteAudio").checked?0:(+$("volume").value||0);
   if(state._comp)state._comp.ratio.value=$("compressOn").checked?4:1}
@@ -1524,13 +1672,14 @@ $("detectSilenceBtn").addEventListener("click",function(){
   if(m.file.size>200*1024*1024){
     status("This file is over 200 MB — silence scan skipped to protect memory. Trim first, then scan a shorter clip.");return}
   var btn=this;btn.disabled=true;btn.textContent="Scanning…";
+  var ctx2=null;
   m.file.arrayBuffer().then(function(buf){
-    var AC=window.OfflineAudioContext||window.AudioContext;
-    var ctx2=new (window.AudioContext||window.webkitAudioContext)();
+    ctx2=new (window.AudioContext||window.webkitAudioContext)();
     return ctx2.decodeAudioData(buf).then(function(audio){
       var ch=audio.getChannelData(0),sr=audio.sampleRate;
-      var win=Math.floor(sr*0.05),threshold=Math.pow(10,(+$("silenceDb").value)/20);
-      var minLen=+$("silenceMin").value||0.7,removed=[],runStart=null;
+      var db=clamp(+$("silenceDb").value||-38,-70,-15);
+      var win=Math.floor(sr*0.05),threshold=Math.pow(10,db/20);
+      var minLen=clamp(+$("silenceMin").value||0.7,0.2,5),removed=[],runStart=null;
       for(var i=0;i<ch.length;i+=win){
         var sum=0,n=0;
         for(var j=i;j<Math.min(i+win,ch.length);j+=8){sum+=ch[j]*ch[j];n++}
@@ -1556,13 +1705,13 @@ $("detectSilenceBtn").addEventListener("click",function(){
         box.appendChild(ul);
         box.appendChild(el("div",null,"Preview and export now skip these parts. Untick “Skip silent parts” to keep them."))}
       status("Silence scan done: "+state.removed.length+" gap(s).");
-      if(ctx2.close)ctx2.close();
     });
   }).catch(function(){
     $("silenceResult").textContent=
       "This browser could not decode that file's audio for scanning (common with some phone codecs). The clip can still be trimmed by hand. MP4 with AAC audio usually scans well.";
     status("Silence scan not possible for this file in this browser.");
-  }).then(function(){btn.disabled=false;btn.textContent="Find silences"})});
+  }).then(function(){btn.disabled=false;btn.textContent="Find silences";
+    if(ctx2&&ctx2.close)ctx2.close()})});
 $("clearCutsBtn").addEventListener("click",function(){state.removed=[];
   $("silenceResult").textContent="Cuts cleared. The full clip will play and export.";
   status("Auto-cuts cleared.")});
@@ -1613,8 +1762,12 @@ $("brollSuggestBtn").addEventListener("click",function(){
   words.forEach(function(w){[w+" stock video",w+" close up",w+" lifestyle"].forEach(function(phrase){
     var b=el("button",null,phrase);b.type="button";
     b.addEventListener("click",function(){
-      if(navigator.clipboard)navigator.clipboard.writeText(phrase);
-      status("Copied: "+phrase)});chips.appendChild(b)})});
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(phrase).then(
+          function(){status("Copied: "+phrase)},
+          function(){status("Copy this search phrase: "+phrase)});
+      else status("Copy this search phrase: "+phrase)});
+    chips.appendChild(b)})});
   box.appendChild(chips)});
 
 /* ---------- storyboard ---------- */
@@ -1653,7 +1806,7 @@ function storyboardText(){if(!state.storyScenes.length)buildStoryboard();
     "\n"+s.visual+"\nOn-screen: "+s.onScreen}).join("\n\n")}
 function downloadStoryboard(){var txt=storyboardText();
   if(!txt){status("Make a storyboard first.");return}
-  downloadText(txt,safeName($("exportName").value,"my-video")+"-storyboard.txt");
+  downloadText(txt,exportBase()+"-storyboard.txt");
   status("Storyboard downloaded.")}
 $("storyDownloadBtn").addEventListener("click",downloadStoryboard);
 $("expStoryBtn").addEventListener("click",downloadStoryboard);
@@ -1689,14 +1842,25 @@ function refreshExportInfo(){var picked=pickMime();
 $("exportTopBtn").addEventListener("click",function(){showTab("export");
   $("toolTitle").textContent="Export";
   $("toolDesc").textContent="Free, no watermark. Your video is made on this device.";
-  if(window.innerWidth<=920)document.querySelector(".settings")
-    .scrollIntoView({behavior:"smooth",block:"start"})});
+  syncTabRoute("export");
+  scrollToEditor();
+  showToast("\u2713 Export opened");
+  status("Export opened. Your video is made on this device, with no watermark.")});
 $("expFrameBtn").addEventListener("click",saveFrame);
 var activeRecorder=null;
 $("exportCancelBtn").addEventListener("click",function(){
   state.exportCancel=true;status("Cancelling export…")});
+var demoExportArmed=false,lastExportUrl=null;
 $("exportBtn").addEventListener("click",function(){
   if(state.exporting)return;
+  if(state.demo&&!demoExportArmed){demoExportArmed=true;
+    this.textContent="Export demo scene anyway?";
+    status("No video opened yet — this would export the 10-second demo scene. Upload your video first, or tap again to export the demo.");
+    showToast("Upload a video first — or tap Export again for the demo");
+    setTimeout(function(){demoExportArmed=false;
+      $("exportBtn").textContent="● Export video now"},6000);
+    return}
+  demoExportArmed=false;this.textContent="● Export video now";
   var picked=pickMime();
   if(!picked||!canvas.captureStream){status("Export is not supported in this browser. Try Chrome or Edge.");return}
   var keepSeconds=state.trimEnd-state.trimStart;
@@ -1725,11 +1889,12 @@ $("exportBtn").addEventListener("click",function(){
     $("exportProgress").classList.add("hidden");
     if(state.exportCancel){status("Export cancelled. Nothing was saved.");return}
     var blob=new Blob(chunks,{type:picked[0].split(";")[0]});
-    var name=safeName($("exportName").value,"my-video")+"."+picked[1];
+    var name=exportBase()+"."+picked[1];
     var box=$("exportResult");clearNode(box);
     box.appendChild(el("h2",null,"Your video is ready 🎉"));
     var vid=document.createElement("video");vid.controls=true;vid.playsInline=true;
-    vid.src=URL.createObjectURL(blob);box.appendChild(vid);
+    if(lastExportUrl)URL.revokeObjectURL(lastExportUrl);
+    lastExportUrl=URL.createObjectURL(blob);vid.src=lastExportUrl;box.appendChild(vid);
     var a=el("a","download","⬇ Download "+name+" ("+(blob.size/1048576).toFixed(2)+" MB)");
     a.href=vid.src;a.download=name;box.appendChild(a);
     box.appendChild(el("p","small","Free export, no watermark. "+
@@ -1765,7 +1930,7 @@ function projectData(){return{app:"free-video-editor",version:1,
     duration:m.duration}})}}
 function downloadProject(){
   downloadText(JSON.stringify(projectData(),null,2),
-    safeName($("exportName").value,"my-video")+"-project.json","application/json");
+    exportBase()+"-project.json","application/json");
   status("Project JSON downloaded. Re-add media files after importing.")}
 $("projectExportBtn").addEventListener("click",downloadProject);
 $("expProjectBtn").addEventListener("click",downloadProject);
@@ -1785,7 +1950,8 @@ $("projectInput").addEventListener("change",function(){
     state.captions=(Array.isArray(p.captions)?p.captions:[]).slice(0,2000)
       .map(function(c){var s=num(c&&c.start,0,0,86400);
         return{start:s,end:Math.max(s+0.1,num(c&&c.end,s+1,0,86400)),
-          text:str(c&&c.text,220)}}).filter(function(c){return c.text});
+          text:str(c&&c.text,220).replace(/\s*[\r\n]+\s*/g," ")}})
+      .filter(function(c){return c.text});
     state.removed=(Array.isArray(p.removed)?p.removed:[]).slice(0,2000)
       .map(function(r){return[num(r&&r[0],0,0,86400),num(r&&r[1],0,0,86400)]})
       .filter(function(r){return r[1]>r[0]});
@@ -1794,13 +1960,16 @@ $("projectInput").addEventListener("change",function(){
     $("scriptText").value=str(p.script,20000);$("ttsText").value=str(p.voiceover,1200);
     $("exportName").value=safeName(str(p.exportName,60),"my-video");
     renderCaptions();buildStoryboard();
+    setTrim(num(p.trimStart,0,0,86400),num(p.trimEnd,state.duration,0,86400),true);
     status("Project loaded. Now re-add your media files in the Files tab.");
   }).catch(function(){status("Could not read that project file.")})});
 
 /* ---------- keyboard ---------- */
 document.addEventListener("keydown",function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
   var tag=(e.target&&e.target.tagName)||"";
-  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target.isContentEditable)return;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||tag==="BUTTON"||
+     tag==="A"||tag==="SUMMARY"||e.target.isContentEditable)return;
   if(e.code==="Space"){e.preventDefault();isPlaying()?pauseAll():playAll()}
   else if(e.key==="ArrowRight")setTime(getTime()+2);
   else if(e.key==="ArrowLeft")setTime(getTime()-2);
@@ -1844,7 +2013,16 @@ $("selfTestBtn").addEventListener("click",function(){
     return probe.querySelector("img")===null&&probe.textContent.indexOf("<img")===0});
   check("Safe filenames",function(){
     return safeName("../../etc/passwd","x")==="-..-etc-passwd"&&
-           safeName("","video")==="video"});
+           safeName("","video")==="video"&&safeName("CON")==="_CON"&&
+           safeName("name...")==="name"});
+  check("Tool cards open matching editor panels",function(){
+    var ok=true;
+    document.querySelectorAll("#toolGrid a").forEach(function(a){
+      var tool=toolBySlug(a.getAttribute("href").slice(7));
+      if(!tool||!$("panel-"+tool[3]))ok=false});
+    return ok&&typeof openTool==="function"});
+  check("CSV formula-injection guard",function(){
+    return csvCell("=2+5")==='"\'=2+5"'&&csvCell('a"b')==='"a""b"'});
   check("Storyboard from script",function(){
     var keep=$("scriptText").value;
     $("scriptText").value="First scene here. Second scene follows.";
@@ -1893,7 +2071,8 @@ $("selfTestBtn").addEventListener("click",function(){
 
 /* ---------- init ---------- */
 setAspect("9:16");setTrim(0,10,true);renderCaptions();renderMedia();
-refreshBrollSelect();refreshExportInfo();buildStoryboard();syncSeek();applyRoute();updateUploadCard();
+refreshBrollSelect();refreshExportInfo();buildStoryboard();syncSeek();
+applyRoute({scroll:true,instant:true,announce:true});updateUploadCard();
 window.addEventListener("beforeunload",function(){
   state.media.forEach(function(m){URL.revokeObjectURL(m.url)})});
 </script>
