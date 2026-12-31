@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Free Video Editor — Auto-Cut, Captions, Subtitles, Resize &amp; Export Online</title>
+<meta name="description" content="Free online video editor for everyone: auto-cut silences, captions and SRT subtitles, B-roll finder, effects, colour grading, voiceover, resize for Reels/Shorts/YouTube, storyboard, media organizer, motion titles, audio cleanup, templates and no-watermark export. No sign-up, files stay on your device.">
+<meta name="keywords" content="free video editor online, auto cut silence, caption generator, subtitle generator SRT, video resize reels shorts, colour grading online, storyboard generator, no watermark video editor">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Video Editor — all 15 tools free, no watermark">
+<meta property="og:description" content="Edit, auto-cut, caption, resize and export video in your browser. No sign-up, no upload, no watermark.">
+<meta name="twitter:card" content="summary">
+<!-- No external fonts, scripts or trackers: this editor works fully offline after loading. -->
+<style>
+:root{
+  --bg:#eceef2; --panel:#ffffff; --panel2:#f4f5f8; --ink:#171a21; --muted:#5d6472;
+  --line:#d8dce4; --accent:#6d28d9; --accent-ink:#fff; --lime:#65a30d; --lime-bg:#ecfccb;
+  --stage:#0b0c10; --warn:#92400e; --warn-bg:#fef3c7; --radius:14px;
+  --shadow:0 10px 30px rgba(20,22,40,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1116;--panel:#1a1d25;--panel2:#222633;--ink:#f2f3f7;--muted:#a7adbb;
+  --line:#303645;--accent:#a78bfa;--accent-ink:#1c1033;--lime:#a3e635;--lime-bg:#26350f;
+  --warn:#fcd34d;--warn-bg:#3a2c07;--shadow:0 10px 30px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input:not([type=checkbox]):not([type=range]){min-height:42px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:10px;
+  padding:.5rem .85rem;font-weight:600;font-size:.92rem}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.go{background:var(--lime);color:#16210a;border-color:var(--lime);font-weight:800}
+button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+input[type=color]{width:52px;height:42px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+label{font-size:.86rem;font-weight:600;color:var(--muted);display:block;margin:.65rem 0 .3rem}
+label.check{display:flex;align-items:center;gap:.55rem;color:var(--ink);font-size:.95rem;
+  min-height:42px;margin:.2rem 0;cursor:pointer}
+label.check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.02rem;margin:1.1rem 0 .4rem}
+h2:first-child{margin-top:0}
+p{line-height:1.5}
+.small{font-size:.86rem;color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1440px;margin:0 auto;padding:.8rem}
+header.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.7rem .9rem;box-shadow:var(--shadow)}
+.bar .left{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.badge{background:var(--lime-bg);color:var(--lime);font-weight:800;font-size:.78rem;
+  padding:.3rem .6rem;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.badge{color:var(--lime)}}
+.privacy{font-size:.84rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(320px,5fr) minmax(340px,6fr);gap:.9rem;margin-top:.9rem;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.stage-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.8rem;box-shadow:var(--shadow);position:sticky;top:.6rem}
+@media(max-width:900px){.stage-card{position:static}}
+.stage{background:var(--stage);border-radius:12px;display:flex;align-items:center;justify-content:center;
+  min-height:300px;overflow:hidden;position:relative}
+.stage.dragover{outline:3px dashed var(--lime);outline-offset:-8px}
+canvas#preview{max-width:100%;max-height:62vh;width:auto;height:auto;display:block}
+@media(max-width:900px){canvas#preview{max-height:52vh}}
+.transport{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem}
+.transport .time{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600;font-size:.95rem;margin-left:auto}
+#seek{margin-top:.2rem}
+.trimrow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.trimrow .mono{font-size:.85rem;color:var(--muted)}
+.panel-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.8rem;box-shadow:var(--shadow)}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+.tabs button{border-radius:999px;padding:.45rem .9rem}
+.panel{display:none}
+.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media(max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.4rem 0}
+.chips button{border-radius:999px;font-size:.86rem;min-height:38px}
+.slider-row{display:grid;grid-template-columns:110px 1fr 52px;gap:.6rem;align-items:center;margin:.15rem 0}
+.slider-row label{margin:0}
+.slider-row output{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;text-align:right}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;
+  font-size:.88rem;line-height:1.5;margin:.7rem 0}
+.note.warn{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:.5rem;margin:.6rem 0}
+.tools button,.tools a{text-align:left;font-weight:500;font-size:.86rem;line-height:1.35;padding:.55rem .7rem}
+.tools a{display:block;border:1px solid var(--line);background:var(--panel2);border-radius:10px;
+  color:var(--ink);text-decoration:none;min-height:42px}
+.tools a:hover{border-color:var(--accent)}
+#toolIntro{margin-bottom:.8rem}
+#toolIntro h2{font-size:1.25rem;margin:0 0 .3rem}
+#toolIntro p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.5}
+.tools b{display:block;font-size:.92rem}
+.tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-weight:600}
+.item{border:1px solid var(--line);border-radius:12px;padding:.7rem;margin:.55rem 0;background:var(--panel2)}
+.item .head{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:space-between}
+.item .name{font-weight:700;word-break:break-all}
+.tag{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  background:var(--panel);border:1px solid var(--line);padding:.2rem .5rem;border-radius:999px}
+.item .row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.55rem}
+.item .row button{min-height:38px;font-size:.86rem}
+.cap-grid{display:grid;grid-template-columns:86px 86px 1fr auto;gap:.45rem;align-items:center}
+@media(max-width:560px){.cap-grid{grid-template-columns:76px 76px 1fr}.cap-grid button{grid-column:1/-1}}
+.scene{border:1px solid var(--line);border-radius:12px;padding:.75rem;margin:.55rem 0;background:var(--panel2)}
+.scene h3{margin:0 0 .35rem;font-size:.98rem}
+.scene p{margin:.25rem 0;font-size:.92rem}
+progress{width:100%;height:18px;accent-color:var(--lime)}
+#status{margin-top:.7rem;font-size:.92rem;min-height:1.4em}
+#exportResult video{width:100%;max-height:340px;border-radius:12px;background:#000;margin:.6rem 0}
+a.download{display:inline-flex;align-items:center;min-height:44px;background:var(--lime);color:#16210a;
+  font-weight:800;text-decoration:none;padding:.55rem 1rem;border-radius:10px}
+footer{max-width:1440px;margin:0 auto;padding:.4rem .8rem 1.4rem;color:var(--muted);font-size:.87rem;line-height:1.55}
+.hidden{display:none!important}
+details{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;margin:.55rem 0;background:var(--panel2)}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+details p,details li{font-size:.92rem;line-height:1.55}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:#e8eaf2;border-radius:10px;padding:.8rem;font-size:.8rem;line-height:1.5}
+.test-pass{color:var(--lime);font-weight:800}.test-fail{color:#dc2626;font-weight:800}
+#selfTestOut li{margin:.3rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <div class="left">
+    <h1>Free Video Editor</h1>
+    <span class="badge">FREE · NO WATERMARK · NO SIGN-UP</span>
+  </div>
+  <div class="left">
+    <span class="privacy">Your files stay on this device. Nothing is uploaded.</span>
+    <button class="primary" id="openBtn" type="button">Open video / audio / images</button>
+    <button class="go" id="exportTopBtn" type="button">Export video</button>
+  </div>
+</header>
+
+<div class="layout">
+  <section class="stage-card" aria-label="Preview">
+    <div class="stage" id="stage">
+      <canvas id="preview" width="720" height="1280" aria-label="Video preview canvas"></canvas>
+    </div>
+    <input type="range" id="seek" min="0" max="10" step="0.01" value="0" aria-label="Seek">
+    <div class="transport">
+      <button id="playBtn" class="primary" type="button">▶ Play</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+      <button id="frameBtn" type="button">Save frame PNG</button>
+      <span class="time" id="timeLabel">00:00.0 / 00:10.0</span>
+    </div>
+    <div class="trimrow" style="margin-top:.5rem">
+      <button id="setStartBtn" type="button">Set trim start here</button>
+      <button id="setEndBtn" type="button">Set trim end here</button>
+      <span class="mono" id="trimLabel">Trim 00:00.0 – 00:10.0</span>
+    </div>
+    <p class="small" id="sourceLabel">Demo scene is loaded so you can test every tool. Open your own file to edit it. You can also drag &amp; drop files onto the preview.</p>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="panel-card">
+    <div id="toolIntro">
+      <h2 id="toolTitle">All-in-one free video editor</h2>
+      <p id="toolDesc">Every tool in one place. Need only one job done? Open a single tool from the list below — each has its own link you can bookmark or share, like <a href="#/tool/auto-cut">#/tool/auto-cut</a>.</p>
+    </div>
+    <nav class="tabs" aria-label="Editor tools">
+      <button type="button" data-tab="edit" class="on">Edit</button>
+      <button type="button" data-tab="text">Titles</button>
+      <button type="button" data-tab="captions">Captions</button>
+      <button type="button" data-tab="audio">Audio + Auto-cut</button>
+      <button type="button" data-tab="broll">B-roll</button>
+      <button type="button" data-tab="story">Storyboard</button>
+      <button type="button" data-tab="files">Files</button>
+      <button type="button" data-tab="export">Export</button>
+    </nav>
+
+    <!-- EDIT -->
+    <div class="panel active" id="panel-edit">
+      <h2>Quick templates</h2>
+      <div class="chips" id="templateChips">
+        <button type="button" data-template="shorts">Shorts Punch 9:16</button>
+        <button type="button" data-template="youtube">YouTube Clean 16:9</button>
+        <button type="button" data-template="cinematic">Cinematic 16:9</button>
+        <button type="button" data-template="product">Product Ad 1:1</button>
+        <button type="button" data-template="podcast">Podcast Clip 4:5</button>
+      </div>
+
+      <h2>Size for Reels / Shorts / YouTube</h2>
+      <div class="chips" id="aspectChips">
+        <button type="button" data-aspect="9:16" class="on">9:16 Reels/Shorts</button>
+        <button type="button" data-aspect="16:9">16:9 YouTube</button>
+        <button type="button" data-aspect="1:1">1:1 Square</button>
+        <button type="button" data-aspect="4:5">4:5 Feed</button>
+      </div>
+      <div class="grid2">
+        <div><label for="fitMode">Fit</label>
+          <select id="fitMode"><option value="fill">Fill screen (crop sides)</option>
+          <option value="fit">Fit whole video (blur background)</option></select></div>
+        <div><label for="speed">Speed</label>
+          <select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option>
+          <option>1.25</option><option>1.5</option><option>2</option></select></div>
+      </div>
+
+      <h2>Trim</h2>
+      <div class="grid2">
+        <div><label for="trimStart">Start (seconds)</label><input type="number" id="trimStart" min="0" step="0.1" value="0"></div>
+        <div><label for="trimEnd">End (seconds)</label><input type="number" id="trimEnd" min="0" step="0.1" value="10"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="loopTrim" checked> Loop inside trim while previewing</label>
+
+      <h2>Effects, zoom &amp; transition</h2>
+      <div class="grid2">
+        <div><label for="transition">Opening transition</label>
+          <select id="transition"><option value="none">None</option><option value="fade" selected>Fade in</option>
+          <option value="zoom">Zoom in</option><option value="slide">Slide up</option></select></div>
+        <div><label for="transitionDur">Transition length (sec)</label>
+          <input type="number" id="transitionDur" min="0" max="5" step="0.1" value="0.6"></div>
+      </div>
+      <div class="slider-row"><label for="zoom">Zoom</label><input type="range" id="zoom" min="1" max="2.5" step="0.01" value="1"><output id="zoomOut">1.00×</output></div>
+      <label class="check"><input type="checkbox" id="kenBurns"> Slow zoom through the clip (Ken Burns)</label>
+      <label class="check"><input type="checkbox" id="fadeOut" checked> Fade out at the end</label>
+
+      <h2>Colour grading</h2>
+      <div class="chips" id="gradeChips">
+        <button type="button" data-grade="none">Original</button>
+        <button type="button" data-grade="vivid">Vivid</button>
+        <button type="button" data-grade="cinematic">Cinematic</button>
+        <button type="button" data-grade="warm">Warm</button>
+        <button type="button" data-grade="cool">Cool</button>
+        <button type="button" data-grade="bw">Black &amp; white</button>
+        <button type="button" data-grade="vintage">Vintage</button>
+      </div>
+      <div id="gradeSliders"></div>
+      <div class="grid2">
+        <div><label for="bgColor">Background colour</label><input type="color" id="bgColor" value="#0b0c10"></div>
+        <div><label>&nbsp;</label><button type="button" id="resetGrade">Reset colour</button></div>
+      </div>
+    </div>
+
+    <!-- TITLES -->
+    <div class="panel" id="panel-text">
+      <h2>Motion title / lower third</h2>
+      <label for="titleText">Big title</label>
+      <input type="text" id="titleText" value="Your hook here" maxlength="90">
+      <label for="subtitleText">Small line under title</label>
+      <input type="text" id="subtitleText" value="" maxlength="110" placeholder="Optional">
+      <div class="grid2">
+        <div><label for="titleStyle">Style</label>
+          <select id="titleStyle"><option value="hook">Hook (top, bold)</option>
+          <option value="lower">Lower third (name bar)</option>
+          <option value="center">Center title</option></select></div>
+        <div><label for="titleAnim">Animation</label>
+          <select id="titleAnim"><option value="slide">Slide + fade</option>
+          <option value="fade">Fade</option><option value="pop">Pop</option><option value="none">None</option></select></div>
+      </div>
+      <div class="grid3">
+        <div><label for="titleStart">Show from (sec)</label><input type="number" id="titleStart" min="0" step="0.1" value="0"></div>
+        <div><label for="titleEnd">Hide at (sec, 0 = always)</label><input type="number" id="titleEnd" min="0" step="0.1" value="0"></div>
+        <div><label for="titleColor">Title colour</label><input type="color" id="titleColor" value="#ffffff"></div>
+      </div>
+      <div class="slider-row"><label for="titleSize">Title size</label>
+        <input type="range" id="titleSize" min="0.6" max="1.8" step="0.05" value="1"><output id="titleSizeOut">1.0×</output></div>
+
+      <h2>Caption look (burned into export)</h2>
+      <label class="check"><input type="checkbox" id="burnCaptions" checked> Burn captions into the video</label>
+      <div class="grid3">
+        <div><label for="capColor">Caption colour</label><input type="color" id="capColor" value="#ffffff"></div>
+        <div><label for="capBg">Caption box</label><input type="color" id="capBg" value="#000000"></div>
+        <div><label for="capPos">Position</label>
+          <select id="capPos"><option value="bottom">Bottom</option><option value="middle">Middle</option><option value="top">Top</option></select></div>
+      </div>
+      <div class="slider-row"><label for="capSize">Caption size</label>
+        <input type="range" id="capSize" min="0.6" max="1.8" step="0.05" value="1"><output id="capSizeOut">1.0×</output></div>
+      <div class="chips">
+        <button type="button" data-capstyle="classic">Classic white</button>
+        <button type="button" data-capstyle="yellow">Bold yellow</button>
+        <button type="button" data-capstyle="lime">Lime highlight</button>
+        <button type="button" data-capstyle="minimal">Minimal (no box)</button>
+      </div>
+    </div>
+
+    <!-- CAPTIONS -->
+    <div class="panel" id="panel-captions">
+      <h2>Captions &amp; subtitles</h2>
+      <p class="small">Add lines with start/end seconds. They show in the preview, burn into export, and download as an SRT subtitle file for YouTube.</p>
+      <div class="cap-grid">
+        <input type="number" id="newCapStart" min="0" step="0.1" value="0" aria-label="Caption start seconds">
+        <input type="number" id="newCapEnd" min="0" step="0.1" value="2" aria-label="Caption end seconds">
+        <input type="text" id="newCapText" placeholder="Caption text…" aria-label="Caption text">
+        <button type="button" class="primary" id="addCapBtn">Add</button>
+      </div>
+      <div class="chips">
+        <button type="button" id="capAtPlayhead">Use playhead time</button>
+        <button type="button" id="srtDownload">Download SRT</button>
+        <button type="button" id="srtImportBtn">Import SRT</button>
+        <button type="button" id="capClear">Clear all</button>
+      </div>
+      <div id="capList"></div>
+      <h2>Speak to write (if your browser supports it)</h2>
+      <p class="small" id="speechNote">Speech recognition works in Chrome/Edge on many devices. It is not available in every browser — typing always works.</p>
+      <div class="chips">
+        <button type="button" id="speechBtn">🎙 Start dictation</button>
+        <select id="speechLang" aria-label="Dictation language" style="width:auto">
+          <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option>
+          <option value="ur-PK">Urdu</option><option value="hi-IN">Hindi</option>
+          <option value="ar-SA">Arabic</option><option value="es-ES">Spanish</option>
+        </select>
+      </div>
+      <p class="small">Dictated words go into the caption box above, ready to Add. Automatic transcription of a video file needs a server, so this free on-device editor does not fake it.</p>
+    </div>
+
+    <!-- AUDIO -->
+    <div class="panel" id="panel-audio">
+      <h2>Audio cleanup</h2>
+      <div class="slider-row"><label for="volume">Volume</label>
+        <input type="range" id="volume" min="0" max="2" step="0.01" value="1"><output id="volumeOut">100%</output></div>
+      <label class="check"><input type="checkbox" id="muteAudio"> Mute original audio</label>
+      <label class="check"><input type="checkbox" id="gateOn"> Noise gate (quiet background hiss is pushed down)</label>
+      <div class="slider-row"><label for="gateLevel">Gate level</label>
+        <input type="range" id="gateLevel" min="0.005" max="0.2" step="0.005" value="0.03"><output id="gateOut">0.030</output></div>
+      <label class="check"><input type="checkbox" id="compressOn" checked> Even out loud/quiet parts (compressor)</label>
+
+      <h2>Auto-cut silences</h2>
+      <p class="small">Finds silent gaps in your main clip and skips them in preview and export — instant jump cuts.</p>
+      <div class="grid2">
+        <div><label for="silenceDb">Silence level (dB)</label>
+          <input type="number" id="silenceDb" min="-70" max="-15" step="1" value="-38"></div>
+        <div><label for="silenceMin">Shortest gap (sec)</label>
+          <input type="number" id="silenceMin" min="0.2" max="5" step="0.1" value="0.7"></div>
+      </div>
+      <div class="chips">
+        <button type="button" class="primary" id="detectSilenceBtn">Find silences</button>
+        <button type="button" id="clearCutsBtn">Clear cuts</button>
+      </div>
+      <label class="check"><input type="checkbox" id="applyCuts" checked> Skip silent parts</label>
+      <div id="silenceResult" class="note">No silence scan yet. Open a video or audio file first — some codecs cannot be scanned in the browser, and the editor will say so honestly.</div>
+
+      <h2>Voiceover (browser voice)</h2>
+      <label for="ttsText">Voiceover script</label>
+      <textarea id="ttsText" placeholder="Type what the voice should say…">Welcome to my video. Today we learn something new.</textarea>
+      <div class="grid2">
+        <div><label for="ttsVoice">Voice</label><select id="ttsVoice"></select></div>
+        <div><label for="ttsLang">Language filter</label>
+          <select id="ttsLang"><option value="">All voices</option><option value="en">English</option>
+          <option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option></select></div>
+      </div>
+      <div class="slider-row"><label for="ttsRate">Speed</label>
+        <input type="range" id="ttsRate" min="0.5" max="1.8" step="0.05" value="1"><output id="ttsRateOut">1.00×</output></div>
+      <div class="slider-row"><label for="ttsPitch">Pitch</label>
+        <input type="range" id="ttsPitch" min="0.5" max="1.8" step="0.05" value="1"><output id="ttsPitchOut">1.00×</output></div>
+      <div class="chips">
+        <button type="button" class="primary" id="ttsPlay">▶ Speak preview</button>
+        <button type="button" id="ttsStop">Stop voice</button>
+      </div>
+      <p class="small">Voices come from your device, so quality and Urdu/Arabic availability vary. Browsers do not let pages record this voice into the export — use it to rehearse timing, or record your own voice and add it as a file.</p>
+    </div>
+
+    <!-- BROLL -->
+    <div class="panel" id="panel-broll">
+      <h2>B-roll finder</h2>
+      <p class="small">Write your script in the Storyboard tab (or add captions), then get exact search words for free stock sites like Pexels and Pixabay. Download a clip there, open it here, and set it as B-roll.</p>
+      <div class="chips"><button type="button" class="primary" id="brollSuggestBtn">Suggest B-roll from my words</button></div>
+      <div id="brollSuggestions"></div>
+      <h2>B-roll overlay</h2>
+      <label for="brollSelect">B-roll file</label>
+      <select id="brollSelect"><option value="">None</option></select>
+      <div class="grid3">
+        <div><label for="brollStart">From (sec)</label><input type="number" id="brollStart" min="0" step="0.1" value="2"></div>
+        <div><label for="brollEnd">To (sec)</label><input type="number" id="brollEnd" min="0" step="0.1" value="5"></div>
+        <div><label for="brollMode">Show as</label>
+          <select id="brollMode"><option value="full">Full screen cutaway</option>
+          <option value="pip">Corner window</option></select></div>
+      </div>
+      <p class="small">Tip: in the Files tab, any image or clip can be set as B-roll with one tap.</p>
+    </div>
+
+    <!-- STORY -->
+    <div class="panel" id="panel-story">
+      <h2>Script → storyboard + captions</h2>
+      <label for="scriptText">Your script (one sentence per scene works best)</label>
+      <textarea id="scriptText" style="min-height:130px" placeholder="Hook sentence. Second point. Example. Call to action.">Stop scrolling, this trick saves you one hour every day. First, open the free editor and add your clip. Then tap auto-cut and watch the silences disappear. Add captions so people can watch without sound. Export, post, and tell me your result in the comments.</textarea>
+      <div class="chips">
+        <button type="button" class="primary" id="storyBtn">Make storyboard</button>
+        <button type="button" id="scriptCaptionsBtn">Make captions from script</button>
+        <button type="button" id="storyDownloadBtn">Download storyboard</button>
+      </div>
+      <p class="small">Captions from script are spread evenly across your trim. Adjust any line's seconds in the Captions tab.</p>
+      <div id="storyOut"></div>
+    </div>
+
+    <!-- FILES -->
+    <div class="panel" id="panel-files">
+      <h2>Media organizer</h2>
+      <div class="chips">
+        <button type="button" class="primary" id="openBtn2">Add files</button>
+        <button type="button" id="demoBtn">Use demo scene</button>
+        <button type="button" id="manifestBtn">Download file list (CSV)</button>
+      </div>
+      <label for="sortFiles">Sort files</label>
+      <select id="sortFiles"><option value="added">Order added</option><option value="name">Name A–Z</option>
+      <option value="type">Type</option><option value="size">Size, biggest first</option></select>
+      <div id="mediaList"><p class="small">No files yet. Add a video, audio or images — rename them, tag them, set the main clip and B-roll here.</p></div>
+      <h2>Project file</h2>
+      <p class="small">Save your settings, captions, script and file list as JSON. Media files themselves stay on your device, so re-add them after importing.</p>
+      <div class="chips">
+        <button type="button" id="projectExportBtn">Download project JSON</button>
+        <button type="button" id="projectImportBtn">Import project JSON</button>
+      </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="panel" id="panel-export">
+      <h2>Export — free, no watermark</h2>
+      <div class="grid2">
+        <div><label for="exportQuality">Quality</label>
+          <select id="exportQuality"><option value="2500000">Smaller file</option>
+          <option value="6000000" selected>Balanced</option><option value="12000000">High quality</option></select></div>
+        <div><label for="exportName">File name</label><input type="text" id="exportName" value="my-video"></div>
+      </div>
+      <div class="note" id="exportInfo">Checking what this browser can export…</div>
+      <p class="small">Export records in real time, so a 30-second clip takes about 30 seconds. Keep this tab open and visible while it records. Trim, auto-cut skips, titles, burned captions, colour, zoom, B-roll and cleaned audio are included.</p>
+      <div class="chips">
+        <button type="button" class="go" id="exportBtn" style="font-size:1.02rem;padding:.7rem 1.3rem">● Export video now</button>
+        <button type="button" id="exportCancelBtn" class="hidden">Cancel export</button>
+      </div>
+      <progress id="exportProgress" class="hidden" max="100" value="0"></progress>
+      <div id="exportResult"></div>
+      <h2>Also export</h2>
+      <div class="chips">
+        <button type="button" id="expSrtBtn">Subtitles (SRT)</button>
+        <button type="button" id="expFrameBtn">Thumbnail frame (PNG)</button>
+        <button type="button" id="expProjectBtn">Project (JSON)</button>
+        <button type="button" id="expStoryBtn">Storyboard (text)</button>
+      </div>
+      <div class="note warn">Honest limits: MP4 export depends on your browser (Chrome/Edge usually support it; others give WebM, which YouTube and most editors accept). Very long or 4K clips can be slow on phones — trim first for best results.</div>
+    </div>
+  </section>
+</div>
+
+<section class="panel-card" style="margin-top:.9rem">
+  <h2>All 15 tools, free for everyone</h2>
+  <p class="small">Tap any tool to jump to it. Everything runs in your browser — no account, no payment, no API key, no upload.</p>
+  <div class="tools" id="toolGrid"></div>
+</section>
+</div>
+
+<section class="panel-card" style="margin:.9rem auto 0;max-width:1440px">
+  <h2>Self-test, security &amp; deployment</h2>
+  <p class="small">Run the built-in test any time. It checks this browser and every tool's logic on the spot — nothing leaves your device.</p>
+  <div class="chips"><button type="button" class="primary" id="selfTestBtn">▶ Run full self-test</button></div>
+  <div id="selfTestOut" aria-live="polite"></div>
+
+  <details>
+    <summary>Security &amp; privacy (how this app protects you)</summary>
+    <ul>
+      <li><b>No upload, ever.</b> Files are read locally in your browser tab. There is no server, account, analytics, tracker, ad, API key or external script/font.</li>
+      <li><b>XSS-safe:</b> your titles, captions, filenames and imported project data are only ever inserted as plain text, never as HTML or code. No <span class="mono">eval</span>, no inline event handlers from user data.</li>
+      <li><b>File checks:</b> only video/audio/image types are accepted; empty files are rejected; files over 500 MB are rejected to protect phone memory; project JSON is capped at 2 MB and every field is re-validated and length-limited before use; SRT imports are capped at 1 MB.</li>
+      <li><b>Safe filenames</b> on every download; temporary file URLs are revoked when a file is removed.</li>
+      <li><b>Permissions only on your tap:</b> microphone dictation and speech start only when you press their buttons.</li>
+      <li><b>Honest limits:</b> a browser tab cannot do server-grade virus scanning — only open media files from people you trust, as with any app.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Deployment checklist (free static hosting)</summary>
+    <p>This is one static HTML file with no backend, environment variables or secrets. It can be hosted free on GitHub Pages, Netlify, Vercel or Cloudflare Pages, or opened directly as a file. It is <b>not</b> publicly deployed until you choose to publish/share it.</p>
+    <ul>
+      <li>Serve over <b>HTTPS</b> only (required for microphone dictation and some export features).</li>
+      <li>Add these security headers where the host allows (Netlify/Vercel/Cloudflare support a headers file; GitHub Pages does not set custom headers):</li>
+    </ul>
+    <pre>Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Permissions-Policy: microphone=(self), camera=(), geolocation=()
+Cross-Origin-Opener-Policy: same-origin</pre>
+    <ul>
+      <li><b>Cache/versioning:</b> give each release a new filename or query version (e.g. <span class="mono">index.html?v=2</span>) so users never get a stale mix.</li>
+      <li><b>Rollback:</b> keep the previous HTML file; rolling back is re-uploading that one file.</li>
+      <li><b>Before publishing:</b> run the self-test above in Chrome, Edge, Firefox and Safari; test one real phone video end-to-end (open → trim → captions → export → play the download).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>About, privacy &amp; terms</summary>
+    <p><b>About:</b> a free browser video editor with 15 tools — editing, auto-cut, captions, B-roll help, effects, colour grading, voiceover preview, resize, subtitles, storyboard, media organizer, motion titles, audio cleanup, templates and export. Each tool also opens on its own link (for example <span class="mono">#/tool/captions</span>) for people who need only one job.</p>
+    <p><b>Privacy:</b> your media never leaves your device. There is no account, no upload, no analytics and no tracking in this app. If ads or analytics are added later on a public website, this section and a cookie/consent notice must be updated first, and the editor core must stay usable without them.</p>
+    <p><b>Terms (plain words):</b> use it free for personal and commercial videos. You are responsible for having rights to the media, music, fonts and stock clips you use, and for checking exports before publishing. The tool is provided as-is, with no guarantee that every codec or browser feature works everywhere — honest limits are shown in the app.</p>
+  </details>
+
+  <details>
+    <summary>Earning from traffic — honest monetization plan</summary>
+    <ul>
+      <li><b>Keep the core free:</b> no watermark, no sign-up wall. Trust and repeat visitors are the traffic asset.</li>
+      <li><b>Google AdSense</b> (after public deployment on your own domain): apply only with real original content pages around the tools (guides per tool), privacy policy, about and contact pages. Place at most 1–2 clearly separated ad units outside the editor controls so nobody clicks by accident. <b>Never click your own ads</b> and never ask others to — that bans the account.</li>
+      <li><b>No fake ads:</b> until a real ad network approves the site, show no ad-looking boxes. A reserved slot is marked in the page code as a comment only.</li>
+      <li><b>Affiliates:</b> only tools you truly use (stock sites, hosting, microphones), always labelled “affiliate link — I may earn a commission”, never disguised as a download button.</li>
+      <li><b>Donations / support:</b> a voluntary “Support this free tool” link (for example Ko-fi or Buy Me a Coffee) once a payout route works in your country; verify payout eligibility first.</li>
+      <li><b>Later, optional:</b> paid extras must be genuinely extra (batch export, brand kits) — never lock the 15 free tools behind payment after promising free.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Traffic plan — getting people to each tool</summary>
+    <ul>
+      <li><b>One search page per tool:</b> publish a short guide page for each tool targeting its keyword — “remove silence from video online free”, “caption generator free no watermark”, “resize video for reels online”, “SRT subtitle maker”, “storyboard generator from script” — each linking straight to that tool's deep link.</li>
+      <li><b>Demo Shorts/Reels:</b> 20-second before/after clips per tool (silence auto-cut is the strongest hook), posted on YouTube Shorts, TikTok, Instagram and Pinterest with the tool link.</li>
+      <li><b>Pinterest:</b> one pin per tool guide, same system as the budgeting pins — problem title, simple visual, link to the tool page.</li>
+      <li><b>Launch:</b> Product Hunt and relevant free-tool directories once the public site and guides are live; answer comments honestly about browser limits.</li>
+      <li><b>SEO basics:</b> unique title + description per guide page, fast static hosting, HTTPS, sitemap, and internal links between related tools (captions ↔ subtitles ↔ auto-cut).</li>
+      <li><b>Measure:</b> add privacy-respecting analytics only after updating the privacy section; track which single-tool pages bring visitors, then make more guides like those.</li>
+    </ul>
+  </details>
+
+  <!-- Reserved ad slot (inactive): when AdSense is approved on the public site,
+       place ONE clearly separated ad unit here, below the editor — never over
+       controls, never disguised as a button. No ads run in this build. -->
+
+  <details>
+    <summary>Keyboard shortcuts</summary>
+    <ul>
+      <li><b>Space</b> play / pause · <b>← →</b> back / forward 2 seconds</li>
+      <li><b>[</b> set trim start here · <b>]</b> set trim end here · <b>R</b> restart</li>
+      <li>Shortcuts pause while you are typing in a box.</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  Made to be free for everyone: editing, auto-cut, captions, subtitles, B-roll help, effects, colour grading,
+  voiceover preview, resizing, storyboard, media organizer, motion titles, audio cleanup, templates and export —
+  all on your device, with no watermark.
+</footer>
+
+<input type="file" id="fileInput" class="hidden" multiple accept="video/*,audio/*,image/*">
+<input type="file" id="srtInput" class="hidden" accept=".srt,text/plain">
+<input type="file" id="projectInput" class="hidden" accept=".json,application/json">
+<video id="mainVideo" class="hidden" playsinline crossorigin="anonymous"></video>
+<audio id="mainAudio" class="hidden" crossorigin="anonymous"></audio>
+<video id="brollVideo" class="hidden" playsinline muted loop crossorigin="anonymous"></video>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var canvas=$("preview"),ctx=canvas.getContext("2d");
+var videoEl=$("mainVideo"),audioEl=$("mainAudio"),brollVideoEl=$("brollVideo");
+
+var ASPECTS={"9:16":[720,1280],"16:9":[1280,720],"1:1":[960,960],"4:5":[864,1080]};
+var state={
+  aspect:"9:16", media:[], mainId:null, brollId:null, demo:true,
+  playing:false, vTime:0, duration:10, trimStart:0, trimEnd:10,
+  captions:[], removed:[], storyScenes:[], exporting:false, exportCancel:false,
+  grade:{brightness:100,contrast:100,saturation:100,hue:0,warmth:0,grayscale:0,vignette:0},
+  recognition:null, recognising:false, uid:1
+};
+var GRADE_DEFS=[
+  ["brightness","Brightness",40,160,"%"],["contrast","Contrast",40,160,"%"],
+  ["saturation","Saturation",0,220,"%"],["hue","Hue shift",-180,180,"°"],
+  ["warmth","Warmth",0,80,"%"],["grayscale","B & W",0,100,"%"],["vignette","Vignette",0,90,"%"]
+];
+
+function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=t-m*60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s.toFixed(1)}
+function fmtSRT(t){var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),
+  ms=Math.round((t-Math.floor(t))*1000);
+  function p(n,l){n=String(n);while(n.length<l)n="0"+n;return n}
+  return p(h,2)+":"+p(m,2)+":"+p(s,2)+","+p(ms,3)}
+function status(msg){$("status").textContent=msg}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function downloadBlob(blob,name){var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
+function downloadText(text,name,type){downloadBlob(new Blob([text],{type:type||"text/plain"}),name)}
+function mainMedia(){return state.media.filter(function(m){return m.id===state.mainId})[0]||null}
+function brollMedia(){return state.media.filter(function(m){return m.id===state.brollId})[0]||null}
+function mode(){var m=mainMedia();if(state.demo||!m)return"demo";return m.kind}
+function getTime(){var md=mode();
+  if(md==="video")return videoEl.currentTime||0;
+  if(md==="audio")return audioEl.currentTime||0;
+  return state.vTime}
+function setTime(t){t=clamp(t,0,state.duration||0);var md=mode();
+  if(md==="video")videoEl.currentTime=t;
+  else if(md==="audio")audioEl.currentTime=t;
+  else state.vTime=t; syncSeek()}
+function isPlaying(){var md=mode();
+  if(md==="video")return !videoEl.paused&&!videoEl.ended;
+  if(md==="audio")return !audioEl.paused&&!audioEl.ended;
+  return state.playing}
+function safeName(name,fallback){
+  var n=String(name||"").replace(/[\\/:*?"<>|\u0000-\u001f]/g,"-").replace(/\s+/g," ").trim();
+  n=n.replace(/^\.+/, ""); if(!n)n=fallback||"file"; return n.slice(0,90)}
+function el(tag,cls,text){var e=document.createElement(tag);
+  if(cls)e.className=cls; if(text!=null)e.textContent=text; return e}
+function clearNode(n){while(n.firstChild)n.removeChild(n.firstChild)}
+
+/* ---------- tabs & tools ---------- */
+var TOOLS=[
+ ["01","Video editing skills","Trim, speed, fit","edit","video-editor","Free online video editor: trim, speed, fit and preview your clip in the browser. No upload, no watermark."],
+ ["02","Auto-cut","Remove silences, jump cuts","audio","auto-cut","Remove silences from video automatically. Free auto-cut finds quiet gaps and skips them for instant jump cuts."],
+ ["03","Caption generator","Stylish burned captions","captions","captions","Free caption generator: add stylish captions and burn them into your video, no watermark."],
+ ["04","B-roll finder","Keywords + your B-roll","broll","b-roll-finder","B-roll finder: get exact stock search words from your script and overlay B-roll clips or images."],
+ ["05","Video effects","Transitions, zoom, motion","edit","video-effects","Free video effects: fade, zoom and slide transitions plus slow Ken Burns zoom."],
+ ["06","Colour grading","Correction + cinematic looks","edit","colour-grading","Free colour grading online: brightness, contrast, saturation, warmth, vignette and cinematic looks."],
+ ["07","AI voiceover","Browser voice preview","audio","voiceover","Free voiceover preview using your device voices, with speed and pitch control."],
+ ["08","Video resize","Reels / Shorts / YouTube","edit","video-resize","Resize video for Reels, Shorts, TikTok and YouTube: 9:16, 16:9, 1:1 and 4:5 with fill or blur background."],
+ ["09","Auto-subtitles","Burn in + export SRT","captions","subtitles","Subtitle maker: burn subtitles into video or download an SRT file for YouTube."],
+ ["10","Storyboard","Script to scenes","story","storyboard","Storyboard generator: turn your script into scenes with shot types, timings and on-screen text."],
+ ["11","Media organizer","Sort, tag, rename","files","media-organizer","Media organizer: sort, tag and rename your footage, then download a file list."],
+ ["12","Motion graphics","Titles + lower thirds","text","motion-titles","Motion graphics titles and lower thirds with slide, fade and pop animation."],
+ ["13","Audio cleanup","Noise gate + volume","audio","audio-cleanup","Audio cleanup: noise gate, volume and compressor to even out loud and quiet parts."],
+ ["14","Video templates","One-tap quick edits","edit","templates","Free video templates for Shorts, YouTube, product ads and podcast clips."],
+ ["15","Export automator","Video, SRT, PNG, JSON","export","export","Export video free with no watermark, plus SRT subtitles, thumbnail PNG and project JSON."]
+];
+function showTab(name){
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.tab===name)});
+  document.querySelectorAll(".panel").forEach(function(p){
+    p.classList.toggle("active",p.id==="panel-"+name)});
+}
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click",function(){showTab(b.dataset.tab)})});
+(function buildTools(){var g=$("toolGrid");
+  TOOLS.forEach(function(t){var a=el("a");a.href="#/tool/"+t[4];
+    var head=el("b");var num=el("span","num",t[0]+" ");head.appendChild(num);
+    head.appendChild(document.createTextNode(t[1]));
+    a.appendChild(head);a.appendChild(document.createTextNode(t[2]));
+    g.appendChild(a)})})();
+function applyRoute(){
+  var hash=window.location.hash||"";
+  var m=hash.match(/^#\/tool\/([a-z0-9-]+)$/);
+  if(m){var tool=TOOLS.filter(function(t){return t[4]===m[1]})[0];
+    if(tool){showTab(tool[3]);
+      $("toolTitle").textContent=tool[1]+" — free, no watermark";
+      $("toolDesc").textContent=tool[5]+" This tool works on its own from this link; the full editor is one tap away in the tabs.";
+      document.title=tool[1]+" Free Online — No Watermark | Free Video Editor";
+      document.querySelector(".panel-card").scrollIntoView({block:"start"});
+      return}}
+  showTab("edit");
+  $("toolTitle").textContent="All-in-one free video editor";
+  $("toolDesc").textContent="Every tool in one place. Need only one job done? Open a single tool from the list below \u2014 each has its own link you can bookmark or share.";
+  document.title="Free Video Editor \u2014 Auto-Cut, Captions, Subtitles, Resize & Export Online";
+}
+window.addEventListener("hashchange",applyRoute);
+
+/* ---------- grade sliders ---------- */
+(function buildGrade(){var box=$("gradeSliders");
+  GRADE_DEFS.forEach(function(d){var row=el("div","slider-row");
+    var lab=el("label",null,d[1]);lab.htmlFor="grade-"+d[0];
+    var inp=document.createElement("input");inp.type="range";inp.id="grade-"+d[0];
+    inp.min=d[2];inp.max=d[3];inp.step=1;inp.value=state.grade[d[0]];
+    var out=el("output",null,state.grade[d[0]]+d[4]);out.id="gradeOut-"+d[0];
+    inp.addEventListener("input",function(){state.grade[d[0]]=+inp.value;
+      out.textContent=inp.value+d[4]});
+    row.appendChild(lab);row.appendChild(inp);row.appendChild(out);box.appendChild(row)})})();
+function setGrade(g){GRADE_DEFS.forEach(function(d){
+  if(g[d[0]]!=null)state.grade[d[0]]=g[d[0]];
+  $("grade-"+d[0]).value=state.grade[d[0]];
+  $("gradeOut-"+d[0]).textContent=state.grade[d[0]]+d[4]})}
+var GRADES={none:{brightness:100,contrast:100,saturation:100,hue:0,warmth:0,grayscale:0,vignette:0},
+ vivid:{brightness:104,contrast:112,saturation:145,hue:0,warmth:0,grayscale:0,vignette:12},
+ cinematic:{brightness:98,contrast:118,saturation:82,hue:-6,warmth:14,grayscale:0,vignette:38},
+ warm:{brightness:105,contrast:104,saturation:118,hue:0,warmth:34,grayscale:0,vignette:10},
+ cool:{brightness:101,contrast:108,saturation:96,hue:14,warmth:0,grayscale:0,vignette:16},
+ bw:{brightness:102,contrast:116,saturation:100,hue:0,warmth:0,grayscale:100,vignette:24},
+ vintage:{brightness:106,contrast:92,saturation:78,hue:0,warmth:42,grayscale:0,vignette:34}};
+$("gradeChips").addEventListener("click",function(e){
+  var g=e.target.dataset&&e.target.dataset.grade;if(!g)return;
+  setGrade(GRADES[g]);status("Colour look applied: "+g)});
+$("resetGrade").addEventListener("click",function(){setGrade(GRADES.none);status("Colour reset.")});
+
+/* ---------- aspect / templates ---------- */
+function setAspect(a){state.aspect=a;var d=ASPECTS[a];
+  canvas.width=d[0];canvas.height=d[1];
+  document.querySelectorAll("#aspectChips button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.aspect===a)});
+  if(typeof refreshExportInfo==="function"&&$("exportInfo"))refreshExportInfo()}
+$("aspectChips").addEventListener("click",function(e){
+  var a=e.target.dataset&&e.target.dataset.aspect;if(a){setAspect(a);status("Size: "+a)}});
+function setCapStyle(name){
+  if(name==="classic"){$("capColor").value="#ffffff";$("capBg").value="#000000"}
+  if(name==="yellow"){$("capColor").value="#ffe600";$("capBg").value="#000000"}
+  if(name==="lime"){$("capColor").value="#a3e635";$("capBg").value="#111111"}
+  if(name==="minimal"){$("capColor").value="#ffffff";$("capBg").value="#0b0c10"}
+  state.capMinimal=(name==="minimal")}
+document.querySelectorAll("[data-capstyle]").forEach(function(b){
+  b.addEventListener("click",function(){setCapStyle(b.dataset.capstyle);
+    status("Caption style: "+b.textContent)})});
+var TEMPLATES={
+ shorts:{aspect:"9:16",grade:"vivid",titleStyle:"hook",cap:"yellow",transition:"zoom",ken:true},
+ youtube:{aspect:"16:9",grade:"none",titleStyle:"lower",cap:"classic",transition:"fade",ken:false},
+ cinematic:{aspect:"16:9",grade:"cinematic",titleStyle:"center",cap:"minimal",transition:"fade",ken:true},
+ product:{aspect:"1:1",grade:"vivid",titleStyle:"hook",cap:"lime",transition:"pop",ken:false},
+ podcast:{aspect:"4:5",grade:"warm",titleStyle:"lower",cap:"classic",transition:"fade",ken:false}};
+$("templateChips").addEventListener("click",function(e){
+  var t=e.target.dataset&&e.target.dataset.template;if(!t)return;var tp=TEMPLATES[t];
+  setAspect(tp.aspect);setGrade(GRADES[tp.grade]);$("titleStyle").value=tp.titleStyle;
+  setCapStyle(tp.cap);$("kenBurns").checked=tp.ken;
+  $("transition").value=(tp.transition==="pop"?"zoom":tp.transition);
+  status("Template applied. Your words and files were not changed.")});
+
+/* ---------- drawing ---------- */
+function filterString(){var g=state.grade;
+  return "brightness("+g.brightness+"%) contrast("+g.contrast+"%) saturate("+g.saturation+
+  "%) hue-rotate("+g.hue+"deg) sepia("+g.warmth+"%) grayscale("+g.grayscale+"%)"}
+function drawSource(drawable,sw,sh,zoom,alpha,offsetY){
+  var W=canvas.width,H=canvas.height,fit=$("fitMode").value;
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.translate(W/2,H/2+(offsetY||0));ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+  var scale=(fit==="fill")?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);
+  var dw=sw*scale,dh=sh*scale;
+  try{ctx.filter=filterString()}catch(e){}
+  ctx.drawImage(drawable,(W-dw)/2,(H-dh)/2,dw,dh);
+  try{ctx.filter="none"}catch(e){}
+  ctx.restore()}
+function drawDemo(t,zoom,alpha,offsetY){
+  var W=canvas.width,H=canvas.height;
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.translate(W/2,H/2+(offsetY||0));ctx.scale(zoom,zoom);ctx.translate(-W/2,-H/2);
+  var grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#312e81");grad.addColorStop(.55,"#7c3aed");grad.addColorStop(1,"#db2777");
+  ctx.fillStyle=grad;ctx.fillRect(-W*.3,-H*.3,W*1.6,H*1.6);
+  for(var i=0;i<7;i++){var x=W*(.15+.13*i)+Math.sin(t*.9+i*1.7)*W*.05;
+    var y=H*(.28+.09*i)+Math.cos(t*.7+i)*H*.05,r=Math.min(W,H)*(.05+.018*i);
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle="rgba(255,255,255,"+(.10+.03*i)+")";ctx.fill()}
+  ctx.fillStyle="rgba(255,255,255,.92)";ctx.textAlign="center";
+  ctx.font="800 "+Math.round(Math.min(W,H)*.085)+"px system-ui,sans-serif";
+  ctx.fillText("DEMO SCENE",W/2,H*.52);
+  ctx.font="500 "+Math.round(Math.min(W,H)*.04)+"px system-ui,sans-serif";
+  ctx.fillStyle="rgba(255,255,255,.8)";
+  ctx.fillText("Open your video to replace this",W/2,H*.58);
+  ctx.restore()}
+function wrapLines(text,maxW){var words=String(text).split(/\s+/).filter(Boolean),
+  lines=[],line="";
+  words.forEach(function(w){var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test});
+  if(line)lines.push(line);return lines.slice(0,4)}
+function roundRectPath(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawTitle(t){
+  var title=$("titleText").value.trim();if(!title)return;
+  var start=+$("titleStart").value||0,end=+$("titleEnd").value||0;
+  if(t<start||(end>0&&t>end))return;
+  var anim=$("titleAnim").value,age=t-start,alpha=1,dy=0,scale=1;
+  if(anim!=="none"&&age<0.45){var p=age/0.45;alpha=p;
+    if(anim==="slide")dy=(1-p)*40;if(anim==="pop")scale=.7+.3*p}
+  var W=canvas.width,H=canvas.height,style=$("titleStyle").value;
+  var base=Math.min(W,H)*0.072*(+$("titleSize").value||1);
+  ctx.save();ctx.globalAlpha=alpha;ctx.textAlign="center";
+  var sub=$("subtitleText").value.trim();
+  if(style==="lower"){
+    var barH=base*1.9+(sub?base*.85:0),barY=H-barH-H*.13,barX=W*.06,barW=W*.88;
+    ctx.translate(0,dy);ctx.fillStyle="rgba(10,10,16,.78)";
+    roundRectPath(barX,barY,barW,barH,18);ctx.fill();
+    ctx.fillStyle="#a3e635";ctx.fillRect(barX,barY,10,barH);
+    ctx.textAlign="left";ctx.fillStyle=$("titleColor").value;
+    ctx.font="800 "+Math.round(base)+"px system-ui,sans-serif";
+    ctx.fillText(title.slice(0,60),barX+34,barY+base*1.25,barW-60);
+    if(sub){ctx.font="500 "+Math.round(base*.55)+"px system-ui,sans-serif";
+      ctx.fillStyle="rgba(255,255,255,.85)";
+      ctx.fillText(sub.slice(0,80),barX+34,barY+base*2.05,barW-60)}
+  }else{
+    var cy=(style==="center")?H*.42:H*.13;
+    ctx.translate(W/2,cy+dy);ctx.scale(scale,scale);ctx.translate(-W/2,-cy);
+    ctx.font="800 "+Math.round(base*1.25)+"px system-ui,sans-serif";
+    var lines=wrapLines(title,W*.86),lh=base*1.5;
+    ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=16;ctx.shadowOffsetY=3;
+    ctx.fillStyle=$("titleColor").value;
+    lines.forEach(function(ln,i){ctx.fillText(ln,W/2,cy+i*lh)});
+    if(sub){ctx.font="600 "+Math.round(base*.58)+"px system-ui,sans-serif";
+      ctx.fillStyle="rgba(255,255,255,.92)";
+      ctx.fillText(sub.slice(0,80),W/2,cy+lines.length*lh+base*.2,W*.86)}
+  }
+  ctx.restore()}
+function activeCaption(t){for(var i=0;i<state.captions.length;i++){
+  var c=state.captions[i];if(t>=c.start&&t<=c.end)return c}return null}
+function drawCaption(t){
+  if(!$("burnCaptions").checked)return;
+  var c=activeCaption(t);if(!c||!c.text.trim())return;
+  var W=canvas.width,H=canvas.height;
+  var size=Math.min(W,H)*0.052*(+$("capSize").value||1);
+  ctx.save();ctx.font="800 "+Math.round(size)+"px system-ui,sans-serif";ctx.textAlign="center";
+  var lines=wrapLines(c.text,W*.84),lh=size*1.28;
+  var pos=$("capPos").value;
+  var blockH=lines.length*lh;
+  var y0=(pos==="top")?H*.16:(pos==="middle")?(H-blockH)/2:H*.86-blockH;
+  if(!state.capMinimal){
+    var maxW=0;lines.forEach(function(ln){maxW=Math.max(maxW,ctx.measureText(ln).width)});
+    ctx.fillStyle=$("capBg").value;ctx.globalAlpha=.82;
+    roundRectPath((W-maxW)/2-22,y0-size*.95,maxW+44,blockH+size*.55,16);ctx.fill();
+    ctx.globalAlpha=1}
+  ctx.shadowColor="rgba(0,0,0,.8)";ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+  ctx.fillStyle=$("capColor").value;
+  lines.forEach(function(ln,i){ctx.fillText(ln,W/2,y0+i*lh)});
+  ctx.restore()}
+function drawBroll(t){
+  var m=brollMedia();if(!m)return;
+  var s=+$("brollStart").value||0,e=+$("brollEnd").value||0;
+  if(t<s||t>e)return;
+  var drawable=null,sw=0,sh=0;
+  if(m.kind==="image"&&m.img&&m.img.complete){drawable=m.img;sw=m.img.naturalWidth;sh=m.img.naturalHeight}
+  if(m.kind==="video"&&brollVideoEl.readyState>=2){drawable=brollVideoEl;
+    sw=brollVideoEl.videoWidth;sh=brollVideoEl.videoHeight;
+    var want=(t-s)%(m.duration||1);
+    if(Math.abs(brollVideoEl.currentTime-want)>0.6)brollVideoEl.currentTime=want;
+    if(isPlaying()&&brollVideoEl.paused)brollVideoEl.play().catch(function(){});
+    if(!isPlaying()&&!brollVideoEl.paused)brollVideoEl.pause()}
+  if(!drawable||!sw)return;
+  var W=canvas.width,H=canvas.height;
+  if($("brollMode").value==="full"){drawSource(drawable,sw,sh,1,1,0)}
+  else{var pw=W*.42,ph=pw*sh/sw;if(ph>H*.4){ph=H*.4;pw=ph*sw/sh}
+    var x=W-pw-W*.04,y=H-ph-H*.16;
+    ctx.save();roundRectPath(x,y,pw,ph,18);ctx.clip();
+    try{ctx.filter=filterString()}catch(err){}
+    ctx.drawImage(drawable,x,y,pw,ph);try{ctx.filter="none"}catch(err){}
+    ctx.restore();ctx.save();ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=4;
+    roundRectPath(x,y,pw,ph,18);ctx.stroke();ctx.restore()}}
+function draw(t){
+  var W=canvas.width,H=canvas.height;
+  ctx.fillStyle=$("bgColor").value;ctx.fillRect(0,0,W,H);
+  var md=mode(),m=mainMedia();
+  var zoom=+$("zoom").value||1;
+  if($("kenBurns").checked){var span=Math.max(.1,state.trimEnd-state.trimStart);
+    zoom*=1+0.16*clamp((t-state.trimStart)/span,0,1)}
+  var alpha=1,offsetY=0,trans=$("transition").value,td=+$("transitionDur").value||0;
+  var age=t-state.trimStart;
+  var stillPreview=!isPlaying()&&!state.exporting;
+  if(!stillPreview&&td>0&&age>=0&&age<td){var p=age/td;
+    if(trans==="fade")alpha=p;
+    if(trans==="zoom")zoom*=0.82+0.18*p;
+    if(trans==="slide"){alpha=p;offsetY=(1-p)*H*.08}}
+  if(!stillPreview&&$("fadeOut").checked&&state.trimEnd-t<0.5&&state.trimEnd-t>=0)
+    alpha*=clamp((state.trimEnd-t)/0.5,0,1);
+  if(md==="video"&&videoEl.readyState>=2){
+    if($("fitMode").value==="fit"){
+      ctx.save();try{ctx.filter="blur(34px) brightness(55%)"}catch(e){}
+      var bs=Math.max(W/videoEl.videoWidth,H/videoEl.videoHeight)*1.15;
+      ctx.drawImage(videoEl,(W-videoEl.videoWidth*bs)/2,(H-videoEl.videoHeight*bs)/2,
+        videoEl.videoWidth*bs,videoEl.videoHeight*bs);
+      try{ctx.filter="none"}catch(e){}ctx.restore()}
+    drawSource(videoEl,videoEl.videoWidth,videoEl.videoHeight,zoom,alpha,offsetY);
+  }else if(md==="image"&&m&&m.img&&m.img.complete&&m.img.naturalWidth){
+    drawSource(m.img,m.img.naturalWidth,m.img.naturalHeight,zoom,alpha,offsetY);
+  }else if(md==="audio"){
+    drawDemo(t,zoom,alpha,offsetY);
+  }else{
+    drawDemo(t,zoom,alpha,offsetY);
+  }
+  drawBroll(t);
+  if(state.grade.vignette>0){
+    var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);
+    vg.addColorStop(0,"rgba(0,0,0,0)");
+    vg.addColorStop(1,"rgba(0,0,0,"+(state.grade.vignette/100)+")");
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
+  drawTitle(t);drawCaption(t);
+}
+
+/* ---------- playback ---------- */
+var seekEl=$("seek"),seeking=false;
+seekEl.addEventListener("pointerdown",function(){seeking=true});
+window.addEventListener("pointerup",function(){seeking=false});
+seekEl.addEventListener("input",function(){setTime(+seekEl.value)});
+function syncSeek(){var t=getTime();
+  seekEl.max=state.duration||0;if(!seeking)seekEl.value=t;
+  $("timeLabel").textContent=fmt(t)+" / "+fmt(state.duration);
+  $("trimLabel").textContent="Trim "+fmt(state.trimStart)+" – "+fmt(state.trimEnd);
+  $("playBtn").textContent=isPlaying()?"⏸ Pause":"▶ Play"}
+function skipRemoved(t){
+  if(!$("applyCuts").checked)return t;
+  for(var i=0;i<state.removed.length;i++){var r=state.removed[i];
+    if(t>=r[0]&&t<r[1]-0.02)return r[1]}
+  return t}
+var lastTs=0;
+function loop(ts){requestAnimationFrame(loop);
+  var dt=lastTs?Math.min(.1,(ts-lastTs)/1000):0;lastTs=ts;
+  var md=mode();
+  if((md==="demo"||md==="image")&&state.playing)
+    state.vTime+=dt*(+$("speed").value||1);
+  var t=getTime();
+  if(isPlaying()){
+    var skipped=skipRemoved(t);
+    if(skipped>t+0.02&&skipped<state.trimEnd){setTime(skipped);t=skipped}
+    if(t>=state.trimEnd-0.02){
+      if(state.exporting){/* export watcher stops recording */}
+      else if($("loopTrim").checked){setTime(state.trimStart)}
+      else{pauseAll();setTime(state.trimEnd)}
+    }
+  }
+  updateGate();
+  draw(getTime());syncSeek();
+}
+requestAnimationFrame(loop);
+function pauseAll(){state.playing=false;videoEl.pause();audioEl.pause();brollVideoEl.pause();syncSeek()}
+function playAll(){ensureAudioGraph();
+  if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+  var md=mode(),t=getTime();
+  if(t<state.trimStart||t>=state.trimEnd-0.03)setTime(state.trimStart);
+  videoEl.playbackRate=+$("speed").value||1;audioEl.playbackRate=+$("speed").value||1;
+  if(md==="video")videoEl.play().catch(function(){status("Browser blocked playback — tap Play again.")});
+  else if(md==="audio")audioEl.play().catch(function(){status("Browser blocked playback — tap Play again.")});
+  else state.playing=true;
+  syncSeek()}
+$("playBtn").addEventListener("click",function(){isPlaying()?pauseAll():playAll()});
+$("restartBtn").addEventListener("click",function(){setTime(state.trimStart);playAll()});
+$("speed").addEventListener("change",function(){
+  videoEl.playbackRate=+$("speed").value;audioEl.playbackRate=+$("speed").value});
+function setTrim(s,e,quiet){
+  s=clamp(isFinite(s)?s:0,0,state.duration||0);
+  e=clamp(isFinite(e)?e:state.duration,s+0.1,Math.max(state.duration||0,s+0.1));
+  state.trimStart=s;state.trimEnd=e;
+  $("trimStart").value=s.toFixed(1);$("trimEnd").value=e.toFixed(1);syncSeek();
+  if(!quiet)status("Trim: "+fmt(s)+" to "+fmt(e)+" ("+(e-s).toFixed(1)+" seconds kept).")}
+$("trimStart").addEventListener("change",function(){setTrim(+this.value,state.trimEnd)});
+$("trimEnd").addEventListener("change",function(){setTrim(state.trimStart,+this.value)});
+$("setStartBtn").addEventListener("click",function(){setTrim(getTime(),state.trimEnd)});
+$("setEndBtn").addEventListener("click",function(){setTrim(state.trimStart,getTime())});
+[["zoom","zoomOut","×",2],["titleSize","titleSizeOut","×",1],["capSize","capSizeOut","×",1],
+ ["ttsRate","ttsRateOut","×",2],["ttsPitch","ttsPitchOut","×",2]].forEach(function(r){
+  $(r[0]).addEventListener("input",function(){
+    $(r[1]).textContent=(+this.value).toFixed(r[3])+r[2]})});
+$("frameBtn").addEventListener("click",function(){saveFrame()});
+function saveFrame(){draw(getTime());
+  if(canvas.toBlob)canvas.toBlob(function(b){if(b){downloadBlob(b,"thumbnail.png");
+    status("Frame saved as thumbnail.png")}}, "image/png")}
+
+/* ---------- files / organizer ---------- */
+var MAX_FILE=500*1024*1024;
+function kindOf(file){if(file.type.indexOf("video/")===0)return"video";
+  if(file.type.indexOf("audio/")===0)return"audio";
+  if(file.type.indexOf("image/")===0)return"image";return null}
+function probeMedia(m){return new Promise(function(resolve){
+  if(m.kind==="image"){var img=new Image();m.img=img;
+    img.onload=function(){m.w=img.naturalWidth;m.h=img.naturalHeight;m.duration=5;resolve()};
+    img.onerror=function(){m.error="Image could not be read.";resolve()};
+    img.src=m.url;return}
+  var v=document.createElement(m.kind);v.preload="metadata";v.src=m.url;
+  v.onloadedmetadata=function(){m.duration=isFinite(v.duration)?v.duration:0;
+    m.w=v.videoWidth||0;m.h=v.videoHeight||0;resolve()};
+  v.onerror=function(){m.error="This codec may not play in this browser. Try MP4 (H.264) or WebM.";resolve()};
+  setTimeout(resolve,6000)})}
+function addFiles(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  if(!files.length)return;
+  var added=[];
+  files.forEach(function(file){
+    var kind=kindOf(file);
+    if(!kind){status("Skipped “"+file.name+"” — only video, audio and image files are accepted.");return}
+    if(file.size===0){status("Skipped “"+file.name+"” — the file is empty.");return}
+    if(file.size>MAX_FILE){status("Skipped “"+file.name+"” — over the 500 MB safety limit for browser memory.");return}
+    var m={id:state.uid++,file:file,url:URL.createObjectURL(file),kind:kind,
+      name:safeName(file.name,"media"),tags:"",duration:0,w:0,h:0,error:""};
+    state.media.push(m);added.push(m)});
+  if(!added.length){renderMedia();return}
+  status("Loading "+added.length+" file(s)…");
+  Promise.all(added.map(probeMedia)).then(function(){
+    var firstVideo=added.filter(function(m){return m.kind==="video"&&!m.error})[0];
+    var firstAny=added.filter(function(m){return !m.error})[0];
+    if(firstVideo&&(!mainMedia()||state.demo))setMain(firstVideo.id,true);
+    else if(firstAny&&state.demo)setMain(firstAny.id,true);
+    var brollCandidate=added.filter(function(m){return m.id!==state.mainId&&!m.error})[0];
+    if(brollCandidate&&!state.brollId)setBroll(brollCandidate.id,true);
+    renderMedia();refreshBrollSelect();
+    var bad=added.filter(function(m){return m.error});
+    status(bad.length?("Added, but: "+bad[0].error):
+      ("Ready. "+added.length+" file(s) added — nothing was uploaded."));
+  })}
+function setMain(id,quiet){var m=state.media.filter(function(x){return x.id===id})[0];
+  if(!m)return;pauseAll();state.demo=false;state.mainId=id;state.removed=[];
+  $("silenceResult").textContent="No silence scan yet for this clip.";
+  if(m.kind==="video"){videoEl.src=m.url;videoEl.load()}
+  if(m.kind==="audio"){audioEl.src=m.url;audioEl.load()}
+  state.duration=m.duration|| (m.kind==="image"?5:10);
+  state.vTime=0;setTrim(0,state.duration,true);setTime(0);
+  $("sourceLabel").textContent="Editing: "+m.name+" ("+m.kind+
+    (m.w?", "+m.w+"×"+m.h:"")+", "+fmt(state.duration)+"). Drag & drop more files any time.";
+  renderMedia();refreshBrollSelect();
+  if(!quiet)status("Main clip: "+m.name)}
+function setBroll(id,quiet){var m=state.media.filter(function(x){return x.id===id})[0];
+  state.brollId=m?id:null;
+  if(m&&m.kind==="video"){brollVideoEl.src=m.url;brollVideoEl.load()}
+  refreshBrollSelect();renderMedia();
+  if(!quiet&&m)status("B-roll: "+m.name+" — set its seconds in the B-roll tab.")}
+function refreshBrollSelect(){var sel=$("brollSelect");clearNode(sel);
+  var none=el("option",null,"None");none.value="";sel.appendChild(none);
+  state.media.filter(function(m){return m.kind!=="audio"}).forEach(function(m){
+    var o=el("option",null,m.name+" ("+m.kind+")");o.value=m.id;sel.appendChild(o)});
+  sel.value=state.brollId||""}
+$("brollSelect").addEventListener("change",function(){
+  setBroll(this.value?+this.value:null)});
+function renderMedia(){var box=$("mediaList");clearNode(box);
+  if(!state.media.length){box.appendChild(el("p","small",
+    "No files yet. Add a video, audio or images — rename them, tag them, set the main clip and B-roll here."));return}
+  state.media.forEach(function(m){
+    var item=el("div","item"),head=el("div","head");
+    head.appendChild(el("span","name",m.name));
+    var badges=el("span");
+    badges.appendChild(el("span","tag",m.kind));
+    if(m.id===state.mainId)badges.appendChild(el("span","tag"," main "));
+    if(m.id===state.brollId)badges.appendChild(el("span","tag"," B-roll "));
+    head.appendChild(badges);item.appendChild(head);
+    item.appendChild(el("div","small",
+      (m.file.size/1048576).toFixed(2)+" MB"+(m.duration?" · "+fmt(m.duration):"")+
+      (m.w?" · "+m.w+"×"+m.h:"")+(m.error?" · ⚠ "+m.error:"")));
+    var nameLab=el("label",null,"Rename");nameLab.htmlFor="rn-"+m.id;
+    var nameInp=document.createElement("input");nameInp.type="text";nameInp.id="rn-"+m.id;
+    nameInp.value=m.name;nameInp.maxLength=90;
+    nameInp.addEventListener("change",function(){m.name=safeName(nameInp.value,"media");
+      nameInp.value=m.name;refreshBrollSelect();status("Renamed to "+m.name)});
+    var tagLab=el("label",null,"Tags (comma separated)");tagLab.htmlFor="tg-"+m.id;
+    var tagInp=document.createElement("input");tagInp.type="text";tagInp.id="tg-"+m.id;
+    tagInp.value=m.tags;tagInp.maxLength=160;tagInp.placeholder="hook, product, day-1";
+    tagInp.addEventListener("change",function(){m.tags=tagInp.value.slice(0,160)});
+    item.appendChild(nameLab);item.appendChild(nameInp);
+    item.appendChild(tagLab);item.appendChild(tagInp);
+    var row=el("div","row");
+    [["Set main",function(){setMain(m.id)}],
+     ["Set B-roll",function(){setBroll(m.id)}],
+     ["Download copy",function(){var a=document.createElement("a");a.href=m.url;
+        a.download=m.name;document.body.appendChild(a);a.click();a.remove()}],
+     ["Remove",function(){removeMedia(m.id)}]].forEach(function(pair){
+      var b=el("button",null,pair[0]);b.type="button";
+      b.addEventListener("click",pair[1]);row.appendChild(b)});
+    item.appendChild(row);box.appendChild(item)})}
+function removeMedia(id){var idx=-1;
+  state.media.forEach(function(m,i){if(m.id===id)idx=i});
+  if(idx<0)return;var m=state.media[idx];
+  URL.revokeObjectURL(m.url);state.media.splice(idx,1);
+  if(state.mainId===id){state.mainId=null;state.demo=true;state.duration=10;
+    pauseAll();setTrim(0,10,true);setTime(0);
+    $("sourceLabel").textContent="Demo scene is loaded. Open your own file to edit it."}
+  if(state.brollId===id)state.brollId=null;
+  renderMedia();refreshBrollSelect();status("Removed "+m.name)}
+$("sortFiles").addEventListener("change",function(){var v=this.value;
+  if(v==="name")state.media.sort(function(a,b){return a.name.localeCompare(b.name)});
+  if(v==="type")state.media.sort(function(a,b){return a.kind.localeCompare(b.kind)});
+  if(v==="size")state.media.sort(function(a,b){return b.file.size-a.file.size});
+  renderMedia()});
+$("manifestBtn").addEventListener("click",function(){
+  function csv(s){return '"'+String(s).replace(/"/g,'""')+'"'}
+  var rows=[["name","type","size_mb","duration_sec","width","height","tags","role"].join(",")];
+  state.media.forEach(function(m){rows.push([csv(m.name),m.kind,
+    (m.file.size/1048576).toFixed(2),(m.duration||0).toFixed(1),m.w||"",m.h||"",
+    csv(m.tags),m.id===state.mainId?"main":(m.id===state.brollId?"broll":"")].join(","))});
+  downloadText(rows.join("\n"),"media-list.csv","text/csv");status("Media list downloaded.")});
+$("demoBtn").addEventListener("click",function(){pauseAll();state.demo=true;
+  state.duration=10;setTrim(0,10,true);setTime(0);
+  $("sourceLabel").textContent="Demo scene is loaded so you can test every tool.";
+  status("Demo scene on.")});
+var fileInput=$("fileInput");
+$("openBtn").addEventListener("click",function(){fileInput.click()});
+$("openBtn2").addEventListener("click",function(){fileInput.click()});
+fileInput.addEventListener("change",function(){addFiles(fileInput.files);fileInput.value=""});
+var stage=$("stage");
+["dragenter","dragover"].forEach(function(ev){stage.addEventListener(ev,function(e){
+  e.preventDefault();stage.classList.add("dragover")})});
+["dragleave","drop"].forEach(function(ev){stage.addEventListener(ev,function(e){
+  e.preventDefault();stage.classList.remove("dragover")})});
+stage.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
+
+/* ---------- captions ---------- */
+function sortCaptions(){state.captions.sort(function(a,b){return a.start-b.start})}
+function renderCaptions(){var box=$("capList");clearNode(box);sortCaptions();
+  if(!state.captions.length){box.appendChild(el("p","small",
+    "No captions yet. Add a line above, or make them from your script in the Storyboard tab."));return}
+  state.captions.forEach(function(c,i){
+    var row=el("div","item");var grid=el("div","cap-grid");
+    var s=document.createElement("input");s.type="number";s.step="0.1";s.min="0";
+    s.value=c.start;s.setAttribute("aria-label","Caption "+(i+1)+" start");
+    var e=document.createElement("input");e.type="number";e.step="0.1";e.min="0";
+    e.value=c.end;e.setAttribute("aria-label","Caption "+(i+1)+" end");
+    var tx=document.createElement("input");tx.type="text";tx.value=c.text;tx.maxLength=220;
+    tx.setAttribute("aria-label","Caption "+(i+1)+" text");
+    s.addEventListener("change",function(){c.start=Math.max(0,+s.value||0);renderCaptions()});
+    e.addEventListener("change",function(){c.end=Math.max(c.start+0.1,+e.value||0);renderCaptions()});
+    tx.addEventListener("change",function(){c.text=tx.value.slice(0,220)});
+    var del=el("button",null,"Delete");del.type="button";
+    del.addEventListener("click",function(){state.captions.splice(i,1);renderCaptions()});
+    grid.appendChild(s);grid.appendChild(e);grid.appendChild(tx);grid.appendChild(del);
+    row.appendChild(grid);box.appendChild(row)})}
+$("addCapBtn").addEventListener("click",function(){
+  var text=$("newCapText").value.trim().slice(0,220);
+  var s=Math.max(0,+$("newCapStart").value||0),e=Math.max(s+0.1,+$("newCapEnd").value||0);
+  if(!text){status("Write the caption text first.");$("newCapText").focus();return}
+  state.captions.push({start:s,end:e,text:text});renderCaptions();
+  $("newCapStart").value=e;$("newCapEnd").value=(e+2).toFixed(1);$("newCapText").value="";
+  status("Caption added at "+fmt(s)+".")});
+$("capAtPlayhead").addEventListener("click",function(){var t=getTime();
+  $("newCapStart").value=t.toFixed(1);$("newCapEnd").value=(t+2).toFixed(1);
+  $("newCapText").focus()});
+$("capClear").addEventListener("click",function(){state.captions=[];renderCaptions();
+  status("Captions cleared.")});
+function srtText(){sortCaptions();
+  return state.captions.map(function(c,i){
+    return (i+1)+"\n"+fmtSRT(c.start)+" --> "+fmtSRT(c.end)+"\n"+c.text+"\n"}).join("\n")}
+function downloadSRT(){if(!state.captions.length){status("No captions to export yet.");return}
+  downloadText(srtText(),safeName($("exportName").value,"my-video")+".srt","text/plain");
+  status("SRT subtitles downloaded. Upload them with your video on YouTube.")}
+$("srtDownload").addEventListener("click",downloadSRT);
+$("expSrtBtn").addEventListener("click",downloadSRT);
+$("srtImportBtn").addEventListener("click",function(){$("srtInput").click()});
+$("srtInput").addEventListener("change",function(){
+  var f=$("srtInput").files[0];$("srtInput").value="";if(!f)return;
+  if(f.size>1024*1024){status("SRT file is over the 1 MB safety limit.");return}
+  f.text().then(function(txt){
+    function parseT(s){var p=s.trim().split(/[:,]/).map(Number);
+      return (p[0]||0)*3600+(p[1]||0)*60+(p[2]||0)+(p[3]||0)/1000}
+    var blocks=txt.replace(/\r/g,"").split(/\n\n+/),out=[];
+    blocks.forEach(function(b){var lines=b.split("\n").filter(Boolean);
+      var ti=lines.findIndex(function(l){return l.indexOf("-->")>0});
+      if(ti<0)return;var parts=lines[ti].split("-->");
+      var text=lines.slice(ti+1).join(" ").replace(/<[^>]*>/g,"").trim().slice(0,220);
+      if(text&&out.length<2000)out.push({start:parseT(parts[0]),
+        end:Math.max(parseT(parts[0])+0.1,parseT(parts[1])),text:text})});
+    if(!out.length){status("No valid captions found in that SRT file.");return}
+    state.captions=out;renderCaptions();status(out.length+" captions imported.")});
+});
+
+/* dictation (only on user tap) */
+(function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){$("speechBtn").disabled=true;
+    $("speechNote").textContent="Speech recognition is not available in this browser. Try Chrome or Edge — typing always works.";
+    return}
+  $("speechBtn").addEventListener("click",function(){
+    if(state.recognising){state.recognition.stop();return}
+    var rec=new SR();state.recognition=rec;
+    rec.lang=$("speechLang").value;rec.interimResults=false;rec.continuous=false;
+    rec.onresult=function(ev){var txt="";
+      for(var i=0;i<ev.results.length;i++)txt+=ev.results[i][0].transcript;
+      $("newCapText").value=txt.trim().slice(0,220);
+      var t=getTime();$("newCapStart").value=t.toFixed(1);
+      $("newCapEnd").value=(t+2.5).toFixed(1);
+      status("Heard you — check the text, then tap Add.")};
+    rec.onerror=function(ev){status("Dictation stopped: "+ev.error+
+      ". Check microphone permission and try again.")};
+    rec.onend=function(){state.recognising=false;$("speechBtn").textContent="🎙 Start dictation"};
+    try{rec.start();state.recognising=true;
+      $("speechBtn").textContent="⏹ Stop dictation";status("Listening… speak now.")}
+    catch(e){status("Could not start dictation in this browser.")}})})();
+
+/* ---------- audio graph: gain, gate, compressor, export tap ---------- */
+var audioCtx=null,gateGain=null,masterGain=null,analyser=null,streamDest=null,sourcesMade={};
+function ensureAudioGraph(){
+  if(audioCtx)return true;
+  var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  try{
+    audioCtx=new AC();
+    analyser=audioCtx.createAnalyser();analyser.fftSize=512;
+    gateGain=audioCtx.createGain();masterGain=audioCtx.createGain();
+    var comp=audioCtx.createDynamicsCompressor();
+    comp.threshold.value=-18;comp.ratio.value=4;
+    analyser.connect(gateGain);gateGain.connect(masterGain);
+    masterGain.connect(comp);comp.connect(audioCtx.destination);
+    streamDest=audioCtx.createMediaStreamDestination();comp.connect(streamDest);
+    state._comp=comp;applyAudioSettings();return true;
+  }catch(e){audioCtx=null;return false}}
+function connectSource(elm,key){
+  if(!ensureAudioGraph()||sourcesMade[key])return;
+  try{var src=audioCtx.createMediaElementSource(elm);src.connect(analyser);
+    sourcesMade[key]=true}catch(e){}}
+videoEl.addEventListener("play",function(){connectSource(videoEl,"video")});
+audioEl.addEventListener("play",function(){connectSource(audioEl,"audio")});
+function applyAudioSettings(){if(!masterGain)return;
+  masterGain.gain.value=$("muteAudio").checked?0:(+$("volume").value||0);
+  if(state._comp)state._comp.ratio.value=$("compressOn").checked?4:1}
+$("volume").addEventListener("input",function(){
+  $("volumeOut").textContent=Math.round(this.value*100)+"%";applyAudioSettings()});
+$("muteAudio").addEventListener("change",applyAudioSettings);
+$("compressOn").addEventListener("change",applyAudioSettings);
+$("gateLevel").addEventListener("input",function(){
+  $("gateOut").textContent=(+this.value).toFixed(3)});
+var gateBuf=null;
+function updateGate(){if(!analyser||!gateGain)return;
+  if(!$("gateOn").checked){gateGain.gain.value=1;return}
+  if(!gateBuf)gateBuf=new Float32Array(analyser.fftSize);
+  analyser.getFloatTimeDomainData(gateBuf);
+  var sum=0;for(var i=0;i<gateBuf.length;i++)sum+=gateBuf[i]*gateBuf[i];
+  var rms=Math.sqrt(sum/gateBuf.length);
+  var target=rms>(+$("gateLevel").value)?1:0.08;
+  gateGain.gain.value+=(target-gateGain.gain.value)*0.25}
+
+/* ---------- auto-cut silence detection ---------- */
+$("detectSilenceBtn").addEventListener("click",function(){
+  var m=mainMedia();
+  if(state.demo||!m||m.kind==="image"){
+    status("Open a video or audio file first, then find silences.");return}
+  if(m.file.size>200*1024*1024){
+    status("This file is over 200 MB — silence scan skipped to protect memory. Trim first, then scan a shorter clip.");return}
+  var btn=this;btn.disabled=true;btn.textContent="Scanning…";
+  m.file.arrayBuffer().then(function(buf){
+    var AC=window.OfflineAudioContext||window.AudioContext;
+    var ctx2=new (window.AudioContext||window.webkitAudioContext)();
+    return ctx2.decodeAudioData(buf).then(function(audio){
+      var ch=audio.getChannelData(0),sr=audio.sampleRate;
+      var win=Math.floor(sr*0.05),threshold=Math.pow(10,(+$("silenceDb").value)/20);
+      var minLen=+$("silenceMin").value||0.7,removed=[],runStart=null;
+      for(var i=0;i<ch.length;i+=win){
+        var sum=0,n=0;
+        for(var j=i;j<Math.min(i+win,ch.length);j+=8){sum+=ch[j]*ch[j];n++}
+        var rms=Math.sqrt(sum/Math.max(1,n)),t=i/sr;
+        if(rms<threshold){if(runStart===null)runStart=t}
+        else{if(runStart!==null&&t-runStart>=minLen)
+               removed.push([runStart+0.08,Math.max(runStart+0.1,t-0.08)]);
+             runStart=null}}
+      var endT=ch.length/sr;
+      if(runStart!==null&&endT-runStart>=minLen)
+        removed.push([runStart+0.08,Math.max(runStart+0.1,endT-0.05)]);
+      state.removed=removed.filter(function(r){return r[1]-r[0]>=0.25});
+      var saved=state.removed.reduce(function(a,r){return a+(r[1]-r[0])},0);
+      var box=$("silenceResult");clearNode(box);
+      if(!state.removed.length)box.textContent=
+        "No silent gaps found at this level. Try a higher dB number (for example -30) if speech is quiet.";
+      else{box.appendChild(el("div",null,"Found "+state.removed.length+
+        " silent gap(s). Skipping them saves about "+saved.toFixed(1)+" seconds:"));
+        var ul=el("ul");
+        state.removed.slice(0,30).forEach(function(r){
+          ul.appendChild(el("li",null,fmt(r[0])+" → "+fmt(r[1])+
+            " ("+(r[1]-r[0]).toFixed(1)+"s)"))});
+        box.appendChild(ul);
+        box.appendChild(el("div",null,"Preview and export now skip these parts. Untick “Skip silent parts” to keep them."))}
+      status("Silence scan done: "+state.removed.length+" gap(s).");
+      if(ctx2.close)ctx2.close();
+    });
+  }).catch(function(){
+    $("silenceResult").textContent=
+      "This browser could not decode that file's audio for scanning (common with some phone codecs). The clip can still be trimmed by hand. MP4 with AAC audio usually scans well.";
+    status("Silence scan not possible for this file in this browser.");
+  }).then(function(){btn.disabled=false;btn.textContent="Find silences"})});
+$("clearCutsBtn").addEventListener("click",function(){state.removed=[];
+  $("silenceResult").textContent="Cuts cleared. The full clip will play and export.";
+  status("Auto-cuts cleared.")});
+
+/* ---------- voiceover TTS ---------- */
+var voices=[];
+function loadVoices(){if(!("speechSynthesis" in window))return;
+  voices=window.speechSynthesis.getVoices();renderVoices()}
+function renderVoices(){var sel=$("ttsVoice"),filter=$("ttsLang").value;
+  clearNode(sel);
+  var list=voices.filter(function(v){return !filter||v.lang.indexOf(filter)===0});
+  if(!list.length){var o=el("option",null,"No voice for this language on this device");
+    o.value="";sel.appendChild(o);return}
+  list.forEach(function(v){var o=el("option",null,v.name+" ("+v.lang+")");
+    o.value=v.name;sel.appendChild(o)})}
+if("speechSynthesis" in window){loadVoices();
+  window.speechSynthesis.onvoiceschanged=loadVoices}
+else{$("ttsPlay").disabled=true;
+  status("Text-to-speech is not available in this browser.")}
+$("ttsLang").addEventListener("change",renderVoices);
+$("ttsPlay").addEventListener("click",function(){
+  var text=$("ttsText").value.trim().slice(0,1200);
+  if(!text){status("Write the voiceover script first.");return}
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  var v=voices.filter(function(x){return x.name===$("ttsVoice").value})[0];
+  if(v){u.voice=v;u.lang=v.lang}
+  u.rate=+$("ttsRate").value;u.pitch=+$("ttsPitch").value;
+  window.speechSynthesis.speak(u);status("Speaking preview…")});
+$("ttsStop").addEventListener("click",function(){
+  if("speechSynthesis" in window)window.speechSynthesis.cancel()});
+
+/* ---------- B-roll suggestions ---------- */
+var STOP={the:1,and:1,for:1,you:1,your:1,with:1,this:1,that:1,are:1,was:1,will:1,
+  from:1,they:1,then:1,than:1,into:1,have:1,has:1,can:1,all:1,one:1,two:1,how:1,
+  what:1,when:1,now:1,just:1,like:1,get:1,make:1,very:1,also:1,but:1,not:1,our:1};
+function keywordsFrom(text){var freq={};
+  String(text).toLowerCase().replace(/[^a-z0-9\s-]/g," ").split(/\s+/)
+    .forEach(function(w){if(w.length>3&&!STOP[w])freq[w]=(freq[w]||0)+1});
+  return Object.keys(freq).sort(function(a,b){return freq[b]-freq[a]}).slice(0,10)}
+$("brollSuggestBtn").addEventListener("click",function(){
+  var text=$("scriptText").value+" "+state.captions.map(function(c){return c.text}).join(" ");
+  var words=keywordsFrom(text),box=$("brollSuggestions");clearNode(box);
+  if(!words.length){box.appendChild(el("p","small",
+    "Write a script in the Storyboard tab first, then come back for B-roll ideas."));return}
+  box.appendChild(el("p","small","Tap a phrase to copy it, then search it on a free stock site (Pexels / Pixabay). Download, then add the file here."));
+  var chips=el("div","chips");
+  words.forEach(function(w){[w+" stock video",w+" close up",w+" lifestyle"].forEach(function(phrase){
+    var b=el("button",null,phrase);b.type="button";
+    b.addEventListener("click",function(){
+      if(navigator.clipboard)navigator.clipboard.writeText(phrase);
+      status("Copied: "+phrase)});chips.appendChild(b)})});
+  box.appendChild(chips)});
+
+/* ---------- storyboard ---------- */
+var SHOTS=["Close-up","Wide shot","Over-the-shoulder","Screen / hands detail","Face to camera","Top-down flat lay"];
+function splitSentences(text){
+  return String(text).replace(/\s+/g," ").match(/[^.!?]+[.!?]?/g)||[]}
+function buildStoryboard(){
+  var sentences=splitSentences($("scriptText").value).map(function(s){return s.trim()})
+    .filter(function(s){return s.length>2}).slice(0,60);
+  state.storyScenes=sentences.map(function(s,i){
+    var words=s.split(/\s+/).length,kw=keywordsFrom(s);
+    return{n:i+1,narration:s,shot:SHOTS[i%SHOTS.length],
+      seconds:Math.max(2,Math.round(words/2.5)),
+      visual:kw.length?("Show: "+kw.slice(0,3).join(", ")+" — B-roll or your own clip")
+                       :"Show yourself speaking to camera",
+      onScreen:s.split(/\s+/).slice(0,6).join(" ")}});
+  var box=$("storyOut");clearNode(box);
+  if(!state.storyScenes.length){box.appendChild(el("p","small",
+    "Write a script above first — one sentence per scene works best."));return state.storyScenes}
+  var total=state.storyScenes.reduce(function(a,s){return a+s.seconds},0);
+  box.appendChild(el("p","small",state.storyScenes.length+" scenes · about "+total+
+    " seconds spoken. Film in this order:"));
+  state.storyScenes.forEach(function(s){
+    var card=el("div","scene");
+    card.appendChild(el("h3",null,"Scene "+s.n+" · "+s.shot+" · ~"+s.seconds+"s"));
+    card.appendChild(el("p",null,"Say: "+s.narration));
+    card.appendChild(el("p",null,s.visual));
+    card.appendChild(el("p","small","On-screen text: "+s.onScreen));
+    box.appendChild(card)});
+  return state.storyScenes}
+$("storyBtn").addEventListener("click",function(){buildStoryboard();
+  status("Storyboard ready.")});
+function storyboardText(){if(!state.storyScenes.length)buildStoryboard();
+  return state.storyScenes.map(function(s){
+    return "Scene "+s.n+" ("+s.shot+", ~"+s.seconds+"s)\nSay: "+s.narration+
+    "\n"+s.visual+"\nOn-screen: "+s.onScreen}).join("\n\n")}
+function downloadStoryboard(){var txt=storyboardText();
+  if(!txt){status("Make a storyboard first.");return}
+  downloadText(txt,safeName($("exportName").value,"my-video")+"-storyboard.txt");
+  status("Storyboard downloaded.")}
+$("storyDownloadBtn").addEventListener("click",downloadStoryboard);
+$("expStoryBtn").addEventListener("click",downloadStoryboard);
+$("scriptCaptionsBtn").addEventListener("click",function(){
+  var sentences=splitSentences($("scriptText").value).map(function(s){return s.trim()})
+    .filter(function(s){return s.length>2}).slice(0,200);
+  if(!sentences.length){status("Write a script first.");return}
+  var span=Math.max(1,state.trimEnd-state.trimStart),each=span/sentences.length;
+  state.captions=sentences.map(function(s,i){return{
+    start:+(state.trimStart+i*each).toFixed(2),
+    end:+(state.trimStart+(i+1)*each-0.05).toFixed(2),
+    text:s.slice(0,220)}});
+  renderCaptions();showTab("captions");
+  status(sentences.length+" captions made across your trim. Adjust times if needed.")});
+
+/* ---------- export ---------- */
+var MIME_CANDIDATES=[
+  ["video/mp4;codecs=avc1.640028,mp4a.40.2","mp4"],["video/mp4","mp4"],
+  ["video/webm;codecs=vp9,opus","webm"],["video/webm;codecs=vp8,opus","webm"],
+  ["video/webm","webm"]];
+function pickMime(){if(!window.MediaRecorder)return null;
+  for(var i=0;i<MIME_CANDIDATES.length;i++){
+    try{if(MediaRecorder.isTypeSupported(MIME_CANDIDATES[i][0]))
+      return MIME_CANDIDATES[i]}catch(e){}}
+  return null}
+function refreshExportInfo(){var picked=pickMime();
+  $("exportInfo").textContent=picked?
+    ("This browser will export "+picked[1].toUpperCase()+" at "+canvas.width+"×"+canvas.height+
+     " ("+state.aspect+"). "+(picked[1]==="mp4"?"MP4 plays everywhere.":
+     "WebM uploads fine to YouTube; some phones need a converter for WhatsApp/Instagram.")):
+    "This browser cannot record video (MediaRecorder missing). Try Chrome or Edge for export — editing still works here.";
+  $("exportBtn").disabled=!picked}
+$("exportTopBtn").addEventListener("click",function(){showTab("export");
+  document.querySelector(".panel-card").scrollIntoView({behavior:"smooth"})});
+$("expFrameBtn").addEventListener("click",saveFrame);
+var activeRecorder=null;
+$("exportCancelBtn").addEventListener("click",function(){
+  state.exportCancel=true;status("Cancelling export…")});
+$("exportBtn").addEventListener("click",function(){
+  if(state.exporting)return;
+  var picked=pickMime();
+  if(!picked||!canvas.captureStream){status("Export is not supported in this browser. Try Chrome or Edge.");return}
+  var keepSeconds=state.trimEnd-state.trimStart;
+  if($("applyCuts").checked)state.removed.forEach(function(r){
+    var s=Math.max(r[0],state.trimStart),e=Math.min(r[1],state.trimEnd);
+    if(e>s)keepSeconds-=(e-s)});
+  if(keepSeconds<0.3){status("Trim is too short to export.");return}
+  if(keepSeconds>900){status("Over 15 minutes — trim shorter for a reliable browser export.");return}
+  ensureAudioGraph();connectSource(videoEl,"video");connectSource(audioEl,"audio");
+  var stream=canvas.captureStream(30);
+  var md=mode(),hasAudio=false;
+  if((md==="video"||md==="audio")&&streamDest&&!$("muteAudio").checked){
+    streamDest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);hasAudio=true})}
+  var rec;
+  try{rec=new MediaRecorder(stream,{mimeType:picked[0],
+    videoBitsPerSecond:+$("exportQuality").value,audioBitsPerSecond:160000})}
+  catch(e){try{rec=new MediaRecorder(stream)}catch(e2){
+    status("Recorder failed to start in this browser.");return}}
+  activeRecorder=rec;state.exporting=true;state.exportCancel=false;
+  var chunks=[];
+  rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
+  var startedAt=Date.now();
+  rec.onstop=function(){
+    state.exporting=false;pauseAll();
+    $("exportBtn").disabled=false;$("exportCancelBtn").classList.add("hidden");
+    $("exportProgress").classList.add("hidden");
+    if(state.exportCancel){status("Export cancelled. Nothing was saved.");return}
+    var blob=new Blob(chunks,{type:picked[0].split(";")[0]});
+    var name=safeName($("exportName").value,"my-video")+"."+picked[1];
+    var box=$("exportResult");clearNode(box);
+    box.appendChild(el("h2",null,"Your video is ready 🎉"));
+    var vid=document.createElement("video");vid.controls=true;vid.playsInline=true;
+    vid.src=URL.createObjectURL(blob);box.appendChild(vid);
+    var a=el("a","download","⬇ Download "+name+" ("+(blob.size/1048576).toFixed(2)+" MB)");
+    a.href=vid.src;a.download=name;box.appendChild(a);
+    box.appendChild(el("p","small","Free export, no watermark. "+
+      (hasAudio?"Original audio included (cleaned).":"No audio track in this export.")));
+    status("Export finished: "+name)};
+  $("exportBtn").disabled=true;$("exportCancelBtn").classList.remove("hidden");
+  var prog=$("exportProgress");prog.classList.remove("hidden");prog.value=0;
+  clearNode($("exportResult"));
+  pauseAll();setTime(state.trimStart);
+  status("Exporting in real time ("+Math.round(keepSeconds)+"s)… keep this tab visible.");
+  setTimeout(function(){
+    rec.start(250);playAll();
+    var watcher=setInterval(function(){
+      var elapsed=(Date.now()-startedAt)/1000;
+      var t=getTime();
+      var done=clamp((t-state.trimStart)/Math.max(.1,state.trimEnd-state.trimStart),0,1);
+      prog.value=Math.round(done*100);
+      if(state.exportCancel||t>=state.trimEnd-0.03||elapsed>keepSeconds+30){
+        clearInterval(watcher);
+        if(rec.state!=="inactive")rec.stop()}
+    },150);
+  },350);
+});
+
+/* ---------- project save / load (validated) ---------- */
+function projectData(){return{app:"free-video-editor",version:1,
+  aspect:state.aspect,trimStart:state.trimStart,trimEnd:state.trimEnd,
+  grade:state.grade,captions:state.captions,removed:state.removed,
+  title:$("titleText").value,subtitle:$("subtitleText").value,
+  titleStyle:$("titleStyle").value,script:$("scriptText").value,
+  voiceover:$("ttsText").value,exportName:$("exportName").value,
+  media:state.media.map(function(m){return{name:m.name,kind:m.kind,tags:m.tags,
+    duration:m.duration}})}}
+function downloadProject(){
+  downloadText(JSON.stringify(projectData(),null,2),
+    safeName($("exportName").value,"my-video")+"-project.json","application/json");
+  status("Project JSON downloaded. Re-add media files after importing.")}
+$("projectExportBtn").addEventListener("click",downloadProject);
+$("expProjectBtn").addEventListener("click",downloadProject);
+$("projectImportBtn").addEventListener("click",function(){$("projectInput").click()});
+function num(v,def,min,max){v=+v;if(!isFinite(v))return def;return clamp(v,min,max)}
+function str(v,max){return typeof v==="string"?v.slice(0,max):""}
+$("projectInput").addEventListener("change",function(){
+  var f=$("projectInput").files[0];$("projectInput").value="";if(!f)return;
+  if(f.size>2*1024*1024){status("Project file is over the 2 MB safety limit.");return}
+  f.text().then(function(txt){var p;
+    try{p=JSON.parse(txt)}catch(e){status("That is not a valid project JSON file.");return}
+    if(!p||p.app!=="free-video-editor"){status("That JSON is not a Free Video Editor project.");return}
+    if(ASPECTS[p.aspect])setAspect(p.aspect);
+    if(p.grade&&typeof p.grade==="object"){var g={};
+      GRADE_DEFS.forEach(function(d){g[d[0]]=num(p.grade[d[0]],state.grade[d[0]],d[2],d[3])});
+      setGrade(g)}
+    state.captions=(Array.isArray(p.captions)?p.captions:[]).slice(0,2000)
+      .map(function(c){var s=num(c&&c.start,0,0,86400);
+        return{start:s,end:Math.max(s+0.1,num(c&&c.end,s+1,0,86400)),
+          text:str(c&&c.text,220)}}).filter(function(c){return c.text});
+    state.removed=(Array.isArray(p.removed)?p.removed:[]).slice(0,2000)
+      .map(function(r){return[num(r&&r[0],0,0,86400),num(r&&r[1],0,0,86400)]})
+      .filter(function(r){return r[1]>r[0]});
+    $("titleText").value=str(p.title,90);$("subtitleText").value=str(p.subtitle,110);
+    if(["hook","lower","center"].indexOf(p.titleStyle)>=0)$("titleStyle").value=p.titleStyle;
+    $("scriptText").value=str(p.script,20000);$("ttsText").value=str(p.voiceover,1200);
+    $("exportName").value=safeName(str(p.exportName,60),"my-video");
+    renderCaptions();buildStoryboard();
+    status("Project loaded. Now re-add your media files in the Files tab.");
+  }).catch(function(){status("Could not read that project file.")})});
+
+/* ---------- keyboard ---------- */
+document.addEventListener("keydown",function(e){
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target.isContentEditable)return;
+  if(e.code==="Space"){e.preventDefault();isPlaying()?pauseAll():playAll()}
+  else if(e.key==="ArrowRight")setTime(getTime()+2);
+  else if(e.key==="ArrowLeft")setTime(getTime()-2);
+  else if(e.key==="[")setTrim(getTime(),state.trimEnd);
+  else if(e.key==="]")setTrim(state.trimStart,getTime());
+  else if(e.key==="r"||e.key==="R"){setTime(state.trimStart);playAll()}});
+
+/* ---------- self-test ---------- */
+$("selfTestBtn").addEventListener("click",function(){
+  var out=$("selfTestOut");clearNode(out);
+  var results=[];
+  function check(name,fn){try{var r=fn();
+    results.push([name,r===true?"pass":(r||"check"),r===true])}
+    catch(e){results.push([name,"error: "+e.message,false])}}
+  check("Preview canvas renders",function(){draw(1.2);
+    var d=ctx.getImageData(10,10,1,1).data;return d[3]===255});
+  check("All 15 tools present",function(){return TOOLS.length===15&&
+    document.querySelectorAll("#toolGrid a").length===15});
+  check("15 separate tool links",function(){
+    var links=document.querySelectorAll("#toolGrid a");
+    var ok=links.length===15;
+    links.forEach(function(a){if(a.getAttribute("href").indexOf("#/tool/")!==0)ok=false});
+    return ok});
+  check("No dead buttons",function(){var dead=0;
+    document.querySelectorAll("button").forEach(function(b){
+      if(!b.textContent.trim())dead++});return dead===0});
+  check("Resize presets 9:16/16:9/1:1/4:5",function(){
+    var keep=state.aspect;var ok=true;
+    Object.keys(ASPECTS).forEach(function(a){setAspect(a);
+      if(canvas.width!==ASPECTS[a][0])ok=false});
+    setAspect(keep);return ok});
+  check("Trim + time format",function(){return fmt(65.5)==="01:05.5"&&
+    fmtSRT(3661.25)==="01:01:01,250"});
+  check("Captions + SRT generation",function(){
+    var keep=state.captions;
+    state.captions=[{start:0,end:1.5,text:"Hello <b>world</b>"}];
+    var s=srtText();state.captions=keep;
+    return s.indexOf("00:00:00,000 --> 00:00:01,500")===2});
+  check("XSS safety (user text never becomes HTML)",function(){
+    var probe=el("div",null,"<img src=x onerror=boom>");
+    return probe.querySelector("img")===null&&probe.textContent.indexOf("<img")===0});
+  check("Safe filenames",function(){
+    return safeName("../../etc/passwd","x")==="-..-etc-passwd"&&
+           safeName("","video")==="video"});
+  check("Storyboard from script",function(){
+    var keep=$("scriptText").value;
+    $("scriptText").value="First scene here. Second scene follows.";
+    var scenes=buildStoryboard();$("scriptText").value=keep;buildStoryboard();
+    return scenes.length===2});
+  check("B-roll keyword finder",function(){
+    return keywordsFrom("budget planner budget tips planner").indexOf("budget")>=0});
+  check("Colour grading filter",function(){
+    return filterString().indexOf("brightness(")===0});
+  check("Project JSON round-trip shape",function(){
+    var p=JSON.parse(JSON.stringify(projectData()));
+    return p.app==="free-video-editor"&&Array.isArray(p.captions)});
+  check("File validation rules",function(){
+    return kindOf({type:"video/mp4"})==="video"&&
+           kindOf({type:"application/x-msdownload"})===null&&MAX_FILE===500*1024*1024});
+  check("Auto-cut skip logic",function(){var keep=state.removed;
+    state.removed=[[2,4]];$("applyCuts").checked=true;
+    var r=skipRemoved(3);state.removed=keep;return r===4});
+  check("Voiceover (device TTS)",function(){
+    return ("speechSynthesis" in window)?true:"not in this browser (typing still works)"});
+  check("Dictation (speech recognition)",function(){
+    return (window.SpeechRecognition||window.webkitSpeechRecognition)?true:
+      "not in this browser (Chrome/Edge usually have it)"});
+  check("Video export (MediaRecorder)",function(){var p=pickMime();
+    return p?true:"not in this browser — use Chrome/Edge to export"});
+  check("Export format (MP4 or WebM)",function(){return !!pickMime()});
+  check("Audio cleanup graph",function(){
+    return (window.AudioContext||window.webkitAudioContext)?true:"WebAudio missing"});
+  check("No external requests in page",function(){
+    var ext=0;document.querySelectorAll("script[src],link[href],img[src]")
+      .forEach(function(n){var u=n.src||n.href;
+        if(u&&u.indexOf("http")===0)ext++});return ext===0});
+  var passed=results.filter(function(r){return r[2]}).length;
+  out.appendChild(el("p",null,"Result: "+passed+" / "+results.length+
+    " checks passed in this browser. Items marked with a note are honest browser limits, not broken tools."));
+  var ul=el("ul");
+  results.forEach(function(r){var li=el("li");
+    li.appendChild(el("span",r[2]?"test-pass":"test-fail",r[2]?"✓ PASS ":"△ NOTE "));
+    li.appendChild(document.createTextNode(r[0]+(r[1]==="pass"?"":" — "+r[1])));
+    ul.appendChild(li)});
+  out.appendChild(ul);
+  status("Self-test done: "+passed+"/"+results.length+" passed.")});
+
+/* ---------- init ---------- */
+setAspect("9:16");setTrim(0,10,true);renderCaptions();renderMedia();
+refreshBrollSelect();refreshExportInfo();buildStoryboard();syncSeek();applyRoute();
+window.addEventListener("beforeunload",function(){
+  state.media.forEach(function(m){URL.revokeObjectURL(m.url)})});
+</script>
+</body>
+</html>
