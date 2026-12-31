@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef0f4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%232f7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M26 20l20 12-20 12z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235f3ae0'/%3E%3Cpath d='M26 20l20 12-20 12z' fill='%23fff'/%3E%3C/svg%3E">
 <title>Free Video Editor Online — No Watermark, Auto-Cut &amp; Captions</title>
 <meta name="description" content="Edit video free online with no watermark and no sign-up: auto-cut silences, captions &amp; SRT subtitles, resize for Reels, Shorts and YouTube, colour grading, storyboard and export. Files stay on your device.">
 <meta name="keywords" content="free video editor online, video editor no watermark, remove silence from video online free, auto cut video, caption generator free, subtitle maker SRT, resize video for reels shorts, colour grading online, storyboard generator, free video templates">
@@ -48,132 +48,144 @@
 </script>
 <style>
 :root{
-  /* Design system: 8-point spacing grid, four font sizes only
-     (12 caption / 14 body / 16 heading / 24 display), layered glass
-     over a soft ambient light. Light is the default theme. */
+  /* 6-step UI audit design system.
+     1 Hierarchy: Export is the only solid accent CTA; every other action is a
+       neutral solid button, ranked by size and placement.
+     2 Icons: one outline SVG family, 24 grid, 1.5 stroke, rounded caps/joins;
+       no emoji or glyph icons; touch targets at least 44px.
+     3 Colour: semantic tokens only, 60% neutral surface / 30% raised surface
+       and text / 10% accent. No decorative gradients.
+     4 Spacing: 8-point tokens (--s-1..--s-6); layout spacing uses these steps.
+     5 Type: one system font, four styles (12/14/16/24), two weights (400/700).
+     6 Glass: liquid glass only on floating layers (sticky top bar, upload
+       card over the preview, toast). Panels, cards and CTAs are solid.
+       Text/background pairs meet WCAG AA (4.5:1) in both themes. */
   --fs-1:12px; --fs-2:14px; --fs-3:16px; --fs-4:24px;
   --s-1:8px; --s-2:16px; --s-3:24px; --s-4:32px; --s-5:40px; --s-6:48px;
-  --bg:#eef0f4; --panel:#ffffff; --panel-2:#f6f7fa; --panel-3:#e8eaf0;
-  --glass:rgba(255,255,255,.82); --glass-strong:rgba(255,255,255,.94);
-  --glass-line:rgba(255,255,255,.65);
-  --ink:#17181d; --muted:#454854; --faint:#5b5d69; --line:#cfd2dd; --line-soft:#e2e4ec;
-  --accent:#5f3ae0; --accent-soft:rgba(95,58,224,.10); --accent-ink:#fff;
-  --teal:#0b6e64; --teal-ink:#fff; --teal-soft:#d8f0ea;
-  --warn:#7c4200; --warn-bg:#fdf0d3; --danger:#be123c;
-  --stage:#e4e6ee; --input:#ffffff; --btn:#ffffff; --radius:16px;
-  --ambient:
-    radial-gradient(720px 420px at 12% -80px, rgba(124,92,255,.16), rgba(124,92,255,0) 62%),
-    radial-gradient(680px 400px at 96% -40px, rgba(20,184,166,.13), rgba(20,184,166,0) 62%);
-  --shadow:0 1px 2px rgba(20,22,34,.06),0 16px 32px rgba(20,22,34,.07);
-  --shadow-lift:0 2px 4px rgba(20,22,34,.07),0 24px 48px rgba(20,22,34,.12);
-  --canvas-shadow:0 24px 48px rgba(20,22,34,.28),0 4px 16px rgba(20,22,34,.18);
+  --surface:#f4f5f7; --surface-raised:#ffffff; --surface-sunken:#e9ebf0;
+  --text:#17181d; --text-muted:#454854; --text-faint:#5b5d69;
+  --border:#c9ccd8; --border-soft:#e0e2ea;
+  --accent:#5f3ae0; --accent-hover:#4e2fc4; --accent-soft:rgba(95,58,224,.10);
+  --on-accent:#ffffff; --accent-text:#5f3ae0;
+  --success:#0b6e64; --success-text:#0b6e64; --success-soft:#d8f0ea; --on-success:#ffffff;
+  --warning:#7c4200; --warning-bg:#fdf0d3; --danger:#be123c;
+  --glass:rgba(255,255,255,.82); --glass-line:rgba(255,255,255,.65);
+  --radius:16px;
+  --shadow:0 1px 2px rgba(20,22,34,.06),0 8px 24px rgba(20,22,34,.06);
+  --canvas-shadow:0 24px 48px rgba(20,22,34,.24),0 4px 16px rgba(20,22,34,.16);
+  /* legacy aliases mapped onto the semantic tokens */
+  --bg:var(--surface); --panel:var(--surface-raised); --panel-2:var(--surface);
+  --panel-3:var(--surface-sunken); --glass-strong:var(--surface-raised);
+  --ink:var(--text); --muted:var(--text-muted); --faint:var(--text-faint);
+  --line:var(--border); --line-soft:var(--border-soft);
+  --accent-ink:var(--on-accent); --teal:var(--success); --teal-ink:var(--on-success);
+  --teal-soft:var(--success-soft); --warn:var(--warning); --warn-bg:var(--warning-bg);
+  --stage:var(--surface-sunken); --input:var(--surface-raised); --btn:var(--surface-raised);
   color-scheme:light;
 }
 html[data-theme="dark"]{
-  --bg:#121317; --panel:#1c1d21; --panel-2:#24252b; --panel-3:#2d2e36;
-  --glass:rgba(28,29,33,.82); --glass-strong:rgba(28,29,33,.95);
-  --glass-line:rgba(255,255,255,.09);
-  --ink:#f4f4f6; --muted:#c2c4ce; --faint:#a2a4b0; --line:#3a3b46; --line-soft:#2a2b33;
-  --accent:#7c5cff; --accent-soft:rgba(124,92,255,.20);
-  --teal:#0d9488; --teal-soft:rgba(20,184,166,.16);
-  --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12); --danger:#fb7185;
-  --stage:#0d0e10; --input:#17181c; --btn:#24252b;
-  --ambient:
-    radial-gradient(720px 420px at 12% -80px, rgba(124,92,255,.22), rgba(124,92,255,0) 62%),
-    radial-gradient(680px 400px at 96% -40px, rgba(20,184,166,.16), rgba(20,184,166,0) 62%);
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 16px 32px rgba(0,0,0,.30);
-  --shadow-lift:0 2px 4px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.42);
+  --surface:#141519; --surface-raised:#1e1f24; --surface-sunken:#0d0e10;
+  --text:#f4f4f6; --text-muted:#c2c4ce; --text-faint:#a2a4b0;
+  --border:#3a3b46; --border-soft:#2a2b33;
+  --accent:#7350e8; --accent-hover:#6545d6; --accent-soft:rgba(124,92,255,.20);
+  --accent-text:#b3a1ff;
+  --success:#0b7a6e; --success-text:#2dd4bf; --success-soft:rgba(20,184,166,.16);
+  --warning:#fbbf24; --warning-bg:rgba(251,191,36,.12); --danger:#fb7185;
+  --glass:rgba(20,21,25,.82); --glass-line:rgba(255,255,255,.09);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.28);
   --canvas-shadow:0 24px 48px rgba(0,0,0,.55),0 4px 16px rgba(0,0,0,.4);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);
-  background:var(--ambient),var(--bg);background-attachment:fixed;
+body{margin:0;color:var(--text);background:var(--surface);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Helvetica,Arial,sans-serif;
   font-size:var(--fs-2);line-height:1.5;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--btn);border-radius:12px;
-  padding:var(--s-1) var(--s-2);font-weight:600;font-size:var(--fs-2);min-height:44px;
+button{cursor:pointer;border:1px solid var(--border);background:var(--surface-raised);
+  color:var(--text);border-radius:12px;display:inline-flex;align-items:center;
+  justify-content:center;gap:var(--s-1);
+  padding:var(--s-1) var(--s-2);font-weight:700;font-size:var(--fs-2);
+  min-height:44px;min-width:44px;
   transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
 button:hover{background:var(--panel-3);border-color:var(--faint)}
 button:active{transform:translateY(1px)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{
   outline:2px solid var(--accent);outline-offset:2px}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;
-  box-shadow:0 8px 16px rgba(95,58,224,.28)}
-button.primary:hover{background:var(--accent);filter:brightness(1.1)}
-button.go{background:var(--teal);color:var(--teal-ink);border-color:transparent;font-weight:700;
-  box-shadow:0 8px 16px rgba(11,110,100,.30)}
-button.go:hover{background:var(--teal);filter:brightness(1.1)}
-button.on{background:var(--accent);color:#fff;border-color:transparent}
+/* secondary actions: solid neutral, strong border — never accent-filled */
+button.primary{background:var(--surface-raised);color:var(--text);
+  border-color:var(--text-faint)}
+button.primary:hover{background:var(--surface-sunken);border-color:var(--text-muted)}
+/* the single primary CTA (Export): solid accent, no glow */
+button.go{background:var(--accent);color:var(--on-accent);border-color:transparent}
+button.go:hover{background:var(--accent-hover);border-color:transparent}
+button.on{background:var(--accent);color:var(--on-accent);border-color:transparent}
+button.on:hover{background:var(--accent-hover)}
+.ic{width:20px;height:20px;flex:none}
+.ic-sm{width:16px;height:16px;flex:none}
 button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 input[type=text],input[type=number],select,textarea{width:100%;background:var(--input);
-  border:1px solid var(--line);border-radius:12px;padding:var(--s-1) 12px;min-height:44px}
+  border:1px solid var(--border);border-radius:12px;padding:var(--s-1) var(--s-2);min-height:44px}
 textarea{min-height:96px;resize:vertical;line-height:1.5}
-input[type=range]{width:100%;accent-color:var(--accent);min-height:32px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:44px;cursor:pointer}
 input[type=color]{width:56px;height:44px;padding:4px;border:1px solid var(--line);
   border-radius:12px;background:var(--input);cursor:pointer}
 label{font-size:var(--fs-1);font-weight:700;letter-spacing:.02em;color:var(--muted);
   display:block;margin:var(--s-2) 0 var(--s-1)}
 label.check{display:flex;align-items:center;gap:var(--s-1);color:var(--ink);font-size:var(--fs-2);
-  font-weight:500;letter-spacing:0;min-height:44px;margin:0;cursor:pointer}
+  font-weight:700;letter-spacing:0;min-height:44px;margin:0;cursor:pointer}
 label.check input{width:20px;height:20px;accent-color:var(--accent);flex:none;cursor:pointer}
-h1{font-size:var(--fs-3);margin:0;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-h2{font-size:var(--fs-3);margin:var(--s-3) 0 var(--s-1);font-weight:750;letter-spacing:-.01em}
+h1{font-size:var(--fs-3);margin:0;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+h2{font-size:var(--fs-3);margin:var(--s-3) 0 var(--s-1);font-weight:700;letter-spacing:-.01em}
 h2:first-child{margin-top:0}
-a{color:var(--accent)}
-html[data-theme="dark"] a{color:#b3a1ff}
+a{color:var(--accent-text)}
 .small{font-size:var(--fs-2);color:var(--muted)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:var(--fs-1)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hidden{display:none!important}
 
-/* ---------- top bar: one glass layer, Export is the single strong action ---------- */
+/* ---------- top bar: floating glass nav; Export is the single primary CTA ---------- */
 .topbar{position:sticky;top:0;z-index:50;height:56px;display:flex;align-items:center;gap:var(--s-2);
   padding:0 var(--s-2);background:var(--glass);border-bottom:1px solid var(--line-soft);
   box-shadow:var(--shadow);
   -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
 .brand{display:flex;align-items:center;gap:var(--s-1);min-width:0}
-.brand .mark{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);
-  display:grid;place-items:center;box-shadow:0 8px 16px rgba(95,58,224,.32)}
+.brand .mark .ic{width:20px;height:20px}
+.brand .mark{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--on-accent);
+  display:grid;place-items:center}
 .steps{display:flex;align-items:center;gap:var(--s-1);margin:0 auto;color:var(--muted);
-  font-size:var(--fs-2);font-weight:600;list-style:none;padding:0}
+  font-size:var(--fs-2);font-weight:700;list-style:none;padding:0}
 .steps .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
   background:var(--panel-3);color:var(--ink);font-size:var(--fs-1);font-weight:700;margin-right:var(--s-1)}
-.steps .sep{color:var(--faint)}
+.steps .sep{color:var(--text-faint);display:inline-flex;align-items:center}
 .top-actions{display:flex;gap:var(--s-1);align-items:center;margin-left:auto}
 .steps + .top-actions{margin-left:0}
-#themeBtn{min-height:40px;padding:var(--s-1) 12px;white-space:nowrap}
+#themeBtn{min-height:44px;padding:var(--s-1) var(--s-2);white-space:nowrap}
 
 /* ---------- editor shell ---------- */
 .editor-shell{display:flex;flex-direction:column;height:calc(100dvh - 56px);min-height:640px}
 .editor-main{flex:1;min-height:0;display:grid;grid-template-columns:88px minmax(0,1fr) 352px}
 
 /* tool rail */
-.rail{background:var(--glass);border-right:1px solid var(--line-soft);
-  display:flex;flex-direction:column;gap:4px;padding:var(--s-1);overflow-y:auto;
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.rail{background:var(--surface-raised);border-right:1px solid var(--border-soft);
+  display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-1);overflow-y:auto}
 .rail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   min-height:56px;padding:var(--s-1) 4px;border:none;background:transparent;color:var(--muted);
-  border-radius:12px;font-size:var(--fs-1);font-weight:600;line-height:1.25;box-shadow:none}
+  border-radius:12px;font-size:var(--fs-1);font-weight:700;line-height:1.25;box-shadow:none}
 .rail button svg{width:24px;height:24px;flex:none}
 .rail button:hover{background:var(--panel-2);color:var(--ink)}
 .rail button.on{background:var(--accent-soft);color:var(--ink);
   box-shadow:inset 0 0 0 1px rgba(95,58,224,.28)}
 .rail button.on svg{color:var(--accent)}
 
-/* preview: ambient light pools behind the canvas, controls stay solid */
-.stage-area{background:
-    radial-gradient(560px 360px at 50% 38%, rgba(124,92,255,.18), rgba(124,92,255,0) 68%),
-    radial-gradient(480px 320px at 82% 88%, rgba(20,184,166,.12), rgba(20,184,166,0) 68%),
-    var(--stage);
+/* preview: solid sunken stage; only the floating upload card is glass */
+.stage-area{background:var(--surface-sunken);
   display:flex;flex-direction:column;align-items:center;
   padding:var(--s-3) var(--s-3) var(--s-1);min-width:0;min-height:0}
 .stage{position:relative;flex:1;min-height:0;width:100%;display:flex;
   align-items:center;justify-content:center}
-.stage.dragover{outline:2px dashed var(--teal);outline-offset:-8px;border-radius:16px}
+.stage.dragover{outline:2px dashed var(--success);outline-offset:-8px;border-radius:16px}
 canvas#preview{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
   background:#000;border-radius:16px;box-shadow:var(--canvas-shadow)}
 .upload-card{position:absolute;inset:0;margin:auto;width:min(416px,calc(100% - 32px));
@@ -182,23 +194,23 @@ canvas#preview{display:block;max-width:100%;max-height:100%;width:auto;height:au
   background:rgba(12,12,20,.46);border:1px solid rgba(255,255,255,.28);border-radius:24px;
   box-shadow:0 24px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22);
   -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
-.upload-card .big{font-size:var(--fs-4);line-height:1.25;font-weight:800;color:#fff;
+.upload-card .big{font-size:var(--fs-4);line-height:1.25;font-weight:700;color:#fff;
   letter-spacing:-.015em;text-shadow:0 2px 16px rgba(0,0,0,.55)}
 .upload-card .sub{color:rgba(255,255,255,.92);font-size:var(--fs-2);line-height:1.5;
   text-shadow:0 1px 8px rgba(0,0,0,.6)}
-#uploadBtn{font-size:var(--fs-3);padding:var(--s-2) var(--s-4);border-radius:16px;min-height:56px}
+#uploadBtn{font-size:var(--fs-3);padding:var(--s-2) var(--s-4);border-radius:16px;min-height:56px;
+  background:#ffffff;color:#17181d;border-color:transparent}
+#uploadBtn:hover{background:#e9ebf0}
 .transport{display:flex;align-items:center;gap:var(--s-1);padding-top:var(--s-2);
   flex-wrap:wrap;justify-content:center}
-.transport .time{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:650;
+.transport .time{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;
   font-size:var(--fs-2);color:var(--muted);min-width:120px;text-align:center}
-#status{min-height:24px;font-size:var(--fs-2);color:var(--teal);font-weight:650;
-  text-align:center;padding:4px 0}
-html[data-theme="dark"] #status{color:#2dd4bf}
+#status{min-height:24px;font-size:var(--fs-2);color:var(--success-text);font-weight:700;
+  text-align:center;padding:var(--s-1) 0}
 
 /* settings */
-.settings{background:var(--glass-strong);border-left:1px solid var(--line-soft);
-  overflow-y:auto;padding:var(--s-3);min-height:0;
-  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.settings{background:var(--surface-raised);border-left:1px solid var(--border-soft);
+  overflow-y:auto;padding:var(--s-3);min-height:0}
 #toolIntro{padding-bottom:var(--s-2);border-bottom:1px solid var(--line-soft);margin-bottom:var(--s-2)}
 #toolIntro h2{font-size:var(--fs-4);line-height:1.25;margin:0 0 var(--s-1);letter-spacing:-.02em}
 #toolIntro p{margin:0;color:var(--muted);font-size:var(--fs-2)}
@@ -208,7 +220,7 @@ html[data-theme="dark"] #status{color:#2dd4bf}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s-1);margin:var(--s-1) 0}
 .chips button{border-radius:999px;font-size:var(--fs-2);min-height:44px}
-.slider-row{display:grid;grid-template-columns:104px 1fr 48px;gap:var(--s-1);align-items:center;margin:4px 0}
+.slider-row{display:grid;grid-template-columns:104px 1fr 48px;gap:var(--s-1);align-items:center;margin:var(--s-1) 0}
 .slider-row label{margin:0}
 .slider-row output{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);
   text-align:right;color:var(--muted)}
@@ -220,23 +232,23 @@ html[data-theme="dark"] #status{color:#2dd4bf}
 .item .head{display:flex;flex-wrap:wrap;gap:var(--s-1);align-items:center;justify-content:space-between}
 .item .name{font-weight:700;word-break:break-all}
 .tag{font-size:var(--fs-1);font-weight:700;text-transform:uppercase;letter-spacing:.04em;
-  background:var(--panel);border:1px solid var(--line);padding:4px var(--s-1);border-radius:999px;color:var(--muted)}
+  background:var(--surface-raised);border:1px solid var(--border);padding:var(--s-1);border-radius:999px;color:var(--muted)}
 .item .row{display:flex;flex-wrap:wrap;gap:var(--s-1);margin-top:var(--s-1)}
 .item .row button{min-height:44px;font-size:var(--fs-2)}
 .cap-grid{display:grid;grid-template-columns:80px 80px 1fr auto;gap:var(--s-1);align-items:center}
 .scene{border:1px solid var(--line-soft);border-radius:var(--radius);padding:var(--s-2);
   margin:var(--s-1) 0;background:var(--panel-2)}
 .scene h3{margin:0 0 var(--s-1);font-size:var(--fs-3)}
-.scene p{margin:4px 0;font-size:var(--fs-2);color:var(--muted)}
-progress{width:100%;height:16px;accent-color:var(--teal)}
+.scene p{margin:var(--s-1) 0;font-size:var(--fs-2);color:var(--muted)}
+progress{width:100%;height:16px;accent-color:var(--success)}
 #exportResult video{width:100%;max-height:320px;border-radius:var(--radius);background:#000;margin:var(--s-1) 0}
-a.download{display:inline-flex;align-items:center;min-height:48px;background:var(--teal);
-  color:#fff;font-weight:700;text-decoration:none;padding:12px var(--s-2);border-radius:12px;
-  box-shadow:0 8px 16px rgba(11,110,100,.30)}
+a.download{display:inline-flex;align-items:center;gap:var(--s-1);min-height:48px;
+  background:var(--success);color:var(--on-success);font-weight:700;
+  text-decoration:none;padding:var(--s-2);border-radius:12px}
 
 /* timeline */
-.timeline{background:var(--glass);border-top:1px solid var(--line-soft);padding:var(--s-2) var(--s-2) var(--s-1);
-  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}
+.timeline{background:var(--surface-raised);border-top:1px solid var(--border-soft);
+  padding:var(--s-2) var(--s-2) var(--s-1)}
 .tl-top{display:flex;align-items:center;gap:var(--s-1);margin-bottom:var(--s-1)}
 #sourceLabel{font-size:var(--fs-2);color:var(--muted);white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;flex:1;min-width:0}
@@ -244,13 +256,13 @@ a.download{display:inline-flex;align-items:center;min-height:48px;background:var
 .tl-track{position:relative;height:48px;border-radius:12px;background:var(--panel-2);
   border:1px solid var(--line-soft);cursor:pointer;touch-action:none}
 .tl-clip{position:absolute;top:8px;bottom:8px;left:0;right:0;border-radius:8px;
-  background:repeating-linear-gradient(90deg,var(--panel-3) 0 32px,var(--panel-2) 32px 40px)}
+  background:var(--surface-sunken)}
 .tl-trim{position:absolute;top:8px;bottom:8px;border:2px solid var(--accent);border-radius:8px;
   background:var(--accent-soft);pointer-events:none}
-.tl-handle{position:absolute;top:4px;bottom:4px;width:16px;margin-left:-8px;border-radius:8px;
+.tl-handle{position:absolute;top:0;bottom:0;width:24px;margin-left:-12px;border-radius:8px;
   background:var(--accent);cursor:ew-resize;touch-action:none;z-index:3;
-  box-shadow:0 4px 8px rgba(95,58,224,.35)}
-.tl-handle::after{content:"";position:absolute;left:6px;top:50%;width:4px;height:16px;
+  }
+.tl-handle::after{content:"";position:absolute;left:9px;top:50%;width:4px;height:16px;
   margin-top:-8px;border-left:1.5px solid rgba(255,255,255,.85);border-right:1.5px solid rgba(255,255,255,.85)}
 .tl-playhead{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;
   box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none;z-index:2}
@@ -259,61 +271,57 @@ html[data-theme="light"] .tl-playhead{background:var(--ink)}
   border-top:7px solid #fff}
 html[data-theme="light"] .tl-playhead::before{border-top-color:var(--ink)}
 .tl-bottom{display:flex;align-items:center;gap:var(--s-1);margin-top:var(--s-1)}
-.tl-bottom button{min-height:44px;font-size:var(--fs-2);padding:var(--s-1) 12px}
+.tl-bottom button{min-height:44px;font-size:var(--fs-2);padding:var(--s-1) var(--s-2)}
 .tl-bottom #seek{flex:1}
 
 /* ---------- below the editor (SEO / help) ---------- */
 .below{max-width:1120px;margin:0 auto;padding:var(--s-1) var(--s-2) var(--s-3)}
-.panel-card{background:var(--glass-strong);border:1px solid var(--line-soft);
-  border-radius:24px;padding:var(--s-4);margin-top:var(--s-2);box-shadow:var(--shadow);
-  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.panel-card{background:var(--surface-raised);border:1px solid var(--border-soft);
+  border-radius:24px;padding:var(--s-4);margin-top:var(--s-2);box-shadow:var(--shadow)}
 .panel-card>h2{font-size:var(--fs-4);line-height:1.25;letter-spacing:-.02em}
 .section-head{max-width:760px}
 .section-head h2{font-size:var(--fs-4);line-height:1.25;margin:0 0 var(--s-1);letter-spacing:-.02em}
 .section-head p{color:var(--muted);margin:0 0 var(--s-1)}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s-2);margin:var(--s-2) 0 0}
 .tools a{display:flex;flex-direction:column;gap:var(--s-1);border:1px solid var(--line-soft);
-  background:var(--glass);border-radius:var(--radius);color:var(--ink);
+  background:var(--surface);border-radius:var(--radius);color:var(--text);
   text-decoration:none;padding:var(--s-2);position:relative;min-height:136px;cursor:pointer;
-  box-shadow:inset 0 1px 0 var(--glass-line);
-  transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+  transition:border-color .16s ease,background .16s ease;
   -webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.tools a:hover{border-color:var(--accent);background:var(--glass-strong);
-  box-shadow:var(--shadow-lift);transform:translateY(-2px)}
+.tools a:hover{border-color:var(--accent);background:var(--surface-raised)}
 .tools a:active{background:var(--accent-soft);border-color:var(--accent)}
 .tools a.selected{border-color:var(--accent);background:var(--accent-soft);
   box-shadow:inset 0 0 0 1px var(--accent)}
 .tools a.selected::after{content:"Open in editor";position:absolute;top:var(--s-1);right:var(--s-1);
   background:var(--accent);color:#fff;font-size:var(--fs-1);font-weight:700;
   padding:4px var(--s-1);border-radius:999px}
-.tools a.selected .open::before{content:"¹3 "}
-.tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);
+.tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent-text);
   font-weight:700;font-size:var(--fs-1)}
 .tools h3{margin:0;font-size:var(--fs-3);letter-spacing:-.01em}
 .tools p{margin:0;color:var(--muted);font-size:var(--fs-2);flex:1}
-.tools .open{font-weight:700;font-size:var(--fs-2);color:var(--accent)}
-html[data-theme="dark"] .tools .open{color:#b3a1ff}
+.tools .open{font-weight:700;font-size:var(--fs-2);color:var(--accent-text);
+  display:inline-flex;align-items:center;gap:var(--s-1)}
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2);margin:var(--s-2) 0 0}
-.step{border:1px solid var(--line-soft);background:var(--glass);border-radius:var(--radius);
-  padding:var(--s-2);box-shadow:inset 0 1px 0 var(--glass-line)}
-.step .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;
-  display:grid;place-items:center;font-weight:800;margin-bottom:var(--s-1);
-  box-shadow:0 8px 16px rgba(95,58,224,.28)}
+.step{border:1px solid var(--border-soft);background:var(--surface);border-radius:var(--radius);
+  padding:var(--s-2)}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--surface-sunken);
+  color:var(--text);border:1px solid var(--border);
+  display:grid;place-items:center;font-weight:700;margin-bottom:var(--s-1)}
 .step h3{margin:0 0 var(--s-1);font-size:var(--fs-3)}
 .step p{margin:0;color:var(--muted);font-size:var(--fs-2)}
 details{border:1px solid var(--line-soft);border-radius:var(--radius);
-  padding:var(--s-1) var(--s-2);margin:var(--s-1) 0;background:var(--glass)}
+  padding:var(--s-1) var(--s-2);margin:var(--s-1) 0;background:var(--surface)}
 summary{cursor:pointer;font-weight:700;font-size:var(--fs-3);min-height:44px;display:flex;align-items:center}
 details p,details li{font-size:var(--fs-2);line-height:1.5;color:var(--muted)}
 details b{color:var(--ink)}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:var(--ink);
   border:1px solid var(--line-soft);border-radius:12px;padding:var(--s-2);font-size:var(--fs-1);line-height:1.5}
-.test-pass{color:var(--teal);font-weight:700}.test-fail{color:var(--warn);font-weight:700}
+.test-pass{color:var(--success-text);font-weight:700}.test-fail{color:var(--warn);font-weight:700}
 footer{max-width:1120px;margin:0 auto;padding:var(--s-3) var(--s-2) var(--s-4);color:var(--muted);
   font-size:var(--fs-2);line-height:1.5}
 footer nav{display:flex;flex-wrap:wrap;gap:0 var(--s-2);margin:var(--s-1) 0}
-footer nav a{color:var(--muted);text-decoration:none;font-weight:600;
-  padding:12px 0;display:inline-flex;align-items:center;min-height:44px}
+footer nav a{color:var(--muted);text-decoration:none;font-weight:700;
+  padding:var(--s-1) 0;display:inline-flex;align-items:center;min-height:44px}
 footer nav a:hover{color:var(--ink)}
 /* keep scroll targets clear of the sticky top bar */
 .editor-shell,.settings,.below section[id]{scroll-margin-top:64px}
@@ -321,20 +329,38 @@ footer nav a:hover{color:var(--ink)}
 #toolToast{position:fixed;left:50%;z-index:80;pointer-events:none;
   bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);
   transform:translate(-50%,16px);opacity:0;transition:opacity .22s ease,transform .22s ease;
-  background:rgba(23,24,29,.88);color:#fff;font-weight:650;font-size:var(--fs-2);text-align:center;
-  padding:12px var(--s-2);border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(23,24,29,.88);color:#fff;font-weight:700;font-size:var(--fs-2);text-align:center;
+  padding:var(--s-2);border-radius:999px;border:1px solid rgba(255,255,255,.18);
   box-shadow:0 16px 32px rgba(20,22,34,.35);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   width:max-content;max-width:calc(100vw - 32px)}
 #toolToast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- mobile: preview, timeline, tool chips, settings ---------- */
+.upload-card .sample-btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55);min-height:48px}
+.upload-card .sample-btn:hover{background:rgba(255,255,255,.26)}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);margin:var(--s-1) 0}
+.preset-grid button{display:block;text-align:left;line-height:1.5}
+.preset-grid button b{display:block}
+.preset-grid button span{color:var(--muted);font-weight:700;font-size:var(--fs-1)}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s-2);margin-top:var(--s-2)}
+.tool-guide{border:1px solid var(--border-soft);background:var(--surface);border-radius:var(--radius);padding:var(--s-2);scroll-margin-top:72px}
+.tool-guide h3{margin:0 0 var(--s-1);font-size:var(--fs-3);letter-spacing:-.01em}
+.tool-guide p,.tool-guide li{color:var(--muted);font-size:var(--fs-2)}
+.tool-guide ol{margin:var(--s-1) 0;padding-left:24px}
+.tool-guide details{margin:var(--s-1) 0}
+.tool-guide .guide-links{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-2)}
+.tool-guide .guide-links a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:var(--s-1)}
+kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);background:var(--panel-3);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px}
+#exportStatus{font-size:var(--fs-2);color:var(--text-muted);min-height:24px;margin:var(--s-1) 0}
+#autosaveStatus{font-size:var(--fs-2);color:var(--muted)}
+.transport button{min-height:44px}
 @media(max-width:920px){
   .steps{display:none}
   .top-actions{margin-left:auto}
   .editor-shell{height:auto;min-height:0}
   .editor-main{display:contents}
-  .stage-area{order:1;padding:var(--s-2) var(--s-2) 4px}
+  .stage-area{order:1;padding:var(--s-2) var(--s-2) var(--s-1)}
   .stage{flex:none}
   canvas#preview{max-height:54dvh}
   .timeline{order:2;padding:var(--s-2) var(--s-2) var(--s-1)}
@@ -350,12 +376,15 @@ footer nav a:hover{color:var(--ink)}
   .grid3{grid-template-columns:1fr 1fr}
   .steps-grid{grid-template-columns:1fr}
   .tools{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .preset-grid{grid-template-columns:1fr}
   #sourceLabel{display:none}
   .transport .time{min-width:0}
 }
 @media(max-width:460px){
   .topbar{gap:var(--s-1);padding:0 var(--s-1)}
-  .top-actions{gap:4px}
+  .brand h1{display:none}
+  .top-actions{gap:var(--s-1)}
   .top-actions button{padding:var(--s-1);font-size:var(--fs-2)}
   #themeBtn{padding:var(--s-1);font-size:var(--fs-1)}
   .slider-row{grid-template-columns:96px 1fr 48px}
@@ -374,16 +403,16 @@ footer nav a:hover{color:var(--ink)}
 <body>
 <header class="topbar">
   <div class="brand">
-    <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="#fff"/></svg></span>
+    <span class="mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
     <h1>Free Video Editor <span class="sr-only">online — no watermark, no sign-up, auto-cut and captions</span></h1>
   </div>
   <ol class="steps" aria-label="How it works">
-    <li><span class="n">1</span>Upload</li><li class="sep" aria-hidden="true">→</li>
-    <li><span class="n">2</span>Edit</li><li class="sep" aria-hidden="true">→</li>
+    <li><span class="n">1</span>Upload</li><li class="sep" aria-hidden="true"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
+    <li><span class="n">2</span>Edit</li><li class="sep" aria-hidden="true"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
     <li><span class="n">3</span>Export</li>
   </ol>
   <div class="top-actions">
-    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme">☾ Dark</button>
+    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><span>Dark</span></button>
     <button id="openBtn" type="button" aria-label="Open video, audio or images">Open</button>
     <button class="go" id="exportTopBtn" type="button">Export</button>
   </div>
@@ -393,18 +422,18 @@ footer nav a:hover{color:var(--ink)}
 <div class="editor-shell" id="editor">
   <div class="editor-main">
     <nav class="rail tabs" aria-label="Editor tools">
-      <button type="button" data-tab="edit" class="on" data-title="Edit" data-desc="Trim the start and end, change speed, then export. Drag the purple handles on the timeline below."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg>Edit</button>
-      <button type="button" data-tab="autocut" data-title="Auto-cut" data-desc="Remove silent gaps automatically for instant jump cuts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h3l2-6 3 12 2.5-8H20"/></svg>Auto-cut</button>
-      <button type="button" data-tab="captions" data-title="Captions" data-desc="Add caption lines, burn them into the video, or download an SRT subtitle file."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M7 15.5h7M14.5 12H17"/></svg>Captions</button>
-      <button type="button" data-tab="text" data-title="Text" data-desc="Animated titles and lower thirds, plus the caption look."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
-      <button type="button" data-tab="audio" data-title="Audio" data-desc="Clean up sound and preview a voiceover in your device voices."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg>Audio</button>
-      <button type="button" data-tab="effects" data-title="Effects" data-desc="Fade, zoom and slide transitions, plus a slow Ken Burns zoom."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>Effects</button>
-      <button type="button" data-tab="colour" data-title="Colour" data-desc="One-tap looks, or fine-tune brightness, contrast and warmth."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>Colour</button>
-      <button type="button" data-tab="resize" data-title="Resize" data-desc="Fit your video for Reels, Shorts, TikTok or YouTube."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Resize</button>
-      <button type="button" data-tab="broll" data-title="B-roll" data-desc="Get stock search words from your script and overlay B-roll."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>B-roll</button>
-      <button type="button" data-tab="story" data-title="Storyboard" data-desc="Turn your script into scenes, shots and captions."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="13" y="4" width="7.5" height="7" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7" rx="1.5"/><rect x="13" y="13" width="7.5" height="7" rx="1.5"/></svg>Storyboard</button>
-      <button type="button" data-tab="files" data-title="Files" data-desc="Your media, organised. Files stay on your device — nothing is uploaded."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V6.5z"/></svg>Files</button>
-      <button type="button" data-tab="templates" data-title="Templates" data-desc="One-tap looks for Shorts, YouTube, product ads and podcast clips."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5V20"/></svg>Templates</button>
+      <button type="button" data-tab="edit" class="on" data-title="Edit" data-desc="Trim the start and end, change speed, then export. Drag the purple handles on the timeline below."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg>Edit</button>
+      <button type="button" data-tab="autocut" data-title="Auto-cut" data-desc="Remove silent gaps automatically for instant jump cuts."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h3l2-6 3 12 2.5-8H20"/></svg>Auto-cut</button>
+      <button type="button" data-tab="captions" data-title="Captions" data-desc="Add caption lines, burn them into the video, or download an SRT subtitle file."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M7 15.5h7M14.5 12H17"/></svg>Captions</button>
+      <button type="button" data-tab="text" data-title="Text" data-desc="Animated titles and lower thirds, plus the caption look."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-linecap="round"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+      <button type="button" data-tab="audio" data-title="Audio" data-desc="Clean up sound and preview a voiceover in your device voices."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg>Audio</button>
+      <button type="button" data-tab="effects" data-title="Effects" data-desc="Fade, zoom and slide transitions, plus a slow Ken Burns zoom."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>Effects</button>
+      <button type="button" data-tab="colour" data-title="Colour" data-desc="One-tap looks, or fine-tune brightness, contrast and warmth."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>Colour</button>
+      <button type="button" data-tab="resize" data-title="Resize" data-desc="Fit your video for Reels, Shorts, TikTok or YouTube."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Resize</button>
+      <button type="button" data-tab="broll" data-title="B-roll" data-desc="Get stock search words from your script and overlay B-roll."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>B-roll</button>
+      <button type="button" data-tab="story" data-title="Storyboard" data-desc="Turn your script into scenes, shots and captions."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="13" y="4" width="7.5" height="7" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7" rx="1.5"/><rect x="13" y="13" width="7.5" height="7" rx="1.5"/></svg>Storyboard</button>
+      <button type="button" data-tab="files" data-title="Files" data-desc="Your media, organised. Files stay on your device — nothing is uploaded."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V6.5z"/></svg>Files</button>
+      <button type="button" data-tab="templates" data-title="Templates" data-desc="One-tap looks for Shorts, YouTube, product ads and podcast clips."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5V20"/></svg>Templates</button>
     </nav>
 
     <section class="stage-area" aria-label="Preview">
@@ -413,14 +442,18 @@ footer nav a:hover{color:var(--ink)}
         <div class="upload-card" id="uploadCard">
           <div class="big">Drop your video here</div>
           <button type="button" class="primary" id="uploadBtn">Upload video</button>
+          <button type="button" class="sample-btn" id="sampleBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Try a sample video (made on your device)</span></button>
           <div class="sub">Free · No sign-up · No watermark<br>Files stay on your device</div>
         </div>
       </div>
       <div class="transport">
-        <button id="restartBtn" type="button" aria-label="Restart from trim start">↺</button>
-        <button id="playBtn" class="primary" type="button">▶ Play</button>
+        <button id="restartBtn" type="button" aria-label="Restart from trim start"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9a8 8 0 1 1-.6 5"/><path d="M4 4v5h5"/></svg></button>
+        <button id="playBtn" class="primary" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Play</span></button>
         <span class="time" id="timeLabel">00:00.0 / 00:10.0</span>
         <button id="frameBtn" type="button">Save frame</button>
+        <button id="undoBtn" type="button" disabled aria-label="Undo last change"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6 4.5 10l4 4"/><path d="M4.5 10H15a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>
+        <button id="redoBtn" type="button" disabled aria-label="Redo change"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 6 4 4-4 4"/><path d="M19.5 10H9a5 5 0 0 0 0 10h3"/></svg><span>Redo</span></button>
+        <button id="shortcutsBtn" type="button" aria-label="Show keyboard shortcuts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17.5 10h.01M7 14h10"/></svg><span>Shortcuts</span></button>
       </div>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
@@ -443,9 +476,34 @@ footer nav a:hover{color:var(--ink)}
 <div><label for="speed">Speed</label>
           <select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option>
           <option>1.25</option><option>1.5</option><option>2</option></select></div>
-<p class="small">Tip: drag the purple handles on the timeline to trim, or set exact seconds above.</p>
+<p class="small">Tip: drag the purple handles on the timeline to trim, or set exact seconds above.
+No clip handy? Use <b>Try a sample video</b> on the preview — it is generated on your device, with captions ready to edit.
+Changes auto-save on this device (settings only, never your media files); <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes.</p>
 </div>
 <div class="panel" id="panel-templates">
+<h2>Platform presets</h2>
+<p class="small">One tap sets size, fit, captions and export quality for the platform. Your words and files are not changed.</p>
+<div class="preset-grid" id="presetGrid">
+  <button type="button" data-preset="tiktok"><b>TikTok</b><span>9:16 · bold yellow captions · balanced export</span></button>
+  <button type="button" data-preset="reels"><b>Instagram Reels</b><span>9:16 · classic captions, higher up · balanced export</span></button>
+  <button type="button" data-preset="shorts"><b>YouTube Shorts</b><span>9:16 · hook title · lime captions · high quality</span></button>
+  <button type="button" data-preset="youtube"><b>YouTube video</b><span>16:9 · lower third · classic captions · high quality</span></button>
+  <button type="button" data-preset="feed"><b>Feed post 4:5</b><span>4:5 · fit whole video · smaller file</span></button>
+  <button type="button" data-preset="square"><b>Square 1:1</b><span>1:1 · product hook · smaller file</span></button>
+</div>
+<h2>Caption presets</h2>
+<div class="chips" id="capPresetChips">
+  <button type="button" data-cappreset="bold">Bold &amp; big</button>
+  <button type="button" data-cappreset="clean">Clean &amp; small</button>
+  <button type="button" data-cappreset="center">Center screen</button>
+  <button type="button" data-cappreset="top">Top captions</button>
+</div>
+<h2>Export presets</h2>
+<div class="chips" id="exportPresetChips">
+  <button type="button" data-exportpreset="fast">Fast share (smaller)</button>
+  <button type="button" data-exportpreset="balanced">Balanced</button>
+  <button type="button" data-exportpreset="high">High quality</button>
+</div>
 <h2>Pick a look</h2><p class="small">One tap sets size, colour, title style and captions. Your words and files are not changed.</p>
       <div class="chips" id="templateChips">
         <button type="button" data-template="shorts">Shorts Punch 9:16</button>
@@ -565,7 +623,7 @@ footer nav a:hover{color:var(--ink)}
       <h2>Speak to write (if your browser supports it)</h2>
       <p class="small" id="speechNote">Speech recognition works in Chrome/Edge on many devices. It is not available in every browser — typing always works.</p>
       <div class="chips">
-        <button type="button" id="speechBtn">🎙 Start dictation</button>
+        <button type="button" id="speechBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span>Start dictation</span></button>
         <select id="speechLang" aria-label="Dictation language" style="width:auto">
           <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option>
           <option value="ur-PK">Urdu</option><option value="hi-IN">Hindi</option>
@@ -599,7 +657,7 @@ footer nav a:hover{color:var(--ink)}
       <div class="slider-row"><label for="ttsPitch">Pitch</label>
         <input type="range" id="ttsPitch" min="0.5" max="1.8" step="0.05" value="1"><output id="ttsPitchOut">1.00×</output></div>
       <div class="chips">
-        <button type="button" class="primary" id="ttsPlay">▶ Speak preview</button>
+        <button type="button" class="primary" id="ttsPlay"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Speak preview</span></button>
         <button type="button" id="ttsStop">Stop voice</button>
       </div>
       <p class="small">Voices come from your device, so quality and Urdu/Arabic availability vary. Browsers do not let pages record this voice into the export — use it to rehearse timing, or record your own voice and add it as a file.</p>
@@ -642,7 +700,7 @@ footer nav a:hover{color:var(--ink)}
 
     <!-- STORY -->
     <div class="panel" id="panel-story">
-      <h2>Script → storyboard + captions</h2>
+      <h2>Script to storyboard + captions</h2>
       <label for="scriptText">Your script (one sentence per scene works best)</label>
       <textarea id="scriptText" maxlength="20000" style="min-height:128px" placeholder="Hook sentence. Second point. Example. Call to action.">Stop scrolling, this trick saves you one hour every day. First, open the free editor and add your clip. Then tap auto-cut and watch the silences disappear. Add captions so people can watch without sound. Export, post, and tell me your result in the comments.</textarea>
       <div class="chips">
@@ -668,6 +726,9 @@ footer nav a:hover{color:var(--ink)}
       <div id="mediaList"><p class="small">No files yet. Add a video, audio or images — rename them, tag them, set the main clip and B-roll here.</p></div>
       <h2>Project file</h2>
       <p class="small">Save your settings, captions, script and file list as JSON. Media files themselves stay on your device, so re-add them after importing.</p>
+      <label class="check"><input type="checkbox" id="autosaveOn" checked> Auto-save settings on this device</label>
+      <p id="autosaveStatus">Auto-save is on: settings, captions and script are kept in this browser only. Media files are never saved or uploaded — re-add them after a reload.</p>
+      <div class="chips"><button type="button" id="clearAutosaveBtn">Clear auto-saved settings</button></div>
       <div class="chips">
         <button type="button" id="projectExportBtn">Download project JSON</button>
         <button type="button" id="projectImportBtn">Import project JSON</button>
@@ -686,10 +747,11 @@ footer nav a:hover{color:var(--ink)}
       <div class="note" id="exportInfo">Checking what this browser can export…</div>
       <p class="small">Export records in real time, so a 30-second clip takes about 30 seconds. Keep this tab open and visible while it records. Trim, auto-cut skips, titles, burned captions, colour, zoom, B-roll and cleaned audio are included.</p>
       <div class="chips">
-        <button type="button" class="go" id="exportBtn" style="font-size:var(--fs-3);padding:16px 24px">● Export video now</button>
+        <button type="button" class="go" id="exportBtn" style="font-size:var(--fs-3);padding:var(--s-2) var(--s-3)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4.5 19.5h15"/></svg><span>Export video now</span></button>
         <button type="button" id="exportCancelBtn" class="hidden">Cancel export</button>
       </div>
-      <progress id="exportProgress" class="hidden" max="100" value="0"></progress>
+      <progress id="exportProgress" class="hidden" max="100" value="0" aria-label="Export progress"></progress>
+      <div id="exportStatus" role="status" aria-live="polite"></div>
       <div id="exportResult"></div>
       <h2>Also export</h2>
       <div class="chips">
@@ -730,22 +792,91 @@ footer nav a:hover{color:var(--ink)}
   Everything runs in your browser — no account, no payment, no API key, no upload.</p>
   </div>
   <div class="tools" id="toolGrid">
-      <a href="#/tool/video-editor" aria-label="Open the free Video editing tool"><span class="num">01</span><h3>Video editing</h3><p>Trim, speed and fit your clip, then preview every change live.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/auto-cut" aria-label="Open the free Auto-cut silences tool"><span class="num">02</span><h3>Auto-cut silences</h3><p>Remove silent gaps automatically for instant jump cuts.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/captions" aria-label="Open the free Caption generator tool"><span class="num">03</span><h3>Caption generator</h3><p>Add stylish captions and burn them into your video.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/b-roll-finder" aria-label="Open the free B-roll finder tool"><span class="num">04</span><h3>B-roll finder</h3><p>Get exact stock search words from your script and overlay B-roll.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/video-effects" aria-label="Open the free Video effects tool"><span class="num">05</span><h3>Video effects</h3><p>Fade, zoom and slide transitions plus slow Ken Burns zoom.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/colour-grading" aria-label="Open the free Colour grading tool"><span class="num">06</span><h3>Colour grading</h3><p>Brightness, contrast, saturation, warmth, vignette and cinematic looks.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/voiceover" aria-label="Open the free Voiceover preview tool"><span class="num">07</span><h3>Voiceover preview</h3><p>Hear your script in your device voices, with speed and pitch control.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/video-resize" aria-label="Open the free Video resize tool"><span class="num">08</span><h3>Video resize</h3><p>9:16 Reels/Shorts, 16:9 YouTube, 1:1 and 4:5, fill or blurred background.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/subtitles" aria-label="Open the free Subtitles (SRT) tool"><span class="num">09</span><h3>Subtitles (SRT)</h3><p>Burn subtitles in, or download and import SRT files for YouTube.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/storyboard" aria-label="Open the free Storyboard generator tool"><span class="num">10</span><h3>Storyboard generator</h3><p>Turn a script into scenes with shot types, timings and on-screen text.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/media-organizer" aria-label="Open the free Media organizer tool"><span class="num">11</span><h3>Media organizer</h3><p>Sort, tag and rename footage, then download a file list.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/motion-titles" aria-label="Open the free Motion titles tool"><span class="num">12</span><h3>Motion titles</h3><p>Animated titles and lower thirds: slide, fade or pop.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/audio-cleanup" aria-label="Open the free Audio cleanup tool"><span class="num">13</span><h3>Audio cleanup</h3><p>Noise gate, volume and compressor for clear, even sound.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/templates" aria-label="Open the free Video templates tool"><span class="num">14</span><h3>Video templates</h3><p>One-tap looks for Shorts, YouTube, product ads and podcast clips.</p><span class="open">Open tool →</span></a>
-      <a href="#/tool/export" aria-label="Open the free Export tool"><span class="num">15</span><h3>Export</h3><p>Video with no watermark, plus SRT, thumbnail PNG and project JSON.</p><span class="open">Open tool →</span></a>
+      <a href="#/tool/video-editor" aria-label="Open the free Video editing tool"><span class="num">01</span><h3>Video editing</h3><p>Trim, speed and fit your clip, then preview every change live.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/auto-cut" aria-label="Open the free Auto-cut silences tool"><span class="num">02</span><h3>Auto-cut silences</h3><p>Remove silent gaps automatically for instant jump cuts.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/captions" aria-label="Open the free Caption generator tool"><span class="num">03</span><h3>Caption generator</h3><p>Add stylish captions and burn them into your video.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/b-roll-finder" aria-label="Open the free B-roll finder tool"><span class="num">04</span><h3>B-roll finder</h3><p>Get exact stock search words from your script and overlay B-roll.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/video-effects" aria-label="Open the free Video effects tool"><span class="num">05</span><h3>Video effects</h3><p>Fade, zoom and slide transitions plus slow Ken Burns zoom.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/colour-grading" aria-label="Open the free Colour grading tool"><span class="num">06</span><h3>Colour grading</h3><p>Brightness, contrast, saturation, warmth, vignette and cinematic looks.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/voiceover" aria-label="Open the free Voiceover preview tool"><span class="num">07</span><h3>Voiceover preview</h3><p>Hear your script in your device voices, with speed and pitch control.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/video-resize" aria-label="Open the free Video resize tool"><span class="num">08</span><h3>Video resize</h3><p>9:16 Reels/Shorts, 16:9 YouTube, 1:1 and 4:5, fill or blurred background.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/subtitles" aria-label="Open the free Subtitles (SRT) tool"><span class="num">09</span><h3>Subtitles (SRT)</h3><p>Burn subtitles in, or download and import SRT files for YouTube.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/storyboard" aria-label="Open the free Storyboard generator tool"><span class="num">10</span><h3>Storyboard generator</h3><p>Turn a script into scenes with shot types, timings and on-screen text.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/media-organizer" aria-label="Open the free Media organizer tool"><span class="num">11</span><h3>Media organizer</h3><p>Sort, tag and rename footage, then download a file list.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/motion-titles" aria-label="Open the free Motion titles tool"><span class="num">12</span><h3>Motion titles</h3><p>Animated titles and lower thirds: slide, fade or pop.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/audio-cleanup" aria-label="Open the free Audio cleanup tool"><span class="num">13</span><h3>Audio cleanup</h3><p>Noise gate, volume and compressor for clear, even sound.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/templates" aria-label="Open the free Video templates tool"><span class="num">14</span><h3>Video templates</h3><p>One-tap looks for Shorts, YouTube, product ads and podcast clips.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
+      <a href="#/tool/export" aria-label="Open the free Export tool"><span class="num">15</span><h3>Export</h3><p>Video with no watermark, plus SRT, thumbnail PNG and project JSON.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
     </div>
+</section>
+<section class="panel-card section" id="guides" aria-labelledby="guidesTitle">
+  <div class="section-head">
+  <h2 id="guidesTitle">Free online video tools — guides for every tool</h2>
+  <p>Each tool opens on its own link in the editor above. Read the short guide, then tap
+  “Open this tool” to use it on your clip — free, no sign-up, no watermark, nothing uploaded.</p>
+  </div>
+  <div class="guide-grid">
+<article class="tool-guide" id="guide-video-editor">
+<h3>Free online video editor — trim and speed up video</h3><p>Trim the start and end on the timeline, change playback speed from 0.5× to 2×, and preview every change live before you export.</p><ol><li>Upload a clip or try the sample video.</li><li>Drag the purple timeline handles to trim.</li><li>Pick a speed, then export with no watermark.</li></ol>
+<details><summary>Do I need to install anything?</summary><p>No. The editor runs in your browser tab and your file is never uploaded.</p></details>
+<div class="guide-links"><a href="#/tool/video-editor">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/auto-cut">Auto-cut silences</a><a href="#/tool/video-resize">Resize video</a></div></article>
+<article class="tool-guide" id="guide-auto-cut">
+<h3>Remove silence from video online free — auto-cut jump cuts</h3><p>Auto-cut scans your clip's audio, finds silent gaps, and skips them in preview and export, so a talking video becomes tight jump cuts without manual cutting.</p><ol><li>Open a video or audio file.</li><li>Tap Find silences and check the gaps found.</li><li>Keep Skip silent parts on and export.</li></ol>
+<details><summary>Why did it find no silences?</summary><p>Try a higher dB number, for example -30 instead of -38, if the speech is quiet. Some phone codecs cannot be scanned in a browser; the tool says so honestly.</p></details>
+<div class="guide-links"><a href="#/tool/auto-cut">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/captions">Caption generator</a><a href="#/tool/audio-cleanup">Audio cleanup</a></div></article>
+<article class="tool-guide" id="guide-captions">
+<h3>Caption generator free — burn captions into video</h3><p>Add caption lines with start and end seconds, style them bold yellow, lime or classic white, and burn them into the export so people can watch with sound off.</p><ol><li>Type a line and its seconds, or dictate it.</li><li>Pick a caption preset in Templates.</li><li>Export — captions are burned in.</li></ol>
+<details><summary>Can captions be made from my script?</summary><p>Yes. Write the script in Storyboard and tap Make captions from script; lines are spread across your trim and you can adjust each one.</p></details>
+<div class="guide-links"><a href="#/tool/captions">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/subtitles">SRT subtitles</a><a href="#/tool/motion-titles">Motion titles</a></div></article>
+<article class="tool-guide" id="guide-b-roll-finder">
+<h3>B-roll finder — stock search words from your script</h3><p>Turn your script or captions into exact search phrases for free stock sites like Pexels and Pixabay, then overlay the clip you download as a full-screen cutaway or corner window.</p><ol><li>Write your script in Storyboard.</li><li>Tap Suggest B-roll and copy a phrase.</li><li>Download a clip, add it here, set its seconds.</li></ol>
+<details><summary>Does it download stock video for me?</summary><p>No — it gives you the search words. You download from the stock site yourself, so you see the licence terms before using a clip.</p></details>
+<div class="guide-links"><a href="#/tool/b-roll-finder">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/storyboard">Storyboard generator</a><a href="#/tool/media-organizer">Media organizer</a></div></article>
+<article class="tool-guide" id="guide-video-effects">
+<h3>Video effects online — fade, zoom and slide transitions</h3><p>Add a fade, zoom-in or slide-up opening, a slow Ken Burns zoom through the clip, and a fade out at the end, all previewed live.</p><ol><li>Open Effects and pick a transition.</li><li>Set its length in seconds.</li><li>Turn on slow zoom for photos and still shots.</li></ol>
+<details><summary>Do effects work on photos?</summary><p>Yes. Open an image, set how long it shows with trim, and the zoom and transitions apply the same way.</p></details>
+<div class="guide-links"><a href="#/tool/video-effects">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/colour-grading">Colour grading</a><a href="#/tool/templates">Video templates</a></div></article>
+<article class="tool-guide" id="guide-colour-grading">
+<h3>Colour grading online free — cinematic video looks</h3><p>One-tap looks (Vivid, Cinematic, Warm, Cool, Black &amp; white, Vintage) plus brightness, contrast, saturation, hue, warmth and vignette sliders for fine control.</p><ol><li>Pick a look to start.</li><li>Fine-tune with the sliders.</li><li>Reset colour any time to compare.</li></ol>
+<details><summary>Will grading slow my phone down?</summary><p>The preview is a live canvas filter and export records in real time; trimming long 4K clips first keeps it smooth.</p></details>
+<div class="guide-links"><a href="#/tool/colour-grading">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/video-effects">Video effects</a><a href="#/tool/templates">Video templates</a></div></article>
+<article class="tool-guide" id="guide-voiceover">
+<h3>Voiceover preview — hear your script in device voices</h3><p>Type a script and hear it spoken in your device's voices, with language filter, speed and pitch control, to rehearse timing before you record.</p><ol><li>Type the voiceover script.</li><li>Pick a voice and language.</li><li>Tap Speak preview and adjust speed.</li></ol>
+<details><summary>Can the voice be recorded into my export?</summary><p>Browsers do not let pages record this voice. Use it to rehearse, then record your own voice and add it as a file.</p></details>
+<div class="guide-links"><a href="#/tool/voiceover">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/audio-cleanup">Audio cleanup</a><a href="#/tool/storyboard">Storyboard generator</a></div></article>
+<article class="tool-guide" id="guide-video-resize">
+<h3>Resize video for Reels, Shorts and TikTok online</h3><p>Fit any clip to 9:16 for Reels, Shorts and TikTok, 16:9 for YouTube, 1:1 square or 4:5 feed — fill the screen with a crop, or fit the whole video over a blurred background.</p><ol><li>Pick the size for your platform.</li><li>Choose Fill or Fit (blur background).</li><li>Export at the new size.</li></ol>
+<details><summary>Which size for TikTok, Reels and Shorts?</summary><p>All three are 9:16 vertical. The platform presets in Templates set size, captions and export quality in one tap.</p></details>
+<div class="guide-links"><a href="#/tool/video-resize">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/templates">Platform presets</a><a href="#/tool/captions">Caption generator</a></div></article>
+<article class="tool-guide" id="guide-subtitles">
+<h3>SRT subtitle maker — download and import subtitles</h3><p>The same caption lines can be downloaded as an SRT file for YouTube, or you can import an existing SRT and burn it into the video instead.</p><ol><li>Add or import caption lines.</li><li>Tap Download SRT.</li><li>Upload the SRT with your video on YouTube.</li></ol>
+<details><summary>Burned captions or SRT — which is better?</summary><p>Burned captions show everywhere, including muted feeds. SRT lets viewers toggle languages on YouTube. You can do both from the same lines.</p></details>
+<div class="guide-links"><a href="#/tool/subtitles">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/captions">Caption generator</a><a href="#/tool/export">Export</a></div></article>
+<article class="tool-guide" id="guide-storyboard">
+<h3>Storyboard generator — script to scenes and shots</h3><p>Paste a script and get scenes with shot types, spoken timings, visual ideas and on-screen text, ready to film in order or download as text.</p><ol><li>Write one sentence per scene.</li><li>Tap Make storyboard.</li><li>Film in order, or make captions from the same script.</li></ol>
+<details><summary>How are scene times worked out?</summary><p>From word count at a normal speaking pace — a planning estimate you can adjust while filming.</p></details>
+<div class="guide-links"><a href="#/tool/storyboard">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/b-roll-finder">B-roll finder</a><a href="#/tool/voiceover">Voiceover preview</a></div></article>
+<article class="tool-guide" id="guide-media-organizer">
+<h3>Media organizer — sort, tag and rename footage</h3><p>Keep every clip, photo and audio file in one list: rename, tag, set the main clip and B-roll, sort by name, type or size, and download a CSV file list.</p><ol><li>Add your files.</li><li>Rename and tag each one.</li><li>Set main clip and B-roll with one tap.</li></ol>
+<details><summary>Are my files stored online?</summary><p>No. Files live only in this browser tab; auto-save keeps settings only, never media. Re-add files after a reload.</p></details>
+<div class="guide-links"><a href="#/tool/media-organizer">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/b-roll-finder">B-roll finder</a><a href="#/tool/export">Export</a></div></article>
+<article class="tool-guide" id="guide-motion-titles">
+<h3>Motion titles and lower thirds — animated text on video</h3><p>Add a bold hook title, a name-bar lower third or a center title with slide, fade or pop animation, timed to appear and hide when you choose.</p><ol><li>Type the big title and small line.</li><li>Pick style and animation.</li><li>Set show/hide seconds and colour.</li></ol>
+<details><summary>How long should a hook title stay?</summary><p>Two to four seconds is usually enough to read; set Hide at so it leaves before your main point.</p></details>
+<div class="guide-links"><a href="#/tool/motion-titles">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/captions">Caption generator</a><a href="#/tool/templates">Video templates</a></div></article>
+<article class="tool-guide" id="guide-audio-cleanup">
+<h3>Audio cleanup online — noise gate and volume levelling</h3><p>Push down quiet background hiss with a noise gate, even out loud and quiet parts with a compressor, and set overall volume or mute before export.</p><ol><li>Turn on the noise gate for hissy rooms.</li><li>Keep the compressor on for even levels.</li><li>Preview, then export with cleaned audio.</li></ol>
+<details><summary>What gate level should I use?</summary><p>Start at 0.030 and raise it until hiss drops between words; too high can clip soft speech, so preview first.</p></details>
+<div class="guide-links"><a href="#/tool/audio-cleanup">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/auto-cut">Auto-cut silences</a><a href="#/tool/voiceover">Voiceover preview</a></div></article>
+<article class="tool-guide" id="guide-templates">
+<h3>Free video templates and platform presets</h3><p>One-tap platform presets for TikTok, Reels, Shorts, YouTube, feed and square posts set size, captions and export quality; look templates add colour and title style.</p><ol><li>Open Templates and tap your platform.</li><li>Adjust captions or colour if you like.</li><li>Export — presets never change your words or files.</li></ol>
+<details><summary>Do presets change my video content?</summary><p>No. They only change settings: size, fit, caption style, title style, colour look and export quality.</p></details>
+<div class="guide-links"><a href="#/tool/templates">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/video-resize">Resize video</a><a href="#/tool/export">Export</a></div></article>
+<article class="tool-guide" id="guide-export">
+<h3>Export video free with no watermark — MP4 or WebM</h3><p>Export records your edit in real time with trim, auto-cut skips, titles, burned captions, colour, zoom, B-roll and cleaned audio included, with progress and cancel.</p><ol><li>Pick an export preset: fast, balanced or high.</li><li>Tap Export and keep the tab visible.</li><li>Download the finished file — no watermark.</li></ol>
+<details><summary>MP4 or WebM?</summary><p>Chrome and Edge usually export MP4; other browsers export WebM, which YouTube accepts. The Export tab tells you before you start.</p></details>
+<div class="guide-links"><a href="#/tool/export">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/subtitles">SRT subtitles</a><a href="#/tool/video-editor">Video editor</a></div></article>
+  </div>
 </section>
 <section class="panel-card section" id="how" aria-labelledby="howTitle">
   <div class="section-head">
@@ -781,6 +912,10 @@ footer nav a:hover{color:var(--ink)}
     <p>Yes. Choose 9:16 for Reels and Shorts, 16:9 for YouTube, 1:1 square or 4:5 feed, with fill-crop or fit with a blurred background, in the <a href="#/tool/video-resize">video resize tool</a>.</p></details>
   <details><summary>Can I add captions and download subtitles?</summary>
     <p>Yes. Add caption lines with timings in the <a href="#/tool/captions">caption generator</a>, burn them into the export, or download an SRT subtitle file for YouTube. You can also import an SRT file.</p></details>
+  <details><summary>Can I try it without my own video?</summary>
+    <p>Yes. Tap “Try a sample video” on the preview. A short sample clip with sound and captions is generated on your device, so you can test trim, auto-cut, captions and export in seconds.</p></details>
+  <details><summary>Does it remember my work if I reload?</summary>
+    <p>Settings, captions and your script auto-save in this browser on your device only, and undo/redo covers mistakes. Media files are never saved or uploaded, so re-add them after a reload. You can clear the auto-save in the Files tab.</p></details>
   <details><summary>What format does the export use, MP4 or WebM?</summary>
     <p>It depends on your browser. Chrome and Edge usually export MP4; other browsers export WebM, which YouTube and most editors accept. The Export tab tells you before you start.</p></details>
 </section>
@@ -788,13 +923,14 @@ footer nav a:hover{color:var(--ink)}
 <section class="panel-card section" aria-labelledby="trustTitle">
   <h2 id="trustTitle">Self-test, security &amp; deployment</h2>
   <p class="small">Run the built-in test any time. It checks this browser and every tool's logic on the spot — nothing leaves your device.</p>
-  <div class="chips"><button type="button" class="primary" id="selfTestBtn">▶ Run full self-test</button></div>
+  <div class="chips"><button type="button" class="primary" id="selfTestBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Run full self-test</span></button></div>
   <div id="selfTestOut" aria-live="polite"></div>
 
   <details>
     <summary>Security &amp; privacy (how this app protects you)</summary>
     <ul>
       <li><b>No upload, ever.</b> Files are read locally in your browser tab. There is no server, account, analytics, tracker, ad, API key or external script/font.</li>
+      <li><b>Auto-save stays on your device:</b> settings, captions and script are kept in this browser's local storage so a reload does not lose your edit. Media files are never stored. Turn it off or clear it any time in the Files tab.</li>
       <li><b>XSS-safe:</b> your titles, captions, filenames and imported project data are only ever inserted as plain text, never as HTML or code. No <span class="mono">eval</span>, no inline event handlers from user data.</li>
       <li><b>File checks:</b> only video/audio/image types are accepted; empty files are rejected; files over 500 MB are rejected to protect phone memory; project JSON is capped at 2 MB and every field is re-validated and length-limited before use; SRT imports are capped at 1 MB.</li>
       <li><b>Safe filenames</b> on every download; temporary file URLs are revoked when a file is removed.</li>
@@ -820,7 +956,25 @@ Sitemap: https://saad-khan-001.github.io/free-video-editor/sitemap.xml</pre>
   &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/&lt;/loc&gt;&lt;changefreq&gt;weekly&lt;/changefreq&gt;&lt;priority&gt;1.0&lt;/priority&gt;&lt;/url&gt;
 &lt;/urlset&gt;</pre>
     <ul>
-      <li><b>Note:</b> <span class="mono">#/tool/…</span> deep links are one page to search engines (the part after # is not indexed separately). For ranking each tool on its own, publish a short guide page per tool later and add those URLs to the sitemap.</li>
+      <li><b>Note:</b> <span class="mono">#/tool/…</span> deep links and the guide sections on this page are one page to search engines (the part after # is not indexed separately). For ranking each tool on its own, publish the guide sections as separate pages later using the prepared sitemap entries below — each page reuses its guide heading, steps and FAQ, and links into the matching <span class="mono">#/tool/…</span> deep link. Do not add these URLs to the live sitemap until those pages exist.</li>
+    </ul>
+    <pre>&lt;!-- Prepared sitemap entries: add ONLY after publishing each guide as its own page under /tools/ --&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-editor/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/auto-cut/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/captions/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/b-roll-finder/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-effects/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/colour-grading/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/voiceover/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-resize/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/subtitles/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/storyboard/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/media-organizer/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/motion-titles/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/audio-cleanup/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/templates/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
+  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/export/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;</pre>
+    <ul>
       <li><b>After publishing:</b> verify the site in Google Search Console, submit the sitemap, and request indexing for the home page. Add a 1200×630 <span class="mono">og-image.png</span> in the repo and an <span class="mono">og:image</span> meta tag for richer social shares.</li>
     </ul>
     <ul>
@@ -842,7 +996,7 @@ Cross-Origin-Opener-Policy: same-origin</pre>
   <details>
     <summary>About, privacy &amp; terms</summary>
     <p><b>About:</b> a free browser video editor with 15 tools — editing, auto-cut, captions, B-roll help, effects, colour grading, voiceover preview, resize, subtitles, storyboard, media organizer, motion titles, audio cleanup, templates and export. Each tool also opens on its own link (for example <span class="mono">#/tool/captions</span>) for people who need only one job.</p>
-    <p><b>Privacy:</b> your media never leaves your device. There is no account, no upload, no analytics and no tracking in this app. If ads or analytics are added later on a public website, this section and a cookie/consent notice must be updated first, and the editor core must stay usable without them.</p>
+    <p><b>Privacy:</b> your media never leaves your device. Settings auto-save in your browser's local storage on your device only (clearable in the Files tab); media files are not stored. There is no account, no upload, no analytics and no tracking in this app. If ads or analytics are added later on a public website, this section and a cookie/consent notice must be updated first, and the editor core must stay usable without them.</p>
     <p><b>Terms (plain words):</b> use it free for personal and commercial videos. You are responsible for having rights to the media, music, fonts and stock clips you use, and for checking exports before publishing. The tool is provided as-is, with no guarantee that every codec or browser feature works everywhere — honest limits are shown in the app.</p>
   </details>
 
@@ -874,12 +1028,15 @@ Cross-Origin-Opener-Policy: same-origin</pre>
        place ONE clearly separated ad unit here, below the editor — never over
        controls, never disguised as a button. No ads run in this build. -->
 
-  <details>
+  <details id="shortcutsDetails">
     <summary>Keyboard shortcuts</summary>
     <ul>
-      <li><b>Space</b> play / pause · <b>← →</b> back / forward 2 seconds</li>
-      <li><b>[</b> set trim start here · <b>]</b> set trim end here · <b>R</b> restart</li>
-      <li>Shortcuts pause while you are typing in a box.</li>
+      <li><kbd>Space</kbd> or <kbd>K</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> back / forward 2 seconds (<kbd>Shift</kbd> = 5 seconds) · <kbd>J</kbd>/<kbd>L</kbd> back / forward 5 seconds</li>
+      <li><kbd>[</kbd> or <kbd>I</kbd> set trim start here · <kbd>]</kbd> or <kbd>O</kbd> set trim end here · <kbd>Home</kbd>/<kbd>End</kbd> jump to trim start/end · <kbd>R</kbd> restart</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> or <kbd>Ctrl</kbd>+<kbd>Y</kbd> redo (use <kbd>⌘</kbd> on Mac)</li>
+      <li><kbd>M</kbd> mute / unmute · <kbd>F</kbd> save thumbnail frame · <kbd>E</kbd> open Export · <kbd>C</kbd> open Captions · <kbd>?</kbd> show this list</li>
+      <li><kbd>Ctrl</kbd>+<kbd>S</kbd> download project JSON instead of saving the web page.</li>
+      <li>Shortcuts pause while you are typing in a box, so your text editing keys keep working.</li>
     </ul>
   </details>
 </section>
@@ -897,6 +1054,7 @@ Cross-Origin-Opener-Policy: same-origin</pre>
     <a href="#/tool/colour-grading">Colour grading</a>
     <a href="#/tool/storyboard">Storyboard generator</a>
     <a href="#tools">All 15 tools</a>
+    <a href="#guides">Tool guides</a>
     <a href="#faq">FAQ</a>
   </nav>
   <p class="small">Your media never leaves your device. You are responsible for having rights to the media,
@@ -1054,7 +1212,7 @@ function openTool(slug,opts){
   if(opts.updateHash!==false)setToolHash(slug);
   if(opts.scroll)scrollToEditor(opts.instant);
   if(opts.announce!==false){
-    showToast("\u2713 "+label+" opened");
+    showToast(""+label+" opened");
     status(label+" opened. Its settings are ready in the editor.")}
   return true}
 function syncTabRoute(tab){
@@ -1078,15 +1236,32 @@ document.addEventListener("click",function(e){
   if(!a)return;
   e.preventDefault();
   openTool(a.getAttribute("href").slice(7),{scroll:true,announce:true})});
+/* ---------- UI icons: one outline family, 24 grid, 1.5 stroke, rounded.
+   These are fixed strings only — user text is never inserted as HTML. ---------- */
+function iconSvg(paths){return '<svg class="ic" viewBox="0 0 24 24" fill="none" '+
+  'stroke="currentColor" stroke-width="1.5" stroke-linecap="round" '+
+  'stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>'}
+var ICON={
+  moon:iconSvg('<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/>'),
+  sun:iconSvg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>'),
+  play:iconSvg('<path d="M8 5.5v13l11-6.5-11-6.5z"/>'),
+  pause:iconSvg('<path d="M8 5v14M16 5v14"/>'),
+  mic:iconSvg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>'),
+  stop:iconSvg('<rect x="7" y="7" width="10" height="10" rx="2"/>'),
+  download:iconSvg('<path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4.5 19.5h15"/>')};
+function setIconLabel(btn,icon,label){
+  btn.innerHTML=icon; /* fixed icon string above, then label as plain text */
+  var span=document.createElement("span");span.textContent=label;
+  btn.appendChild(span)}
 /* ---------- theme (light editor default, dark on tap; not stored) ---------- */
 $("themeBtn").addEventListener("click",function(){
   var light=document.documentElement.getAttribute("data-theme")!=="light";
   document.documentElement.setAttribute("data-theme",light?"light":"dark");
-  this.textContent=light?"\u263E Dark":"\u2600 Light";
+  setIconLabel(this,light?ICON.moon:ICON.sun,light?"Dark":"Light");
   this.setAttribute("aria-pressed",light?"false":"true");
   this.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",light?"#ffffff":"#141518");
+  if(meta)meta.setAttribute("content",light?"#f4f5f7":"#141519");
   status(light?"Light theme on.":"Dark theme on.")});
 
 (function buildTools(){var g=$("toolGrid");if(g.children.length)return;
@@ -1223,7 +1398,7 @@ function drawTitle(t){
   var start=+$("titleStart").value||0,end=+$("titleEnd").value||0;
   if(t<start||(end>0&&t>end))return;
   var anim=$("titleAnim").value,age=t-start,alpha=1,dy=0,scale=1;
-  if(anim!=="none"&&age<0.45){var p=age/0.45;alpha=p;
+  if(anim!=="none"&&age<0.45&&isPlaying()){var p=age/0.45;alpha=p;
     if(anim==="slide")dy=(1-p)*40;if(anim==="pop")scale=.7+.3*p}
   var W=canvas.width,H=canvas.height,style=$("titleStyle").value;
   var base=Math.min(W,H)*0.072*(+$("titleSize").value||1);
@@ -1345,7 +1520,9 @@ function syncSeek(){var t=getTime();
   seekEl.max=state.duration||0;if(!seeking)seekEl.value=t;
   $("timeLabel").textContent=fmt(t)+" / "+fmt(state.duration);
   $("trimLabel").textContent="Trim "+fmt(state.trimStart)+" – "+fmt(state.trimEnd);
-  $("playBtn").textContent=isPlaying()?"⏸ Pause":"▶ Play";
+  var playLabel=isPlaying()?"Pause":"Play";
+  if(playLabel!==syncSeek._playLabel){syncSeek._playLabel=playLabel;
+    setIconLabel($("playBtn"),playLabel==="Pause"?ICON.pause:ICON.play,playLabel)}
   var dur=Math.max(.1,state.duration||0);
   $("tlPlayhead").style.left=(clamp(t/dur,0,1)*100)+"%";
   $("tlTrim").style.left=(clamp(state.trimStart/dur,0,1)*100)+"%";
@@ -1502,7 +1679,7 @@ function renderMedia(){var box=$("mediaList");clearNode(box);
     head.appendChild(badges);item.appendChild(head);
     item.appendChild(el("div","small",
       (m.file.size/1048576).toFixed(2)+" MB"+(m.duration?" · "+fmt(m.duration):"")+
-      (m.w?" · "+m.w+"×"+m.h:"")+(m.error?" · ⚠ "+m.error:"")));
+      (m.w?" · "+m.w+"×"+m.h:"")+(m.error?" · Warning: "+m.error:"")));
     var nameLab=el("label",null,"Rename");nameLab.htmlFor="rn-"+m.id;
     var nameInp=document.createElement("input");nameInp.type="text";nameInp.id="rn-"+m.id;
     nameInp.value=m.name;nameInp.maxLength=90;
@@ -1657,9 +1834,9 @@ $("srtInput").addEventListener("change",function(){
       status("Heard you — check the text, then tap Add.")};
     rec.onerror=function(ev){status("Dictation stopped: "+ev.error+
       ". Check microphone permission and try again.")};
-    rec.onend=function(){state.recognising=false;$("speechBtn").textContent="🎙 Start dictation"};
+    rec.onend=function(){state.recognising=false;setIconLabel($("speechBtn"),ICON.mic,"Start dictation")};
     try{rec.start();state.recognising=true;
-      $("speechBtn").textContent="⏹ Stop dictation";status("Listening… speak now.")}
+      setIconLabel($("speechBtn"),ICON.stop,"Stop dictation");status("Listening… speak now.")}
     catch(e){status("Could not start dictation in this browser.")}})})();
 
 /* ---------- audio graph: gain, gate, compressor, export tap ---------- */
@@ -1896,7 +2073,7 @@ $("exportTopBtn").addEventListener("click",function(){showTab("export");
   $("toolDesc").textContent="Free, no watermark. Your video is made on this device.";
   syncTabRoute("export");
   scrollToEditor();
-  showToast("\u2713 Export opened");
+  showToast("Export opened");
   status("Export opened. Your video is made on this device, with no watermark.")});
 $("expFrameBtn").addEventListener("click",saveFrame);
 var activeRecorder=null;
@@ -1906,13 +2083,13 @@ var demoExportArmed=false,lastExportUrl=null;
 $("exportBtn").addEventListener("click",function(){
   if(state.exporting)return;
   if(state.demo&&!demoExportArmed){demoExportArmed=true;
-    this.textContent="Export demo scene anyway?";
+    setIconLabel(this,ICON.download,"Export demo scene anyway?");
     status("No video opened yet — this would export the 10-second demo scene. Upload your video first, or tap again to export the demo.");
     showToast("Upload a video first — or tap Export again for the demo");
     setTimeout(function(){demoExportArmed=false;
-      $("exportBtn").textContent="● Export video now"},6000);
+      setIconLabel($("exportBtn"),ICON.download,"Export video now")},6000);
     return}
-  demoExportArmed=false;this.textContent="● Export video now";
+  demoExportArmed=false;setIconLabel(this,ICON.download,"Export video now");
   var picked=pickMime();
   if(!picked||!canvas.captureStream){status("Export is not supported in this browser. Try Chrome or Edge.");return}
   var keepSeconds=state.trimEnd-state.trimStart;
@@ -1939,11 +2116,12 @@ $("exportBtn").addEventListener("click",function(){
     state.exporting=false;pauseAll();
     $("exportBtn").disabled=false;$("exportCancelBtn").classList.add("hidden");
     $("exportProgress").classList.add("hidden");
-    if(state.exportCancel){status("Export cancelled. Nothing was saved.");return}
+    if(state.exportCancel){$("exportStatus").textContent="Export cancelled — nothing was saved.";
+      status("Export cancelled. Nothing was saved.");return}
     var blob=new Blob(chunks,{type:picked[0].split(";")[0]});
     var name=exportBase()+"."+picked[1];
     var box=$("exportResult");clearNode(box);
-    box.appendChild(el("h2",null,"Your video is ready 🎉"));
+    box.appendChild(el("h2",null,"Your video is ready"));
     var vid=document.createElement("video");vid.controls=true;vid.playsInline=true;
     if(lastExportUrl)URL.revokeObjectURL(lastExportUrl);
     lastExportUrl=URL.createObjectURL(blob);vid.src=lastExportUrl;box.appendChild(vid);
@@ -1951,11 +2129,13 @@ $("exportBtn").addEventListener("click",function(){
     a.href=vid.src;a.download=name;box.appendChild(a);
     box.appendChild(el("p","small","Free export, no watermark. "+
       (hasAudio?"Original audio included (cleaned).":"No audio track in this export.")));
+    $("exportStatus").textContent="Export finished: "+name;
     status("Export finished: "+name)};
   $("exportBtn").disabled=true;$("exportCancelBtn").classList.remove("hidden");
   var prog=$("exportProgress");prog.classList.remove("hidden");prog.value=0;
   clearNode($("exportResult"));
   pauseAll();setTime(state.trimStart);
+  $("exportStatus").textContent="Exporting… 0% · about "+Math.round(keepSeconds)+"s left. Keep this tab visible, or tap Cancel export.";
   status("Exporting in real time ("+Math.round(keepSeconds)+"s)… keep this tab visible.");
   setTimeout(function(){
     rec.start(250);playAll();
@@ -1964,6 +2144,9 @@ $("exportBtn").addEventListener("click",function(){
       var t=getTime();
       var done=clamp((t-state.trimStart)/Math.max(.1,state.trimEnd-state.trimStart),0,1);
       prog.value=Math.round(done*100);
+      $("exportStatus").textContent="Exporting… "+Math.round(done*100)+"% · about "+
+        Math.round(done*keepSeconds)+"s done · about "+
+        Math.max(0,Math.round((1-done)*keepSeconds))+"s left. Keep this tab visible, or tap Cancel export.";
       if(state.exportCancel||t>=state.trimEnd-0.03||elapsed>keepSeconds+30){
         clearInterval(watcher);
         if(rec.state!=="inactive")rec.stop()}
@@ -2016,18 +2199,272 @@ $("projectInput").addEventListener("change",function(){
     status("Project loaded. Now re-add your media files in the Files tab.");
   }).catch(function(){status("Could not read that project file.")})});
 
+
+/* ---------- platform / caption / export presets ---------- */
+var PRESETS={
+ tiktok:{label:"TikTok",aspect:"9:16",fit:"fill",grade:"vivid",titleStyle:"hook",cap:"yellow",capSize:1.15,capPos:"bottom",quality:"6000000",transition:"zoom"},
+ reels:{label:"Instagram Reels",aspect:"9:16",fit:"fill",grade:"vivid",titleStyle:"hook",cap:"classic",capSize:1.05,capPos:"middle",quality:"6000000",transition:"fade"},
+ shorts:{label:"YouTube Shorts",aspect:"9:16",fit:"fill",grade:"vivid",titleStyle:"hook",cap:"lime",capSize:1.15,capPos:"bottom",quality:"12000000",transition:"zoom"},
+ youtube:{label:"YouTube video",aspect:"16:9",fit:"fit",grade:"none",titleStyle:"lower",cap:"classic",capSize:1,capPos:"bottom",quality:"12000000",transition:"fade"},
+ feed:{label:"Feed post 4:5",aspect:"4:5",fit:"fit",grade:"warm",titleStyle:"hook",cap:"classic",capSize:1,capPos:"bottom",quality:"2500000",transition:"fade"},
+ square:{label:"Square 1:1",aspect:"1:1",fit:"fill",grade:"vivid",titleStyle:"hook",cap:"lime",capSize:1.05,capPos:"bottom",quality:"2500000",transition:"zoom"}};
+function applyPreset(name){var pr=PRESETS[name];if(!pr)return false;
+  setAspect(pr.aspect);$("fitMode").value=pr.fit;setGrade(GRADES[pr.grade]);
+  $("titleStyle").value=pr.titleStyle;setCapStyle(pr.cap);
+  $("capSize").value=pr.capSize;$("capSizeOut").textContent=(+pr.capSize).toFixed(1)+"×";
+  $("capPos").value=pr.capPos;$("burnCaptions").checked=true;
+  $("exportQuality").value=pr.quality;$("transition").value=pr.transition;
+  refreshExportInfo();scheduleHistory();
+  status(pr.label+" preset applied: "+pr.aspect+", captions and export quality set. Your words and files were not changed.");
+  showToast(""+pr.label+" preset applied");return true}
+$("presetGrid").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-preset]"):null;
+  if(b)applyPreset(b.dataset.preset)});
+var CAP_PRESETS={bold:{cap:"yellow",size:1.3,pos:"bottom"},
+  clean:{cap:"classic",size:0.85,pos:"bottom"},
+  center:{cap:"lime",size:1.1,pos:"middle"},
+  top:{cap:"classic",size:1,pos:"top"}};
+$("capPresetChips").addEventListener("click",function(e){
+  var name=e.target.dataset&&e.target.dataset.cappreset;if(!name)return;
+  var cp=CAP_PRESETS[name];setCapStyle(cp.cap);$("capSize").value=cp.size;
+  $("capSizeOut").textContent=cp.size.toFixed(1)+"×";$("capPos").value=cp.pos;
+  $("burnCaptions").checked=true;scheduleHistory();
+  status("Caption preset applied: "+e.target.textContent)});
+var EXPORT_PRESETS={fast:"2500000",balanced:"6000000",high:"12000000"};
+$("exportPresetChips").addEventListener("click",function(e){
+  var name=e.target.dataset&&e.target.dataset.exportpreset;if(!name)return;
+  $("exportQuality").value=EXPORT_PRESETS[name];scheduleHistory();
+  status("Export preset: "+e.target.textContent+". Open Export when ready.")});
+
+/* ---------- sample video, generated locally ---------- */
+var sampleGenerating=false;
+function sampleCaptions(){
+  state.captions=[
+    {start:0,end:1.6,text:"This sample was made on your device"},
+    {start:2.6,end:4.2,text:"Try auto-cut on the silent gaps"},
+    {start:5,end:6,text:"Now edit me, then export free"}];
+  renderCaptions();
+  $("titleText").value="Sample video — edit me";
+  $("subtitleText").value="Generated locally · no upload";
+  $("scriptText").value="This sample was made on your device. Try auto-cut on the silent gaps. Now edit me, then export free.";
+  buildStoryboard()}
+function generateSampleVideo(){
+  if(sampleGenerating)return;
+  var btn=$("sampleBtn");
+  if(!window.MediaRecorder||!document.createElement("canvas").captureStream){
+    pauseAll();state.demo=true;state.duration=10;setTrim(0,10,true);setTime(0);
+    sampleCaptions();updateUploadCard();scheduleHistory();
+    status("This browser cannot record a sample file, so the demo scene is on with sample captions ready to edit.");
+    return}
+  sampleGenerating=true;btn.disabled=true;
+  var picked=pickMime()||["video/webm","webm"];
+  var c=document.createElement("canvas");c.width=540;c.height=960;
+  var g=c.getContext("2d"),stream=c.captureStream(30),actx=null;
+  try{actx=new (window.AudioContext||window.webkitAudioContext)();
+    var dest=actx.createMediaStreamDestination();
+    [[0,1.6,440],[2.6,4.2,554],[5,6,659]].forEach(function(seg){
+      var osc=actx.createOscillator(),gain=actx.createGain();
+      osc.type="sine";osc.frequency.value=seg[2];
+      gain.gain.setValueAtTime(0.0001,actx.currentTime+seg[0]);
+      gain.gain.exponentialRampToValueAtTime(0.12,actx.currentTime+seg[0]+0.08);
+      gain.gain.setValueAtTime(0.12,actx.currentTime+seg[1]-0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+seg[1]);
+      osc.connect(gain);gain.connect(dest);
+      osc.start(actx.currentTime+seg[0]);osc.stop(actx.currentTime+seg[1])});
+    dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr)});
+  }catch(e){actx=null}
+  var rec,chunks=[];
+  try{rec=new MediaRecorder(stream,{mimeType:picked[0],videoBitsPerSecond:4000000})}
+  catch(e){try{rec=new MediaRecorder(stream)}catch(e2){
+    sampleGenerating=false;btn.disabled=false;
+    status("Could not generate the sample in this browser. Upload your own clip instead.");return}}
+  rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
+  rec.onstop=function(){
+    sampleGenerating=false;btn.disabled=false;
+    setIconLabel(btn,ICON.play,"Try a sample video (made on your device)");
+    if(actx&&actx.close)actx.close();
+    var blob=new Blob(chunks,{type:picked[0].split(";")[0]});
+    if(!blob.size){status("Sample generation produced an empty file in this browser.");return}
+    var file;
+    try{file=new File([blob],"sample-video."+picked[1],{type:blob.type})}
+    catch(e){file=blob;file.name="sample-video."+picked[1]}
+    sampleCaptions();addFiles([file]);scheduleHistory();
+    status("Sample video ready — generated on your device. Try Auto-cut, Captions, then Export.");
+    showToast("Sample video ready")};
+  var lines=["This sample was made\non your device","(silent gap —\nauto-cut finds this)","Try auto-cut on\nthe silent gaps","(another silent gap)","Now edit me,\nthen export free"];
+  var t0=performance.now(),DUR=6000;
+  function frame(now){var t=(now-t0)/1000,p=Math.min(1,t/6);
+    var grad=g.createLinearGradient(0,0,540,960);
+    grad.addColorStop(0,"hsl("+(255+40*Math.sin(t))+ ",70%,32%)");
+    grad.addColorStop(1,"hsl("+(170+30*Math.cos(t))+",75%,26%)");
+    g.fillStyle=grad;g.fillRect(0,0,540,960);
+    for(var i=0;i<6;i++){g.beginPath();
+      g.arc(80+i*76+Math.sin(t*2+i)*24,240+Math.cos(t*1.6+i*1.3)*70,34+i*7,0,Math.PI*2);
+      g.fillStyle="rgba(255,255,255,"+(0.12+0.03*i)+")";g.fill()}
+    g.fillStyle="#fff";g.textAlign="center";
+    g.font="800 54px system-ui,sans-serif";
+    var li=t<1.6?0:(t<2.6?1:(t<4.2?2:(t<5?3:4)));
+    lines[li].split("\n").forEach(function(ln,i){g.fillText(ln,270,470+i*66)});
+    g.font="600 30px system-ui,sans-serif";g.fillStyle="rgba(255,255,255,.9)";
+    g.fillText("Free Video Editor sample",270,828);
+    g.fillStyle="rgba(255,255,255,.35)";g.fillRect(60,860,420,12);
+    g.fillStyle="#fff";g.fillRect(60,860,420*p,12);
+    setIconLabel(btn,ICON.play,"Making sample… "+Math.max(0,Math.ceil(6-t))+"s");
+    if(t<6)requestAnimationFrame(frame)}
+  status("Making your sample video on this device (6 seconds)…");
+  frame(t0); /* paint frame 1 so the sample never starts black */
+  rec.start(200);requestAnimationFrame(frame);
+  setTimeout(function(){if(rec.state!=="inactive")rec.stop()},DUR+150)}
+$("sampleBtn").addEventListener("click",generateSampleVideo);
+
+/* ---------- undo / redo + on-device auto-save (settings only) ---------- */
+var AUTOSAVE_KEY="free-video-editor-autosave-v1";
+var undoStack=[],redoStack=[],currentSnap=null,suppressHistory=false,historyTimer=null;
+var SNAP_EXCLUDE={seek:1,fileInput:1,srtInput:1,projectInput:1,autosaveOn:1,
+  ttsVoice:1,brollSelect:1,sortFiles:1,newCapStart:1,newCapEnd:1,newCapText:1};
+function captureSnapshot(){var fields={};
+  document.querySelectorAll("input[id],select[id],textarea[id]").forEach(function(f){
+    if(SNAP_EXCLUDE[f.id]||f.type==="file"||/^(rn|tg)-/.test(f.id))return;
+    fields[f.id]=(f.type==="checkbox")?{c:!!f.checked}:{v:String(f.value)}});
+  return{v:1,aspect:state.aspect,trimStart:state.trimStart,trimEnd:state.trimEnd,
+    grade:JSON.parse(JSON.stringify(state.grade)),capMinimal:!!state.capMinimal,
+    captions:JSON.parse(JSON.stringify(state.captions)),
+    removed:JSON.parse(JSON.stringify(state.removed)),fields:fields}}
+function validSnapshot(p){return !!p&&p.v===1&&typeof p.fields==="object"&&
+  Array.isArray(p.captions)&&Array.isArray(p.removed)}
+function restoreSnapshot(p){if(!validSnapshot(p))return false;
+  suppressHistory=true;
+  Object.keys(p.fields).forEach(function(id){var f=$(id);if(!f||SNAP_EXCLUDE[id])return;
+    var val=p.fields[id];
+    if(f.type==="checkbox")f.checked=!!val.c;
+    else if(f.tagName==="SELECT"){
+      var ok=false;for(var i=0;i<f.options.length;i++)if(f.options[i].value===val.v)ok=true;
+      if(ok)f.value=val.v}
+    else f.value=String(val.v==null?"":val.v).slice(0,20000)});
+  if(ASPECTS[p.aspect])setAspect(p.aspect);
+  if(p.grade)setGrade(p.grade);
+  state.capMinimal=!!p.capMinimal;
+  state.captions=p.captions.slice(0,2000).map(function(c){
+    var s=num(c&&c.start,0,0,86400);
+    return{start:s,end:Math.max(s+0.1,num(c&&c.end,s+1,0,86400)),
+      text:str(c&&c.text,220)}}).filter(function(c){return c.text});
+  state.removed=p.removed.slice(0,2000).map(function(r){
+    return[num(r&&r[0],0,0,86400),num(r&&r[1],0,0,86400)]})
+    .filter(function(r){return r[1]>r[0]});
+  state.trimStart=num(p.trimStart,0,0,86400);
+  state.trimEnd=Math.max(state.trimStart+0.1,num(p.trimEnd,10,0,86400));
+  $("trimStart").value=state.trimStart.toFixed(1);
+  $("trimEnd").value=state.trimEnd.toFixed(1);
+  $("zoomOut").textContent=(+$("zoom").value).toFixed(2)+"×";
+  $("titleSizeOut").textContent=(+$("titleSize").value).toFixed(1)+"×";
+  $("capSizeOut").textContent=(+$("capSize").value).toFixed(1)+"×";
+  $("volumeOut").textContent=Math.round($("volume").value*100)+"%";
+  $("gateOut").textContent=(+$("gateLevel").value).toFixed(3);
+  renderCaptions();buildStoryboard();applyAudioSettings();refreshExportInfo();syncSeek();
+  suppressHistory=false;return true}
+function updateUndoButtons(){$("undoBtn").disabled=!undoStack.length;
+  $("redoBtn").disabled=!redoStack.length}
+function saveAutosave(){var box=$("autosaveStatus");
+  if(!$("autosaveOn").checked)return;
+  try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(
+    {savedAt:new Date().toISOString(),enabled:true,snapshot:currentSnap}));
+    if(box)box.textContent="Auto-saved on this device at "+
+      new Date().toLocaleTimeString()+". Settings, captions and script only — media files are never saved or uploaded.";
+  }catch(e){if(box)box.textContent=
+    "Auto-save could not write in this browser (storage may be blocked or full). Download the project JSON to keep your settings."}}
+function pushHistory(){if(suppressHistory||!currentSnap)return;
+  var snap=captureSnapshot();
+  if(JSON.stringify(snap)===JSON.stringify(currentSnap)){saveAutosave();return}
+  undoStack.push(currentSnap);if(undoStack.length>50)undoStack.shift();
+  redoStack=[];currentSnap=snap;updateUndoButtons();saveAutosave()}
+function scheduleHistory(){if(suppressHistory)return;
+  clearTimeout(historyTimer);historyTimer=setTimeout(pushHistory,500)}
+function undoChange(){if(!undoStack.length)return;
+  redoStack.push(currentSnap);currentSnap=undoStack.pop();
+  restoreSnapshot(currentSnap);updateUndoButtons();saveAutosave();
+  status("Undone. Redo is available if you change your mind.")}
+function redoChange(){if(!redoStack.length)return;
+  undoStack.push(currentSnap);currentSnap=redoStack.pop();
+  restoreSnapshot(currentSnap);updateUndoButtons();saveAutosave();
+  status("Redone.")}
+$("undoBtn").addEventListener("click",undoChange);
+$("redoBtn").addEventListener("click",redoChange);
+document.addEventListener("input",function(e){
+  if(e.target&&e.target.id&&!SNAP_EXCLUDE[e.target.id])scheduleHistory()});
+document.addEventListener("change",function(e){
+  if(e.target&&e.target.id&&!SNAP_EXCLUDE[e.target.id])scheduleHistory()});
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button"):null;if(!b)return;
+  if(b.dataset&&(b.dataset.template||b.dataset.grade||b.dataset.capstyle||b.dataset.aspect))
+    scheduleHistory();
+  if(["addCapBtn","capClear","clearCutsBtn","setStartBtn","setEndBtn",
+      "scriptCaptionsBtn","resetGrade","demoBtn"].indexOf(b.id)>=0)scheduleHistory();
+  if(b.textContent==="Delete"&&b.closest("#capList"))scheduleHistory()});
+$("tlTrack").addEventListener("pointerup",scheduleHistory);
+$("autosaveOn").addEventListener("change",function(){
+  if(this.checked){saveAutosave();status("Auto-save on — settings only, on this device.")}
+  else{try{localStorage.removeItem(AUTOSAVE_KEY)}catch(e){}
+    $("autosaveStatus").textContent="Auto-save is off and the saved settings were cleared. Download the project JSON to keep settings manually.";
+    status("Auto-save off. Saved settings cleared.")}});
+$("clearAutosaveBtn").addEventListener("click",function(){
+  try{localStorage.removeItem(AUTOSAVE_KEY)}catch(e){}
+  $("autosaveStatus").textContent="Auto-saved settings cleared from this browser. Your current edit on screen is unchanged.";
+  status("Auto-saved settings cleared.")});
+window.addEventListener("beforeunload",function(){
+  if(currentSnap&&$("autosaveOn").checked){
+    var snap=captureSnapshot();
+    if(JSON.stringify(snap)!==JSON.stringify(currentSnap))currentSnap=snap;
+    saveAutosave()}});
+function initHistoryAndAutosave(){
+  currentSnap=captureSnapshot();updateUndoButtons();
+  var raw=null;try{raw=localStorage.getItem(AUTOSAVE_KEY)}catch(e){}
+  if(!raw)return;
+  try{var data=JSON.parse(raw);
+    if(data&&data.enabled===false){$("autosaveOn").checked=false;return}
+    if(data&&validSnapshot(data.snapshot)&&
+       JSON.stringify(data.snapshot)!==JSON.stringify(currentSnap)){
+      restoreSnapshot(data.snapshot);currentSnap=captureSnapshot();
+      updateUndoButtons();
+      $("autosaveStatus").textContent="Restored your auto-saved settings from this device. Media files are never saved — re-add them in Files.";
+      status("Auto-saved settings restored (media files are not saved — re-add them).");
+      showToast("Auto-saved settings restored")}
+  }catch(e){/* corrupted auto-save is ignored, editor still works */}}
+
 /* ---------- keyboard ---------- */
+function showShortcuts(){var d=$("shortcutsDetails");
+  if(d){d.open=true;d.scrollIntoView({behavior:"auto",block:"start"})}}
+$("shortcutsBtn").addEventListener("click",showShortcuts);
 document.addEventListener("keydown",function(e){
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
   var tag=(e.target&&e.target.tagName)||"";
-  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||tag==="BUTTON"||
-     tag==="A"||tag==="SUMMARY"||e.target.isContentEditable)return;
-  if(e.code==="Space"){e.preventDefault();isPlaying()?pauseAll():playAll()}
-  else if(e.key==="ArrowRight")setTime(getTime()+2);
-  else if(e.key==="ArrowLeft")setTime(getTime()-2);
-  else if(e.key==="[")setTrim(getTime(),state.trimEnd);
-  else if(e.key==="]")setTrim(state.trimStart,getTime());
-  else if(e.key==="r"||e.key==="R"){setTime(state.trimStart);playAll()}});
+  var typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target.isContentEditable;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey){
+    var k=String(e.key||"").toLowerCase();
+    if(k==="s"){e.preventDefault();downloadProject();return}
+    if(typing)return; /* keep native text undo inside boxes */
+    if(k==="z"&&e.shiftKey){e.preventDefault();redoChange();return}
+    if(k==="z"){e.preventDefault();undoChange();return}
+    if(k==="y"){e.preventDefault();redoChange();return}
+    return}
+  if(e.altKey)return;
+  if(typing||tag==="BUTTON"||tag==="A"||tag==="SUMMARY")return;
+  var key=e.key;
+  if(e.code==="Space"||key==="k"||key==="K"){e.preventDefault();isPlaying()?pauseAll():playAll()}
+  else if(key==="ArrowRight")setTime(getTime()+(e.shiftKey?5:2));
+  else if(key==="ArrowLeft")setTime(getTime()-(e.shiftKey?5:2));
+  else if(key==="j"||key==="J")setTime(getTime()-5);
+  else if(key==="l"||key==="L")setTime(getTime()+5);
+  else if(key==="["||key==="i"||key==="I"){setTrim(getTime(),state.trimEnd);scheduleHistory()}
+  else if(key==="]"||key==="o"||key==="O"){setTrim(state.trimStart,getTime());scheduleHistory()}
+  else if(key==="Home"){e.preventDefault();setTime(state.trimStart)}
+  else if(key==="End"){e.preventDefault();setTime(state.trimEnd)}
+  else if(key==="r"||key==="R"){setTime(state.trimStart);playAll()}
+  else if(key==="m"||key==="M"){$("muteAudio").checked=!$("muteAudio").checked;
+    applyAudioSettings();scheduleHistory();
+    status($("muteAudio").checked?"Muted.":"Sound on.")}
+  else if(key==="f"||key==="F")saveFrame();
+  else if(key==="e"||key==="E")openTool("export",{scroll:true,announce:true});
+  else if(key==="c"||key==="C")openTool("captions",{scroll:true,announce:true});
+  else if(key==="?")showShortcuts()});
 
 /* ---------- self-test ---------- */
 $("selfTestBtn").addEventListener("click",function(){
@@ -2047,7 +2484,7 @@ $("selfTestBtn").addEventListener("click",function(){
     return ok});
   check("No dead buttons",function(){var dead=0;
     document.querySelectorAll("button").forEach(function(b){
-      if(!b.textContent.trim())dead++});return dead===0});
+      if(!b.textContent.trim()&&!b.getAttribute("aria-label"))dead++});return dead===0});
   check("Resize presets 9:16/16:9/1:1/4:5",function(){
     var keep=state.aspect;var ok=true;
     Object.keys(ASPECTS).forEach(function(a){setAspect(a);
@@ -2103,9 +2540,44 @@ $("selfTestBtn").addEventListener("click",function(){
   check("Export format (MP4 or WebM)",function(){return !!pickMime()});
   check("Audio cleanup graph",function(){
     return (window.AudioContext||window.webkitAudioContext)?true:"WebAudio missing"});
+  check("15 tool guide sections with unique headings",function(){
+    var guides=document.querySelectorAll(".tool-guide"),seen={},ok=guides.length===15;
+    guides.forEach(function(gd){var h=gd.querySelector("h3");
+      if(!h||seen[h.textContent])ok=false;seen[h.textContent]=1;
+      if(!gd.querySelector('a[href^="#/tool/"]'))ok=false});
+    return ok});
+  check("Platform, caption and export presets",function(){
+    return Object.keys(PRESETS).length===6&&!!PRESETS.tiktok&&!!PRESETS.reels&&
+      !!PRESETS.shorts&&Object.keys(CAP_PRESETS).length===4&&
+      EXPORT_PRESETS.high==="12000000"&&!!$("presetGrid")});
+  check("Sample video generator (local)",function(){
+    return typeof generateSampleVideo==="function"&&!!$("sampleBtn")});
+  check("Undo/redo snapshot has settings, no media",function(){
+    var snap=captureSnapshot(),txt=JSON.stringify(snap);
+    return validSnapshot(snap)&&!!snap.fields.titleText&&
+      txt.indexOf("blob:")<0&&typeof undoChange==="function"&&typeof redoChange==="function"});
+  check("Auto-save controls (settings only, clearable)",function(){
+    return !!$("autosaveOn")&&!!$("clearAutosaveBtn")&&
+      AUTOSAVE_KEY.indexOf("free-video-editor")===0});
+  check("Keyboard shortcuts list + button",function(){
+    return !!$("shortcutsBtn")&&!!$("shortcutsDetails")&&
+      $("shortcutsDetails").textContent.indexOf("undo")>=0});
+  check("Export progress + cancel controls",function(){
+    return !!$("exportProgress")&&!!$("exportCancelBtn")&&!!$("exportStatus")});
   check("Theme toggle (light default, dark available)",function(){
     var t=document.documentElement.getAttribute("data-theme");
     return (t==="light"||t==="dark")&&!!$("themeBtn")});
+  check("UI audit: Export is the only accent CTA",function(){
+    return document.querySelectorAll("button.go").length===2&&
+      $("exportTopBtn").classList.contains("go")&&
+      !$("uploadBtn").classList.contains("go")});
+  check("UI audit: SVG icons, no emoji controls, 44px targets",function(){
+    var emoji=/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u,ok=true;
+    document.querySelectorAll("button").forEach(function(b){
+      if(emoji.test(b.textContent))ok=false;
+      if(b.offsetParent!==null&&b.offsetHeight<44)ok=false});
+    return ok&&!!$("playBtn").querySelector("svg")&&
+      !!$("themeBtn").querySelector("svg")});
   check("No external requests in page",function(){
     var ext=0;document.querySelectorAll("script[src],link[rel=stylesheet],img[src]")
       .forEach(function(n){var u=n.src||n.href;
@@ -2115,7 +2587,7 @@ $("selfTestBtn").addEventListener("click",function(){
     " checks passed in this browser. Items marked with a note are honest browser limits, not broken tools."));
   var ul=el("ul");
   results.forEach(function(r){var li=el("li");
-    li.appendChild(el("span",r[2]?"test-pass":"test-fail",r[2]?"✓ PASS ":"△ NOTE "));
+    li.appendChild(el("span",r[2]?"test-pass":"test-fail",r[2]?"PASS ":"NOTE "));
     li.appendChild(document.createTextNode(r[0]+(r[1]==="pass"?"":" — "+r[1])));
     ul.appendChild(li)});
   out.appendChild(ul);
@@ -2125,6 +2597,7 @@ $("selfTestBtn").addEventListener("click",function(){
 setAspect("9:16");setTrim(0,10,true);renderCaptions();renderMedia();
 refreshBrollSelect();refreshExportInfo();buildStoryboard();syncSeek();
 applyRoute({scroll:true,instant:true,announce:true});updateUploadCard();
+initHistoryAndAutosave();
 window.addEventListener("beforeunload",function(){
   state.media.forEach(function(m){URL.revokeObjectURL(m.url)})});
 </script>
