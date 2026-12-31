@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%232f7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M26 20l20 12-20 12z' fill='%23fff'/%3E%3C/svg%3E">
 <title>Free Video Editor Online — No Watermark, Auto-Cut &amp; Captions</title>
 <meta name="description" content="Edit video free online with no watermark and no sign-up: auto-cut silences, captions &amp; SRT subtitles, resize for Reels, Shorts and YouTube, colour grading, storyboard and export. Files stay on your device.">
@@ -44,22 +44,27 @@
 </script>
 <style>
 :root{
-  --bg:#141518; --panel:#1c1d21; --panel-2:#24252b; --panel-3:#2d2e36;
-  --ink:#f4f4f6; --muted:#a8aab4; --faint:#83858f; --line:#33343d; --line-soft:#2a2b33;
-  --accent:#7c5cff; --accent-soft:rgba(124,92,255,.16); --accent-ink:#fff;
-  --teal:#0d9488; --teal-ink:#fff; --teal-soft:rgba(20,184,166,.14);
-  --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12); --danger:#fb7185;
-  --stage:#0e0f11; --input:#17181c; --radius:12px;
-  color-scheme:dark;
-}
-html[data-theme="light"]{
-  --bg:#f2f2f5; --panel:#ffffff; --panel-2:#f4f4f7; --panel-3:#e9e9ef;
-  --ink:#17181c; --muted:#55565f; --faint:#76777f; --line:#d6d6de; --line-soft:#e4e4ea;
-  --accent:#6a45f5; --accent-soft:rgba(106,69,245,.12);
-  --teal:#0b7a6a; --teal-soft:#dcf2ed;
-  --warn:#8a5a00; --warn-bg:#fdf0d3; --danger:#be123c;
-  --stage:#e8e8ec; --input:#ffffff;
+  /* Light is the default professional theme; dark stays one tap away. */
+  --bg:#f5f6f8; --panel:#ffffff; --panel-2:#f7f7fa; --panel-3:#ececf1;
+  --ink:#191a1f; --muted:#4f515c; --faint:#666873; --line:#d5d6df; --line-soft:#e5e6ec;
+  --accent:#6841f0; --accent-soft:rgba(104,65,240,.11); --accent-ink:#fff;
+  --teal:#0f766e; --teal-ink:#fff; --teal-soft:#dcf2ed;
+  --warn:#8a4b00; --warn-bg:#fdf0d3; --danger:#be123c;
+  --stage:#e9eaef; --input:#ffffff; --btn:#ffffff; --radius:12px;
+  --shadow:0 1px 2px rgba(20,22,34,.06),0 10px 28px rgba(20,22,34,.05);
+  --canvas-shadow:0 14px 36px rgba(20,22,34,.22);
   color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#141518; --panel:#1c1d21; --panel-2:#24252b; --panel-3:#2d2e36;
+  --ink:#f4f4f6; --muted:#b4b6c0; --faint:#92949f; --line:#363741; --line-soft:#2a2b33;
+  --accent:#7c5cff; --accent-soft:rgba(124,92,255,.18);
+  --teal:#0d9488; --teal-soft:rgba(20,184,166,.14);
+  --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12); --danger:#fb7185;
+  --stage:#0e0f11; --input:#17181c; --btn:#24252b;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
+  --canvas-shadow:0 10px 34px rgba(0,0,0,.45);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -68,7 +73,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-size:15px;line-height:1.5;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel-2);border-radius:10px;
+button{cursor:pointer;border:1px solid var(--line);background:var(--btn);border-radius:10px;
   padding:.5rem .9rem;font-weight:600;font-size:.9rem;min-height:42px}
 button:hover{background:var(--panel-3);border-color:var(--faint)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{
@@ -101,7 +106,7 @@ html[data-theme="dark"] a{color:#b3a1ff}
 
 /* ---------- top bar ---------- */
 .topbar{position:sticky;top:0;z-index:50;height:54px;display:flex;align-items:center;gap:.7rem;
-  padding:0 .8rem;background:var(--panel);border-bottom:1px solid var(--line-soft)}
+  padding:0 .8rem;background:var(--panel);border-bottom:1px solid var(--line-soft);box-shadow:var(--shadow)}
 .brand{display:flex;align-items:center;gap:.55rem;min-width:0}
 .brand .mark{flex:none;width:32px;height:32px;border-radius:9px;background:var(--accent);
   display:grid;place-items:center}
@@ -126,7 +131,7 @@ html[data-theme="dark"] a{color:#b3a1ff}
   border-radius:10px;font-size:.72rem;font-weight:600;line-height:1.1}
 .rail button svg{width:21px;height:21px;flex:none}
 .rail button:hover{background:var(--panel-2);color:var(--ink)}
-.rail button.on{background:var(--accent-soft);color:var(--ink)}
+.rail button.on{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(104,65,240,.18)}
 .rail button.on svg{color:var(--accent)}
 
 /* preview */
@@ -136,13 +141,13 @@ html[data-theme="dark"] a{color:#b3a1ff}
   align-items:center;justify-content:center}
 .stage.dragover{outline:2px dashed var(--teal);outline-offset:-6px;border-radius:14px}
 canvas#preview{display:block;max-width:100%;max-height:100%;width:auto;height:auto;
-  background:#000;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+  background:#000;border-radius:12px;box-shadow:var(--canvas-shadow)}
 .upload-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:.55rem;text-align:center;padding:1rem}
 .upload-card .big{font-size:1.25rem;font-weight:750;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .upload-card .sub{color:rgba(255,255,255,.85);font-size:.88rem;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 #uploadBtn{font-size:1.02rem;padding:.8rem 1.7rem;border-radius:12px;min-height:52px;
-  box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  box-shadow:0 10px 26px rgba(20,22,34,.35)}
 .transport{display:flex;align-items:center;gap:.5rem;padding-top:10px;flex-wrap:wrap;justify-content:center}
 .transport .time{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:650;
   font-size:.9rem;color:var(--muted);min-width:118px;text-align:center}
@@ -214,7 +219,7 @@ html[data-theme="light"] .tl-playhead::before{border-top-color:var(--ink)}
 /* ---------- below the editor (SEO / help) ---------- */
 .below{max-width:1120px;margin:0 auto;padding:8px 16px 24px}
 .panel-card{background:var(--panel);border:1px solid var(--line-soft);
-  border-radius:var(--radius);padding:20px;margin-top:16px}
+  border-radius:var(--radius);padding:20px;margin-top:16px;box-shadow:var(--shadow)}
 .section-head{max-width:760px}
 .section-head h2{font-size:1.4rem;margin:0 0 .3rem;letter-spacing:-.015em}
 .section-head p{color:var(--muted);margin:0 0 .5rem}
@@ -222,7 +227,7 @@ html[data-theme="light"] .tl-playhead::before{border-top-color:var(--ink)}
 .tools a{display:flex;flex-direction:column;gap:.3rem;border:1px solid var(--line-soft);
   background:var(--panel-2);border-radius:var(--radius);color:var(--ink);
   text-decoration:none;padding:.95rem}
-.tools a:hover{border-color:var(--accent)}
+.tools a:hover{border-color:var(--accent);background:var(--panel);box-shadow:var(--shadow)}
 .tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);
   font-weight:700;font-size:.78rem}
 .tools h3{margin:0;font-size:.98rem}
@@ -240,7 +245,7 @@ details{border:1px solid var(--line-soft);border-radius:var(--radius);
 summary{cursor:pointer;font-weight:650;min-height:38px;display:flex;align-items:center}
 details p,details li{font-size:.92rem;line-height:1.6;color:var(--muted)}
 details b{color:var(--ink)}
-pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:var(--muted);
+pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:var(--ink);
   border:1px solid var(--line-soft);border-radius:10px;padding:.8rem;font-size:.78rem;line-height:1.55}
 .test-pass{color:var(--teal);font-weight:700}.test-fail{color:var(--warn);font-weight:700}
 footer{max-width:1120px;margin:0 auto;padding:20px 16px 30px;color:var(--muted);
@@ -303,7 +308,7 @@ footer nav a:hover{color:var(--ink)}
     <li><span class="n">3</span>Export</li>
   </ol>
   <div class="top-actions">
-    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to light theme">☀ Light</button>
+    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme">☾ Dark</button>
     <button class="primary" id="openBtn" type="button" aria-label="Open video, audio or images">Open</button>
     <button class="go" id="exportTopBtn" type="button">Export</button>
   </div>
@@ -916,13 +921,15 @@ document.querySelectorAll(".tabs button").forEach(function(b){
       $("toolDesc").textContent=b.dataset.desc||""}
     if(window.innerWidth<=920)document.querySelector(".settings")
       .scrollIntoView({behavior:"smooth",block:"start"})})});
-/* ---------- theme (dark editor default, light on tap; not stored) ---------- */
+/* ---------- theme (light editor default, dark on tap; not stored) ---------- */
 $("themeBtn").addEventListener("click",function(){
   var light=document.documentElement.getAttribute("data-theme")!=="light";
   document.documentElement.setAttribute("data-theme",light?"light":"dark");
   this.textContent=light?"\u263E Dark":"\u2600 Light";
-  this.setAttribute("aria-pressed",light?"true":"false");
+  this.setAttribute("aria-pressed",light?"false":"true");
   this.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",light?"#ffffff":"#141518");
   status(light?"Light theme on.":"Dark theme on.")});
 
 (function buildTools(){var g=$("toolGrid");if(g.children.length)return;
@@ -1866,6 +1873,9 @@ $("selfTestBtn").addEventListener("click",function(){
   check("Export format (MP4 or WebM)",function(){return !!pickMime()});
   check("Audio cleanup graph",function(){
     return (window.AudioContext||window.webkitAudioContext)?true:"WebAudio missing"});
+  check("Theme toggle (light default, dark available)",function(){
+    var t=document.documentElement.getAttribute("data-theme");
+    return (t==="light"||t==="dark")&&!!$("themeBtn")});
   check("No external requests in page",function(){
     var ext=0;document.querySelectorAll("script[src],link[rel=stylesheet],img[src]")
       .forEach(function(n){var u=n.src||n.href;
