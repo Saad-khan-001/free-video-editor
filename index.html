@@ -355,6 +355,86 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
 #exportStatus{font-size:var(--fs-2);color:var(--text-muted);min-height:24px;margin:var(--s-1) 0}
 #autosaveStatus{font-size:var(--fs-2);color:var(--muted)}
 .transport button{min-height:44px}
+/* ---------- restore banner (crash / auto-save recovery) ---------- */
+.restore-banner{background:var(--warning-bg);color:var(--text);
+  border-bottom:1px solid var(--border-soft);padding:var(--s-2)}
+.restore-banner .inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;
+  gap:var(--s-1) var(--s-2);align-items:center}
+.restore-banner p{margin:0;flex:1 1 320px;font-size:var(--fs-2)}
+.restore-banner .chips{margin:0}
+/* ---------- caption style gallery ---------- */
+.cap-gallery{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);margin:var(--s-1) 0}
+.cap-gallery button{display:block;text-align:left;padding:var(--s-1);line-height:1.4}
+.cap-gallery button[aria-pressed="true"]{border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.cap-gallery .frame{display:flex;align-items:flex-end;justify-content:center;
+  min-height:72px;border-radius:8px;background:#23242c;padding:var(--s-1);
+  margin-bottom:var(--s-1);overflow:hidden}
+.cap-gallery .frame.mid{align-items:center}
+.cap-gallery .frame.top{align-items:flex-start}
+.cap-gallery .cap{display:inline-block;font-weight:700;font-size:var(--fs-2);
+  padding:4px var(--s-1);border-radius:6px;text-align:center}
+.cap-gallery .cap.big{font-size:var(--fs-3)}
+.cap-gallery .cap.small{font-size:var(--fs-1)}
+.cap-gallery b{display:block;font-size:var(--fs-2)}
+.cap-gallery .use{color:var(--muted);font-size:var(--fs-1);font-weight:700}
+/* ---------- before / after demo ---------- */
+.ba-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--s-3);
+  align-items:start;margin-top:var(--s-2)}
+.ba-stage{position:relative;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border-soft);aspect-ratio:16/10;background:#3a3d47}
+.ba-layer{position:absolute;inset:0;padding:var(--s-3)}
+.ba-before{background:#4a4d57;color:#e8e9ee}
+.ba-after{background:#14532d;color:#fff;clip-path:inset(0 50% 0 0)}
+.ba-layer .sun{position:absolute;top:32px;right:48px;width:72px;height:72px;
+  border-radius:50%;background:#9a9da8}
+.ba-after .sun{background:#facc15}
+.ba-layer .hill{position:absolute;left:-40px;bottom:-72px;width:340px;height:180px;
+  border-radius:50%;background:#5b5e69}
+.ba-after .hill{background:#16a34a}
+.ba-layer .hill.two{left:auto;right:-56px;bottom:-88px;background:#43464f}
+.ba-after .hill.two{background:#15803d}
+.ba-tag{position:absolute;top:var(--s-2);font-size:var(--fs-1);font-weight:700;
+  background:rgba(0,0,0,.72);color:#fff;padding:4px var(--s-1);border-radius:999px}
+.ba-before .ba-tag{right:var(--s-2)}
+.ba-after .ba-tag{left:var(--s-2)}
+.ba-hook{position:relative;margin-top:var(--s-4);font-size:var(--fs-4);font-weight:700;line-height:1.25;
+  max-width:320px;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.ba-before .ba-hook{color:#d6d8e0;font-weight:400;text-shadow:none}
+.ba-caption{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;
+  font-weight:700;font-size:var(--fs-3);color:#ffe600;background:#000;
+  padding:4px var(--s-2);border-radius:8px;white-space:nowrap;max-width:92%;
+  overflow:hidden;text-overflow:ellipsis}
+.ba-track{position:absolute;left:var(--s-2);right:var(--s-2);bottom:var(--s-2);
+  height:16px;border-radius:4px;background:rgba(0,0,0,.55);overflow:hidden}
+.ba-track i{position:absolute;top:0;bottom:0;background:#a3e635}
+.ba-track .gap{background:#6b7280}
+.ba-divider{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;left:50%;
+  background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
+.ba-side p{color:var(--muted);margin:0 0 var(--s-1)}
+.ba-side .chips{margin-top:0}
+.ba-side output{font-weight:700;font-size:var(--fs-2)}
+/* ---------- tool pages publish list + project import review ---------- */
+.tool-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:var(--s-1);margin:var(--s-2) 0 0;padding:0;list-style:none}
+.tool-pages a{display:flex;align-items:center;gap:var(--s-1);min-height:44px;
+  border:1px solid var(--border-soft);background:var(--surface);
+  border-radius:12px;padding:var(--s-1) var(--s-2);color:var(--text);
+  text-decoration:none;font-weight:700}
+.tool-pages a:hover{border-color:var(--accent)}
+.tool-pages .mono{color:var(--muted)}
+.import-review{border:1px solid var(--accent);background:var(--accent-soft);
+  border-radius:var(--radius);padding:var(--s-2);margin:var(--s-2) 0}
+.import-review p{margin:0 0 var(--s-1)}
+.drop-json{border:2px dashed var(--border);border-radius:var(--radius);
+  padding:var(--s-2);text-align:center;color:var(--muted);margin:var(--s-2) 0}
+.drop-json.over{border-color:var(--success);color:var(--text)}
+@media(max-width:920px){
+  .ba-wrap{grid-template-columns:1fr}
+  .cap-gallery{grid-template-columns:1fr 1fr}
+  .ba-caption{font-size:var(--fs-2);bottom:48px}
+  .ba-hook{font-size:var(--fs-3)}
+}
 @media(max-width:920px){
   .steps{display:none}
   .top-actions{margin-left:auto}
@@ -419,6 +499,18 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
 </header>
 
 <main>
+<div class="restore-banner hidden" id="restoreBanner" role="region" aria-label="Restore auto-saved project"
+  aria-labelledby="restoreTitle" aria-describedby="restoreText">
+  <div class="inner">
+    <p><strong id="restoreTitle">Auto-saved project found.</strong>
+    <span id="restoreText">Restore your settings, captions and script from this device? Media files are never saved, so re-add them after restoring.</span></p>
+    <div class="chips">
+      <button type="button" class="primary" id="restoreYesBtn">Restore auto-save</button>
+      <button type="button" id="restoreDownloadBtn">Download it as project JSON</button>
+      <button type="button" id="restoreNoBtn">Start fresh</button>
+    </div>
+  </div>
+</div>
 <div class="editor-shell" id="editor">
   <div class="editor-main">
     <nav class="rail tabs" aria-label="Editor tools">
@@ -491,12 +583,17 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
   <button type="button" data-preset="feed"><b>Feed post 4:5</b><span>4:5 · fit whole video · smaller file</span></button>
   <button type="button" data-preset="square"><b>Square 1:1</b><span>1:1 · product hook · smaller file</span></button>
 </div>
-<h2>Caption presets</h2>
-<div class="chips" id="capPresetChips">
-  <button type="button" data-cappreset="bold">Bold &amp; big</button>
-  <button type="button" data-cappreset="clean">Clean &amp; small</button>
-  <button type="button" data-cappreset="center">Center screen</button>
-  <button type="button" data-cappreset="top">Top captions</button>
+<h2>Caption style gallery</h2>
+<p class="small">Tap a style to apply its colour, box, size and position. Preview shows how the burned-in caption will look. Fine-tune any of it in the Text tab.</p>
+<div class="cap-gallery" id="capGallery">
+  <button type="button" data-capgallery="bold" aria-pressed="false"><span class="frame"><span class="cap big" style="color:#ffe600;background:#000">Watch this trick</span></span><b>Bold Yellow</b><span class="use">Shorts &amp; TikTok hooks · big, bottom</span></button>
+  <button type="button" data-capgallery="clean" aria-pressed="false"><span class="frame"><span class="cap small" style="color:#fff;background:#000">Clean and easy to read</span></span><b>Classic Clean</b><span class="use">YouTube &amp; tutorials · small, bottom</span></button>
+  <button type="button" data-capgallery="center" aria-pressed="false"><span class="frame mid"><span class="cap" style="color:#a3e635;background:#111">Center screen</span></span><b>Lime Center</b><span class="use">Talking clips · middle, hard to miss</span></button>
+  <button type="button" data-capgallery="top" aria-pressed="false"><span class="frame top"><span class="cap" style="color:#fff;background:#000">Top captions</span></span><b>Top Bar</b><span class="use">When the action is at the bottom</span></button>
+  <button type="button" data-capgallery="coral" aria-pressed="false"><span class="frame"><span class="cap" style="color:#fff;background:#be123c">Coral bar caption</span></span><b>Coral Bar</b><span class="use">Product &amp; sale videos · bottom</span></button>
+  <button type="button" data-capgallery="sky" aria-pressed="false"><span class="frame"><span class="cap" style="color:#0b2a4a;background:#bae6fd">Sky card caption</span></span><b>Sky Card</b><span class="use">Calm, bright look · bottom</span></button>
+  <button type="button" data-capgallery="podcast" aria-pressed="false"><span class="frame mid"><span class="cap big" style="color:#fff;background:#5f3ae0">Podcast clip</span></span><b>Violet Podcast</b><span class="use">Podcast &amp; quote clips · big, middle</span></button>
+  <button type="button" data-capgallery="news" aria-pressed="false"><span class="frame"><span class="cap small" style="color:#fff;background:#991b1b">News lower third</span></span><b>News Lower</b><span class="use">Announcements · small, bottom</span></button>
 </div>
 <h2>Export presets</h2>
 <div class="chips" id="exportPresetChips">
@@ -725,13 +822,22 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <option value="type">Type</option><option value="size">Size, biggest first</option></select>
       <div id="mediaList"><p class="small">No files yet. Add a video, audio or images — rename them, tag them, set the main clip and B-roll here.</p></div>
       <h2>Project file</h2>
-      <p class="small">Save your settings, captions, script and file list as JSON. Media files themselves stay on your device, so re-add them after importing.</p>
+      <p class="small">Download your whole edit — settings, captions, caption style, script, cuts and file list — as one JSON file. Import it on any device to continue. Media files themselves stay on your device, so re-add them after importing. Importing shows a summary first and can be undone.</p>
       <label class="check"><input type="checkbox" id="autosaveOn" checked> Auto-save settings on this device</label>
-      <p id="autosaveStatus">Auto-save is on: settings, captions and script are kept in this browser only. Media files are never saved or uploaded — re-add them after a reload.</p>
+      <p id="autosaveStatus">Auto-save is on: settings, captions and script are kept in this browser only. Media files are never saved or uploaded. After a reload or a crash, the editor asks before restoring — it never overwrites your auto-save silently.</p>
       <div class="chips"><button type="button" id="clearAutosaveBtn">Clear auto-saved settings</button></div>
       <div class="chips">
         <button type="button" id="projectExportBtn">Download project JSON</button>
         <button type="button" id="projectImportBtn">Import project JSON</button>
+      </div>
+      <div class="drop-json" id="projectDrop">Or drop a project JSON file here to import it</div>
+      <div class="import-review hidden" id="importReview" role="region" aria-label="Review project import" aria-labelledby="importReviewTitle">
+        <p><strong id="importReviewTitle">Import this project?</strong></p>
+        <p id="importReviewText"></p>
+        <div class="chips">
+          <button type="button" class="primary" id="importApplyBtn">Apply import</button>
+          <button type="button" id="importCancelBtn">Cancel</button>
+        </div>
       </div>
     </div>
 
@@ -808,6 +914,68 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <a href="#/tool/templates" aria-label="Open the free Video templates tool"><span class="num">14</span><h3>Video templates</h3><p>One-tap looks for Shorts, YouTube, product ads and podcast clips.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
       <a href="#/tool/export" aria-label="Open the free Export tool"><span class="num">15</span><h3>Export</h3><p>Video with no watermark, plus SRT, thumbnail PNG and project JSON.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
     </div>
+</section>
+<section class="panel-card section" id="before-after" aria-labelledby="baTitle">
+  <div class="section-head">
+  <h2 id="baTitle">Before / after — see what each tool does</h2>
+  <p>Drag the slider to compare. This is a drawn demo scene, not a real video — open the matching tool or try the sample video to see it on a real clip.</p>
+  </div>
+  <div class="ba-wrap">
+    <div>
+      <div class="ba-stage" id="baStage">
+        <div class="ba-layer ba-before" aria-hidden="true">
+          <span class="sun"></span><span class="hill"></span><span class="hill two"></span>
+          <span class="ba-tag">Before</span>
+          <div class="ba-hook" id="baBeforeHook">my video final v2</div>
+          <div class="ba-track"><i style="left:0;width:26%"></i><i class="gap" style="left:26%;width:18%"></i><i style="left:44%;width:24%"></i><i class="gap" style="left:68%;width:14%"></i><i style="left:82%;width:18%"></i></div>
+        </div>
+        <div class="ba-layer ba-after" id="baAfter" aria-hidden="true">
+          <span class="sun"></span><span class="hill"></span><span class="hill two"></span>
+          <span class="ba-tag">After</span>
+          <div class="ba-hook" id="baAfterHook">Stop scrolling — watch this</div>
+          <div class="ba-caption" id="baCaption">Captions people can read muted</div>
+          <div class="ba-track"><i style="left:0;width:100%"></i></div>
+        </div>
+        <div class="ba-divider" id="baDivider" aria-hidden="true"></div>
+      </div>
+      <label for="baSlider">Reveal the after version</label>
+      <input type="range" id="baSlider" min="0" max="100" step="1" value="50" aria-describedby="baNote">
+    </div>
+    <div class="ba-side">
+      <div class="chips" id="baChips" role="group" aria-label="Choose a before and after demo">
+        <button type="button" data-ba="captions" aria-pressed="true">Captions</button>
+        <button type="button" data-ba="autocut" aria-pressed="false">Auto-cut</button>
+        <button type="button" data-ba="resize" aria-pressed="false">Resize + colour</button>
+      </div>
+      <p id="baNote"><strong>Captions:</strong> a hook title plus bold burned-in captions, so the clip works with sound off. Grey blocks on the before timeline are silent gaps.</p>
+      <p><output id="baOut" for="baSlider">50% after shown</output></p>
+      <p><a href="#/tool/captions" id="baToolLink">Open the Caption generator tool</a></p>
+    </div>
+  </div>
+</section>
+<section class="panel-card section" id="tool-pages" aria-labelledby="toolPagesTitle">
+  <div class="section-head">
+  <h2 id="toolPagesTitle">One page per tool — ready to publish</h2>
+  <p>Each tool also has its own static guide page with a unique title, steps and FAQ, linking straight into that tool in the editor. They are prepared in the publish folder (<span class="mono">assets/tools/</span>); on the public site they live under <span class="mono">/tools/</span> so search engines can rank each tool on its own.</p>
+  </div>
+  <ul class="tool-pages" id="toolPageList">
+    <li><a href="assets/tools/video-editor/">Video editor <span class="mono">/tools/video-editor/</span></a></li>
+    <li><a href="assets/tools/auto-cut/">Auto-cut silences <span class="mono">/tools/auto-cut/</span></a></li>
+    <li><a href="assets/tools/captions/">Caption generator <span class="mono">/tools/captions/</span></a></li>
+    <li><a href="assets/tools/b-roll-finder/">B-roll finder <span class="mono">/tools/b-roll-finder/</span></a></li>
+    <li><a href="assets/tools/video-effects/">Video effects <span class="mono">/tools/video-effects/</span></a></li>
+    <li><a href="assets/tools/colour-grading/">Colour grading <span class="mono">/tools/colour-grading/</span></a></li>
+    <li><a href="assets/tools/voiceover/">Voiceover preview <span class="mono">/tools/voiceover/</span></a></li>
+    <li><a href="assets/tools/video-resize/">Video resize <span class="mono">/tools/video-resize/</span></a></li>
+    <li><a href="assets/tools/subtitles/">SRT subtitles <span class="mono">/tools/subtitles/</span></a></li>
+    <li><a href="assets/tools/storyboard/">Storyboard <span class="mono">/tools/storyboard/</span></a></li>
+    <li><a href="assets/tools/media-organizer/">Media organizer <span class="mono">/tools/media-organizer/</span></a></li>
+    <li><a href="assets/tools/motion-titles/">Motion titles <span class="mono">/tools/motion-titles/</span></a></li>
+    <li><a href="assets/tools/audio-cleanup/">Audio cleanup <span class="mono">/tools/audio-cleanup/</span></a></li>
+    <li><a href="assets/tools/templates/">Templates &amp; presets <span class="mono">/tools/templates/</span></a></li>
+    <li><a href="assets/tools/export/">Export, no watermark <span class="mono">/tools/export/</span></a></li>
+  </ul>
+  <p class="small">Publish pack also includes <a href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHVybHNldCB4bWxucz0iaHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvPC9sb2M+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4xLjA8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvdmlkZW8tZWRpdG9yLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvYXV0by1jdXQvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9jYXB0aW9ucy88L2xvYz48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzL2Itcm9sbC1maW5kZXIvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92aWRlby1lZmZlY3RzLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvY29sb3VyLWdyYWRpbmcvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92b2ljZW92ZXIvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92aWRlby1yZXNpemUvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9zdWJ0aXRsZXMvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9zdG9yeWJvYXJkLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvbWVkaWEtb3JnYW5pemVyLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvbW90aW9uLXRpdGxlcy88L2xvYz48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzL2F1ZGlvLWNsZWFudXAvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy90ZW1wbGF0ZXMvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9leHBvcnQvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KPC91cmxzZXQ+Cg==" download>sitemap.xml</a> (home + all 15 tool pages) and <a href="data:text/plain;base64,VXNlci1hZ2VudDogKgpBbGxvdzogLwpTaXRlbWFwOiBodHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3NpdGVtYXAueG1sCg==" download>robots.txt</a> — copy <span class="mono">assets/tools/</span> to <span class="mono">/tools/</span> and those two files to the site root when publishing.</p>
 </section>
 <section class="panel-card section" id="guides" aria-labelledby="guidesTitle">
   <div class="section-head">
@@ -915,7 +1083,7 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
   <details><summary>Can I try it without my own video?</summary>
     <p>Yes. Tap “Try a sample video” on the preview. A short sample clip with sound and captions is generated on your device, so you can test trim, auto-cut, captions and export in seconds.</p></details>
   <details><summary>Does it remember my work if I reload?</summary>
-    <p>Settings, captions and your script auto-save in this browser on your device only, and undo/redo covers mistakes. Media files are never saved or uploaded, so re-add them after a reload. You can clear the auto-save in the Files tab.</p></details>
+    <p>Settings, captions and your script auto-save in this browser on your device only, and undo/redo covers mistakes. After a reload — or if the tab crashed — the editor asks before restoring, and you can download the auto-save as a project JSON instead. Media files are never saved or uploaded, so re-add them after restoring. You can also download/import the whole project as JSON in the Files tab, and clear the auto-save there.</p></details>
   <details><summary>What format does the export use, MP4 or WebM?</summary>
     <p>It depends on your browser. Chrome and Edge usually export MP4; other browsers export WebM, which YouTube and most editors accept. The Export tab tells you before you start.</p></details>
 </section>
@@ -944,7 +1112,7 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
     <p>This is one static HTML file with no backend, environment variables or secrets, made for free hosting on <b>GitHub Pages</b> (also Netlify, Vercel or Cloudflare Pages), or opened directly as a file. The canonical, Open Graph and structured-data URLs point to <span class="mono">https://saad-khan-001.github.io/free-video-editor/</span> — if the site moves to a custom domain, update those URLs in the page head.</p>
     <ul>
       <li><b>SEO already in this page:</b> keyword title + meta description, canonical URL, robots meta, Open Graph + Twitter cards, one H1, semantic sections, crawlable links to all 15 tool deep links, and WebApplication + FAQ structured data (JSON-LD) matching the visible FAQ. No external fonts or scripts, so it loads fast.</li>
-      <li><b>Add two small files in the GitHub repo root</b> (this single-file export cannot include them): <span class="mono">robots.txt</span> and <span class="mono">sitemap.xml</span>:</li>
+      <li><b>Publish pack is prepared:</b> 15 static tool pages in <span class="mono">assets/tools/&lt;slug&gt;/index.html</span> (plus a tools index), <span class="mono">assets/sitemap.xml</span> and <span class="mono">assets/robots.txt</span>. When publishing, copy <span class="mono">assets/tools/</span> to <span class="mono">/tools/</span> in the repo and the sitemap/robots files to the repo root. Each tool page has a unique title, description, canonical, steps, FAQ and a link into its <span class="mono">#/tool/…</span> deep link. Their contents are:</li>
     </ul>
     <pre># robots.txt
 User-agent: *
@@ -956,9 +1124,9 @@ Sitemap: https://saad-khan-001.github.io/free-video-editor/sitemap.xml</pre>
   &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/&lt;/loc&gt;&lt;changefreq&gt;weekly&lt;/changefreq&gt;&lt;priority&gt;1.0&lt;/priority&gt;&lt;/url&gt;
 &lt;/urlset&gt;</pre>
     <ul>
-      <li><b>Note:</b> <span class="mono">#/tool/…</span> deep links and the guide sections on this page are one page to search engines (the part after # is not indexed separately). For ranking each tool on its own, publish the guide sections as separate pages later using the prepared sitemap entries below — each page reuses its guide heading, steps and FAQ, and links into the matching <span class="mono">#/tool/…</span> deep link. Do not add these URLs to the live sitemap until those pages exist.</li>
+      <li><b>Note:</b> <span class="mono">#/tool/…</span> deep links and the guide sections on this page are one page to search engines (the part after # is not indexed separately), which is why the separate <span class="mono">/tools/</span> pages above now exist. The prepared sitemap already lists them — submit it in Search Console only after the pages are live at those URLs, so no sitemap URL 404s.</li>
     </ul>
-    <pre>&lt;!-- Prepared sitemap entries: add ONLY after publishing each guide as its own page under /tools/ --&gt;
+    <pre>&lt;!-- Tool-page sitemap entries (already in assets/sitemap.xml; live once /tools/ is published) --&gt;
   &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-editor/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
   &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/auto-cut/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
   &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/captions/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
@@ -1331,12 +1499,15 @@ function setAspect(a){state.aspect=a;var d=ASPECTS[a];
   if(typeof refreshExportInfo==="function"&&$("exportInfo"))refreshExportInfo()}
 $("aspectChips").addEventListener("click",function(e){
   var a=e.target.dataset&&e.target.dataset.aspect;if(a){setAspect(a);status("Size: "+a)}});
-function setCapStyle(name){
-  if(name==="classic"){$("capColor").value="#ffffff";$("capBg").value="#000000"}
-  if(name==="yellow"){$("capColor").value="#ffe600";$("capBg").value="#000000"}
-  if(name==="lime"){$("capColor").value="#a3e635";$("capBg").value="#111111"}
-  if(name==="minimal"){$("capColor").value="#ffffff";$("capBg").value="#0b0c10"}
-  state.capMinimal=(name==="minimal")}
+var CAP_STYLES={classic:["#ffffff","#000000"],yellow:["#ffe600","#000000"],
+  lime:["#a3e635","#111111"],minimal:["#ffffff","#0b0c10"],
+  coral:["#ffffff","#be123c"],sky:["#0b2a4a","#bae6fd"],
+  violet:["#ffffff","#5f3ae0"],news:["#ffffff","#991b1b"]};
+function setCapStyle(name){var s=CAP_STYLES[name];if(!s)return;
+  $("capColor").value=s[0];$("capBg").value=s[1];
+  state.capMinimal=(name==="minimal");
+  document.querySelectorAll("[data-capgallery]").forEach(function(b){
+    b.setAttribute("aria-pressed","false")})}
 document.querySelectorAll("[data-capstyle]").forEach(function(b){
   b.addEventListener("click",function(){setCapStyle(b.dataset.capstyle);
     status("Caption style: "+b.textContent)})});
@@ -2154,30 +2325,56 @@ $("exportBtn").addEventListener("click",function(){
   },350);
 });
 
-/* ---------- project save / load (validated) ---------- */
-function projectData(){return{app:"free-video-editor",version:1,
+/* ---------- project save / load (validated, v2 with full snapshot) ---------- */
+function projectData(){return{app:"free-video-editor",version:2,
+  savedAt:new Date().toISOString(),
   aspect:state.aspect,trimStart:state.trimStart,trimEnd:state.trimEnd,
   grade:state.grade,captions:state.captions,removed:state.removed,
   title:$("titleText").value,subtitle:$("subtitleText").value,
   titleStyle:$("titleStyle").value,script:$("scriptText").value,
   voiceover:$("ttsText").value,exportName:$("exportName").value,
+  captionStyle:{color:$("capColor").value,box:$("capBg").value,
+    position:$("capPos").value,size:+$("capSize").value,
+    burn:!!$("burnCaptions").checked,minimal:!!state.capMinimal},
+  /* Full settings snapshot: importing restores every control, caption
+     style included. Settings/text only — never media or blob URLs. */
+  snapshot:(typeof captureSnapshot==="function")?captureSnapshot():null,
   media:state.media.map(function(m){return{name:m.name,kind:m.kind,tags:m.tags,
     duration:m.duration}})}}
 function downloadProject(){
   downloadText(JSON.stringify(projectData(),null,2),
     exportBase()+"-project.json","application/json");
-  status("Project JSON downloaded. Re-add media files after importing.")}
+  status("Project JSON downloaded (settings, captions, style, script and file list). Re-add media files after importing.")}
 $("projectExportBtn").addEventListener("click",downloadProject);
 $("expProjectBtn").addEventListener("click",downloadProject);
 $("projectImportBtn").addEventListener("click",function(){$("projectInput").click()});
 function num(v,def,min,max){v=+v;if(!isFinite(v))return def;return clamp(v,min,max)}
 function str(v,max){return typeof v==="string"?v.slice(0,max):""}
-$("projectInput").addEventListener("change",function(){
-  var f=$("projectInput").files[0];$("projectInput").value="";if(!f)return;
-  if(f.size>2*1024*1024){status("Project file is over the 2 MB safety limit.");return}
-  f.text().then(function(txt){var p;
-    try{p=JSON.parse(txt)}catch(e){status("That is not a valid project JSON file.");return}
-    if(!p||p.app!=="free-video-editor"){status("That JSON is not a Free Video Editor project.");return}
+var pendingImport=null;
+function projectSummary(p){
+  var caps=Array.isArray(p.captions)?p.captions.length:
+    (p.snapshot&&Array.isArray(p.snapshot.captions)?p.snapshot.captions.length:0);
+  var media=Array.isArray(p.media)?p.media:[];
+  var when=p.savedAt?new Date(p.savedAt):null;
+  var parts=[];
+  parts.push("Title: "+(str(p.title,90)||"(snapshot project)"));
+  parts.push(caps+" caption line"+(caps===1?"":"s"));
+  parts.push("size "+(ASPECTS[p.aspect]?p.aspect:(p.snapshot&&ASPECTS[p.snapshot.aspect]?p.snapshot.aspect:"current")));
+  if(media.length)parts.push("re-add "+media.length+" media file"+
+    (media.length===1?"":"s")+": "+media.slice(0,5).map(function(m){
+      return str(m&&m.name,80)}).join(", ")+(media.length>5?", …":""));
+  else parts.push("no media file list (re-add your clip after importing)");
+  if(when&&isFinite(when.getTime()))parts.push("saved "+when.toLocaleString());
+  parts.push("Your current edit stays undoable (Ctrl+Z) after applying.");
+  return parts.join(" · ")}
+function applyProject(p){
+  /* Keep the pre-import edit on the undo stack before changing anything. */
+  if(typeof captureSnapshot==="function"&&typeof undoStack!=="undefined"){
+    undoStack.push(captureSnapshot());if(undoStack.length>50)undoStack.shift();
+    redoStack=[]}
+  if(p.snapshot&&typeof validSnapshot==="function"&&validSnapshot(p.snapshot)){
+    restoreSnapshot(p.snapshot);
+  }else{
     if(ASPECTS[p.aspect])setAspect(p.aspect);
     if(p.grade&&typeof p.grade==="object"){var g={};
       GRADE_DEFS.forEach(function(d){g[d[0]]=num(p.grade[d[0]],state.grade[d[0]],d[2],d[3])});
@@ -2194,10 +2391,54 @@ $("projectInput").addEventListener("change",function(){
     if(["hook","lower","center"].indexOf(p.titleStyle)>=0)$("titleStyle").value=p.titleStyle;
     $("scriptText").value=str(p.script,20000);$("ttsText").value=str(p.voiceover,1200);
     $("exportName").value=safeName(str(p.exportName,60),"my-video");
+    if(p.captionStyle&&typeof p.captionStyle==="object"){
+      var cs=p.captionStyle,hex=/^#[0-9a-f]{6}$/i;
+      if(hex.test(str(cs.color,7)))$("capColor").value=cs.color;
+      if(hex.test(str(cs.box,7)))$("capBg").value=cs.box;
+      if(["bottom","middle","top"].indexOf(cs.position)>=0)$("capPos").value=cs.position;
+      $("capSize").value=num(cs.size,1,0.6,1.8);
+      $("capSizeOut").textContent=(+$("capSize").value).toFixed(1)+"×";
+      $("burnCaptions").checked=cs.burn!==false;
+      state.capMinimal=!!cs.minimal}
     renderCaptions();buildStoryboard();
     setTrim(num(p.trimStart,0,0,86400),num(p.trimEnd,state.duration,0,86400),true);
-    status("Project loaded. Now re-add your media files in the Files tab.");
-  }).catch(function(){status("Could not read that project file.")})});
+  }
+  if(typeof captureSnapshot==="function"){currentSnap=captureSnapshot();
+    updateUndoButtons();saveAutosave()}
+  var media=Array.isArray(p.media)?p.media:[];
+  status("Project imported"+(media.length?". Now re-add these media files in the Files tab: "+
+    media.slice(0,5).map(function(m){return str(m&&m.name,80)}).join(", "):
+    ". Now re-add your media files in the Files tab")+". Ctrl+Z undoes the import.");
+  showToast("Project imported")}
+function reviewProjectFile(f){
+  if(!f)return;
+  if(f.size>2*1024*1024){status("Project file is over the 2 MB safety limit.");return}
+  f.text().then(function(txt){var p;
+    try{p=JSON.parse(txt)}catch(e){status("That is not a valid project JSON file.");return}
+    if(!p||p.app!=="free-video-editor"){status("That JSON is not a Free Video Editor project.");return}
+    pendingImport=p;
+    $("importReviewText").textContent=projectSummary(p);
+    $("importReview").classList.remove("hidden");
+    showTab("files");syncTabRoute("files");
+    $("importApplyBtn").focus();
+    status("Project file checked. Review the summary, then Apply import or Cancel.")}
+  ).catch(function(){status("Could not read that project file.")})}
+$("projectInput").addEventListener("change",function(){
+  var f=$("projectInput").files[0];$("projectInput").value="";reviewProjectFile(f)});
+$("importApplyBtn").addEventListener("click",function(){
+  if(!pendingImport)return;var p=pendingImport;pendingImport=null;
+  $("importReview").classList.add("hidden");applyProject(p)});
+$("importCancelBtn").addEventListener("click",function(){
+  pendingImport=null;$("importReview").classList.add("hidden");
+  status("Import cancelled. Your current edit is unchanged.")});
+(function(){var dz=$("projectDrop");if(!dz)return;
+  ["dragenter","dragover"].forEach(function(ev){
+    dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(ev){
+    dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over")})});
+  dz.addEventListener("drop",function(e){
+    var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(f)reviewProjectFile(f)})})();
 
 
 /* ---------- platform / caption / export presets ---------- */
@@ -2220,21 +2461,59 @@ function applyPreset(name){var pr=PRESETS[name];if(!pr)return false;
 $("presetGrid").addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest("[data-preset]"):null;
   if(b)applyPreset(b.dataset.preset)});
-var CAP_PRESETS={bold:{cap:"yellow",size:1.3,pos:"bottom"},
-  clean:{cap:"classic",size:0.85,pos:"bottom"},
-  center:{cap:"lime",size:1.1,pos:"middle"},
-  top:{cap:"classic",size:1,pos:"top"}};
-$("capPresetChips").addEventListener("click",function(e){
-  var name=e.target.dataset&&e.target.dataset.cappreset;if(!name)return;
-  var cp=CAP_PRESETS[name];setCapStyle(cp.cap);$("capSize").value=cp.size;
+var CAP_PRESETS={bold:{cap:"yellow",size:1.3,pos:"bottom",label:"Bold Yellow"},
+  clean:{cap:"classic",size:0.85,pos:"bottom",label:"Classic Clean"},
+  center:{cap:"lime",size:1.1,pos:"middle",label:"Lime Center"},
+  top:{cap:"classic",size:1,pos:"top",label:"Top Bar"},
+  coral:{cap:"coral",size:1.05,pos:"bottom",label:"Coral Bar"},
+  sky:{cap:"sky",size:1,pos:"bottom",label:"Sky Card"},
+  podcast:{cap:"violet",size:1.25,pos:"middle",label:"Violet Podcast"},
+  news:{cap:"news",size:0.9,pos:"bottom",label:"News Lower"}};
+function applyCapPreset(name){var cp=CAP_PRESETS[name];if(!cp)return false;
+  setCapStyle(cp.cap);$("capSize").value=cp.size;
   $("capSizeOut").textContent=cp.size.toFixed(1)+"×";$("capPos").value=cp.pos;
-  $("burnCaptions").checked=true;scheduleHistory();
-  status("Caption preset applied: "+e.target.textContent)});
+  $("burnCaptions").checked=true;
+  document.querySelectorAll("[data-capgallery]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.dataset.capgallery===name?"true":"false")});
+  scheduleHistory();
+  status("Caption style applied: "+cp.label+" ("+cp.pos+", "+cp.size.toFixed(1)+
+    "×). Fine-tune colour, box and size in the Text tab.");
+  showToast(cp.label+" captions applied");return true}
+$("capGallery").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-capgallery]"):null;
+  if(b)applyCapPreset(b.dataset.capgallery)});
 var EXPORT_PRESETS={fast:"2500000",balanced:"6000000",high:"12000000"};
 $("exportPresetChips").addEventListener("click",function(e){
   var name=e.target.dataset&&e.target.dataset.exportpreset;if(!name)return;
   $("exportQuality").value=EXPORT_PRESETS[name];scheduleHistory();
   status("Export preset: "+e.target.textContent+". Open Export when ready.")});
+
+/* ---------- before / after demo (drawn scene, slider reveal) ---------- */
+var BA_DEMOS={
+ captions:{hook:"Stop scrolling — watch this",cap:"Captions people can read muted",
+  note:"Captions: a hook title plus bold burned-in captions, so the clip works with sound off. Grey blocks on the before timeline are silent gaps.",
+  slug:"captions",link:"Open the Caption generator tool"},
+ autocut:{hook:"No more awkward silences",cap:"Jump cuts, automatically",
+  note:"Auto-cut: silent gaps (grey blocks) are found and skipped, so a talking clip becomes tight jump cuts. The after timeline is one clean take.",
+  slug:"auto-cut",link:"Open the Auto-cut tool"},
+ resize:{hook:"Sized for every platform",cap:"9:16 · vivid colour · no watermark",
+  note:"Resize + colour: the same clip fitted for Reels, Shorts or YouTube with a vivid grade, instead of a dull, wrong-size upload.",
+  slug:"video-resize",link:"Open the Video resize tool"}};
+function setBaReveal(v){v=clamp(+v||0,0,100);
+  $("baAfter").style.clipPath="inset(0 "+(100-v)+"% 0 0)";
+  $("baDivider").style.left=v+"%";
+  $("baOut").textContent=v+"% after shown"}
+$("baSlider").addEventListener("input",function(){setBaReveal(this.value)});
+$("baChips").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-ba]"):null;if(!b)return;
+  var d=BA_DEMOS[b.dataset.ba];if(!d)return;
+  document.querySelectorAll("[data-ba]").forEach(function(x){
+    x.setAttribute("aria-pressed",x===b?"true":"false")});
+  $("baAfterHook").textContent=d.hook;$("baCaption").textContent=d.cap;
+  $("baNote").textContent=d.note;
+  var a=$("baToolLink");a.href="#/tool/"+d.slug;a.textContent=d.link;
+  setBaReveal(72);$("baSlider").value=72});
+setBaReveal(50);
 
 /* ---------- sample video, generated locally ---------- */
 var sampleGenerating=false;
@@ -2319,9 +2598,12 @@ $("sampleBtn").addEventListener("click",generateSampleVideo);
 
 /* ---------- undo / redo + on-device auto-save (settings only) ---------- */
 var AUTOSAVE_KEY="free-video-editor-autosave-v1";
+var SESSION_KEY="free-video-editor-session-v1";
+var pendingRestore=null; /* auto-save awaiting the user's restore choice */
 var undoStack=[],redoStack=[],currentSnap=null,suppressHistory=false,historyTimer=null;
 var SNAP_EXCLUDE={seek:1,fileInput:1,srtInput:1,projectInput:1,autosaveOn:1,
-  ttsVoice:1,brollSelect:1,sortFiles:1,newCapStart:1,newCapEnd:1,newCapText:1};
+  ttsVoice:1,brollSelect:1,sortFiles:1,newCapStart:1,newCapEnd:1,newCapText:1,
+  baSlider:1};
 function captureSnapshot(){var fields={};
   document.querySelectorAll("input[id],select[id],textarea[id]").forEach(function(f){
     if(SNAP_EXCLUDE[f.id]||f.type==="file"||/^(rn|tg)-/.test(f.id))return;
@@ -2365,6 +2647,7 @@ function restoreSnapshot(p){if(!validSnapshot(p))return false;
 function updateUndoButtons(){$("undoBtn").disabled=!undoStack.length;
   $("redoBtn").disabled=!redoStack.length}
 function saveAutosave(){var box=$("autosaveStatus");
+  if(pendingRestore)return; /* never overwrite an unanswered restore banner */
   if(!$("autosaveOn").checked)return;
   try{localStorage.setItem(AUTOSAVE_KEY,JSON.stringify(
     {savedAt:new Date().toISOString(),enabled:true,snapshot:currentSnap}));
@@ -2411,23 +2694,68 @@ $("clearAutosaveBtn").addEventListener("click",function(){
   $("autosaveStatus").textContent="Auto-saved settings cleared from this browser. Your current edit on screen is unchanged.";
   status("Auto-saved settings cleared.")});
 window.addEventListener("beforeunload",function(){
+  try{localStorage.setItem(SESSION_KEY,"clean")}catch(e){}
+  if(pendingRestore)return;
   if(currentSnap&&$("autosaveOn").checked){
     var snap=captureSnapshot();
     if(JSON.stringify(snap)!==JSON.stringify(currentSnap))currentSnap=snap;
     saveAutosave()}});
+function hideRestoreBanner(){pendingRestore=null;
+  $("restoreBanner").classList.add("hidden")}
+$("restoreYesBtn").addEventListener("click",function(){
+  if(!pendingRestore)return;var data=pendingRestore;hideRestoreBanner();
+  restoreSnapshot(data.snapshot);currentSnap=captureSnapshot();
+  undoStack=[];redoStack=[];updateUndoButtons();saveAutosave();
+  $("autosaveStatus").textContent="Restored your auto-saved settings from this device. Media files are never saved — re-add them in Files.";
+  status("Auto-saved settings restored (media files are not saved — re-add them in Files).");
+  showToast("Auto-saved settings restored")});
+$("restoreNoBtn").addEventListener("click",function(){
+  hideRestoreBanner();
+  try{localStorage.removeItem(AUTOSAVE_KEY)}catch(e){}
+  currentSnap=captureSnapshot();saveAutosave();
+  $("autosaveStatus").textContent="Started fresh. The old auto-save was cleared; new changes auto-save on this device.";
+  status("Started fresh. Old auto-save cleared.")});
+$("restoreDownloadBtn").addEventListener("click",function(){
+  if(!pendingRestore)return;var data=pendingRestore;
+  var snap=data.snapshot,fields=snap.fields||{};
+  var title=fields.titleText&&fields.titleText.v?fields.titleText.v:"";
+  downloadText(JSON.stringify({app:"free-video-editor",version:2,
+    savedAt:data.savedAt||new Date().toISOString(),title:title,
+    aspect:snap.aspect,captions:snap.captions,removed:snap.removed,
+    snapshot:snap,media:[]},null,2),
+    "autosave-project.json","application/json");
+  status("Auto-save downloaded as project JSON. Restore it now, start fresh, or import the file later in Files.")});
 function initHistoryAndAutosave(){
   currentSnap=captureSnapshot();updateUndoButtons();
+  /* Crash detection: a normal close/reload marks the session clean in
+     beforeunload. If the marker still says "running", the last session
+     ended without that chance (crash, kill, power loss). */
+  var prevSession=null;
+  try{prevSession=localStorage.getItem(SESSION_KEY);
+    localStorage.setItem(SESSION_KEY,"running")}catch(e){}
+  var crashed=prevSession==="running";
   var raw=null;try{raw=localStorage.getItem(AUTOSAVE_KEY)}catch(e){}
   if(!raw)return;
   try{var data=JSON.parse(raw);
     if(data&&data.enabled===false){$("autosaveOn").checked=false;return}
     if(data&&validSnapshot(data.snapshot)&&
        JSON.stringify(data.snapshot)!==JSON.stringify(currentSnap)){
-      restoreSnapshot(data.snapshot);currentSnap=captureSnapshot();
-      updateUndoButtons();
-      $("autosaveStatus").textContent="Restored your auto-saved settings from this device. Media files are never saved — re-add them in Files.";
-      status("Auto-saved settings restored (media files are not saved — re-add them).");
-      showToast("Auto-saved settings restored")}
+      pendingRestore=data;
+      var when=data.savedAt?new Date(data.savedAt):null;
+      var fields=data.snapshot.fields||{};
+      var title=fields.titleText&&fields.titleText.v?fields.titleText.v:"";
+      var caps=data.snapshot.captions.length;
+      $("restoreTitle").textContent=crashed?
+        "Last session may have ended unexpectedly — auto-save found.":
+        "Auto-saved project found.";
+      $("restoreText").textContent=
+        (title?"“"+title+"” · ":"")+caps+" caption line"+(caps===1?"":"s")+
+        (when&&isFinite(when.getTime())?" · saved "+when.toLocaleString():"")+
+        ". Restore settings, captions and script from this device? Media files are never saved, so re-add them after restoring. Nothing is overwritten until you choose.";
+      $("restoreBanner").classList.remove("hidden");
+      $("autosaveStatus").textContent="An auto-save from this device is waiting at the top of the editor. Choose Restore, download it as project JSON, or start fresh.";
+      status(crashed?"Crash recovery: an auto-save is waiting at the top of the editor.":
+        "An auto-saved project is waiting at the top of the editor.")}
   }catch(e){/* corrupted auto-save is ignored, editor still works */}}
 
 /* ---------- keyboard ---------- */
@@ -2521,9 +2849,12 @@ $("selfTestBtn").addEventListener("click",function(){
     return keywordsFrom("budget planner budget tips planner").indexOf("budget")>=0});
   check("Colour grading filter",function(){
     return filterString().indexOf("brightness(")===0});
-  check("Project JSON round-trip shape",function(){
+  check("Project JSON v2 round-trip (snapshot + caption style, no media)",function(){
     var p=JSON.parse(JSON.stringify(projectData()));
-    return p.app==="free-video-editor"&&Array.isArray(p.captions)});
+    return p.app==="free-video-editor"&&p.version===2&&Array.isArray(p.captions)&&
+      validSnapshot(p.snapshot)&&!!p.captionStyle&&
+      JSON.stringify(p).indexOf("blob:")<0&&
+      typeof reviewProjectFile==="function"&&!!$("importReview")&&!!$("projectDrop")});
   check("File validation rules",function(){
     return kindOf({type:"video/mp4"})==="video"&&
            kindOf({type:"application/x-msdownload"})===null&&MAX_FILE===500*1024*1024});
@@ -2548,7 +2879,7 @@ $("selfTestBtn").addEventListener("click",function(){
     return ok});
   check("Platform, caption and export presets",function(){
     return Object.keys(PRESETS).length===6&&!!PRESETS.tiktok&&!!PRESETS.reels&&
-      !!PRESETS.shorts&&Object.keys(CAP_PRESETS).length===4&&
+      !!PRESETS.shorts&&Object.keys(CAP_PRESETS).length===8&&
       EXPORT_PRESETS.high==="12000000"&&!!$("presetGrid")});
   check("Sample video generator (local)",function(){
     return typeof generateSampleVideo==="function"&&!!$("sampleBtn")});
@@ -2559,6 +2890,22 @@ $("selfTestBtn").addEventListener("click",function(){
   check("Auto-save controls (settings only, clearable)",function(){
     return !!$("autosaveOn")&&!!$("clearAutosaveBtn")&&
       AUTOSAVE_KEY.indexOf("free-video-editor")===0});
+  check("Crash / auto-save restore banner (asks, never silent)",function(){
+    return !!$("restoreBanner")&&!!$("restoreYesBtn")&&!!$("restoreNoBtn")&&
+      !!$("restoreDownloadBtn")&&SESSION_KEY.indexOf("free-video-editor")===0});
+  check("Caption style gallery (8 visual presets)",function(){
+    return document.querySelectorAll("[data-capgallery]").length===8&&
+      typeof applyCapPreset==="function"&&!!CAP_STYLES.coral&&!!CAP_STYLES.violet});
+  check("Before/after demo slider + 3 demos",function(){
+    var keep=$("baSlider").value;setBaReveal(25);
+    var ok=$("baDivider").style.left==="25%"&&
+      document.querySelectorAll("[data-ba]").length===3;
+    setBaReveal(keep);return ok});
+  check("15 publishable tool pages linked",function(){
+    var links=document.querySelectorAll("#toolPageList a"),ok=links.length===15;
+    links.forEach(function(a){
+      if(a.getAttribute("href").indexOf("assets/tools/")!==0)ok=false});
+    return ok});
   check("Keyboard shortcuts list + button",function(){
     return !!$("shortcutsBtn")&&!!$("shortcutsDetails")&&
       $("shortcutsDetails").textContent.indexOf("undo")>=0});
