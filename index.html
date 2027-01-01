@@ -24,7 +24,9 @@
 <meta property="og:url" content="https://saad-khan-001.github.io/free-video-editor/">
 <meta property="og:title" content="Free Video Editor Online — No Watermark, No Sign-Up">
 <meta property="og:description" content="15 free tools in your browser: auto-cut, captions, subtitles, resize, colour grading, storyboard and no-watermark export. Nothing is uploaded.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://saad-khan-001.github.io/free-video-editor/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saad-khan-001.github.io/free-video-editor/og-image.svg">
 <meta name="twitter:title" content="Free Video Editor Online — No Watermark, No Sign-Up">
 <meta name="twitter:description" content="Auto-cut silences, add captions, resize for Shorts/Reels/YouTube and export free. Files stay on your device.">
 <!-- No external fonts, scripts, trackers or ads: fast loading, works offline after first load, files never leave the device. -->
@@ -1146,7 +1148,7 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
           <option value="ar-SA">Arabic</option><option value="es-ES">Spanish</option>
         </select>
       </div>
-      <p class="small">Dictated words go into the caption box above, ready to Add. Automatic transcription of a video file needs a server, so this free on-device editor does not fake it.</p>
+      <p class="small">Dictated words go into the caption box above, ready to Add. Honest note: dictation uses your browser speech service, which in Chrome may send your voice to the browser provider to turn it into text — it is the one feature that is not fully on-device, and it only runs when you tap Start dictation. Your video files still never leave this device. Automatic transcription of a video file needs a server, so this editor does not fake it.</p>
     </div>
 
     <!-- AUDIO -->
@@ -1494,7 +1496,7 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <li><b>XSS-safe:</b> your titles, captions, filenames and imported project data are only ever inserted as plain text, never as HTML or code. No <span class="mono">eval</span>, no inline event handlers from user data.</li>
       <li><b>File checks:</b> only video/audio/image types are accepted; empty files are rejected; files over 500 MB are rejected to protect phone memory; project JSON is capped at 2 MB and every field is re-validated and length-limited before use; SRT imports are capped at 1 MB.</li>
       <li><b>Safe filenames</b> on every download; temporary file URLs are revoked when a file is removed.</li>
-      <li><b>Permissions only on your tap:</b> microphone dictation and speech start only when you press their buttons.</li>
+      <li><b>Permissions only on your tap:</b> microphone dictation and speech start only when you press their buttons. Dictation uses the browser speech service (in Chrome your voice may go to the browser provider); video files never leave this device.</li>
       <li><b>Honest limits:</b> a browser tab cannot do server-grade virus scanning — only open media files from people you trust, as with any app.</li>
     </ul>
   </details>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f4f5f7"/>
+<rect x="80" y="90" width="180" height="180" rx="40" fill="#5f3ae0"/>
+<path d="M150 135l95 45-95 45z" fill="#fff"/>
+<text x="80" y="380" font-family="system-ui,Arial,sans-serif" font-size="72" font-weight="700" fill="#17181d">Free Video Editor</text>
+<text x="80" y="450" font-family="system-ui,Arial,sans-serif" font-size="40" fill="#454854">No watermark. No sign-up. Files stay on your device.</text>
+<text x="80" y="520" font-family="system-ui,Arial,sans-serif" font-size="34" fill="#5f3ae0">15 free tools: captions, auto-cut, resize, export and more</text>
+</svg>
