@@ -565,8 +565,105 @@ footer nav{display:flex;align-items:center;gap:0 var(--s-1);margin-left:auto;fle
   .slider-row{grid-template-columns:96px 1fr 48px}
   .tools{grid-template-columns:1fr}
 }
+/* ---------- mobile tool bar + settings sheet (desktop rail unchanged) ---------- */
+.mobile-tool-bar{display:none}
+#sheetCloseBtn{display:none}
+.restore-toggle{display:none}
+@media(max-width:920px){
+  /* The desktop side rail becomes a bottom tool bar on phones: every one
+     of the 15 tools stays reachable above the footer, so nothing can be
+     pushed off-screen by the preview, timeline or restore banner. */
+  .rail{display:none}
+  .stage-area{order:1;flex:1 1 auto;min-height:0;padding:var(--s-1) var(--s-2) 0}
+  .stage{flex:1;min-height:0}
+  canvas#preview{max-width:100%;max-height:100%}
+  .transport{padding-top:6px;gap:6px;flex-wrap:nowrap}
+  .transport button{min-height:44px;padding:6px 10px}
+  .transport .time{font-size:13px;min-width:0;white-space:nowrap}
+  #status{min-height:18px;padding:2px 0 0;font-size:var(--fs-1);
+    max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .timeline{order:2;flex:none;padding:6px var(--s-2) var(--s-1)}
+  .tl-track{height:36px}
+  .tl-bottom{margin-top:6px;gap:6px}
+  .tl-bottom button{min-height:44px;padding:6px 8px;font-size:var(--fs-1);white-space:nowrap}
+  .tl-bottom #seek{min-width:0}
+  .mobile-tool-bar{order:3;flex:none;display:flex;gap:4px;
+    overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    background:var(--surface-raised);border-top:1px solid var(--border-soft);
+    padding:var(--s-1)}
+  .mobile-tool-bar::-webkit-scrollbar{display:none}
+  .mobile-tool-bar button{flex:0 0 64px;scroll-snap-align:start;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;height:58px;min-height:58px;padding:4px 2px;border:none;
+    background:transparent;color:var(--muted);border-radius:12px;
+    font-size:11px;font-weight:700;line-height:1.15;box-shadow:none;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .mobile-tool-bar button svg{width:22px;height:22px;flex:none}
+  .mobile-tool-bar button:active{transform:scale(.96);background:var(--surface-sunken)}
+  .mobile-tool-bar button.on{background:var(--accent-soft);color:var(--text);
+    box-shadow:inset 0 0 0 1px rgba(95,58,224,.35)}
+  .mobile-tool-bar button.on svg{color:var(--accent)}
+  .mobile-tool-bar .mobile-all{background:var(--surface);color:var(--text)}
+  footer{flex-wrap:nowrap;min-height:44px;padding:0 var(--s-1);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .foot-note{display:none}
+  footer nav{margin-left:auto;width:auto;flex-wrap:nowrap;gap:0}
+  .foot-link{min-height:44px;padding:6px 8px;font-size:13px;white-space:nowrap}
+  /* Settings open as a bottom sheet above the tool bar: the preview keeps
+     its size behind it, and the bar stays tappable to switch tools. */
+  .settings{position:fixed;left:0;right:0;z-index:65;
+    bottom:calc(119px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    height:min(48dvh,440px);max-height:calc(100dvh - 232px);
+    border-left:none;border-top:1px solid var(--border-soft);
+    border-radius:20px 20px 0 0;box-shadow:0 -12px 32px rgba(20,22,34,.18);
+    overflow-y:auto;overscroll-behavior:contain;padding:0 var(--s-2) var(--s-3);
+    display:none}
+  body.sheet-open .settings{display:block;animation:sheet-in .28s ease}
+  @keyframes sheet-in{from{transform:translateY(24px);opacity:.6}
+    to{transform:translateY(0);opacity:1}}
+  .sheet-handle{display:block;position:sticky;top:0;z-index:2;height:24px;
+    background:var(--surface-raised);cursor:pointer}
+  .sheet-handle::before{content:"";position:absolute;left:50%;top:10px;
+    transform:translateX(-50%);width:48px;height:4px;border-radius:999px;
+    background:var(--border)}
+  #toolIntro{padding-bottom:12px;margin-bottom:12px}
+  #toolIntro h2{font-size:20px}
+  #toolIntro p{font-size:13px}
+  .tool-intro-row{align-items:center}
+  #sheetCloseBtn{display:inline-flex;flex:none;width:44px;height:44px;
+    min-width:44px;padding:8px;border-radius:999px}
+  .settings .panel h2{margin-top:var(--s-2)}
+  #toolToast{bottom:calc(127px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  /* Compact, collapsible auto-save banner: title + one row of actions,
+     details only when the user asks for them. */
+  .restore-banner{padding:var(--s-1) 12px}
+  .restore-banner .inner{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:6px var(--s-1);align-items:center}
+  .restore-banner p{flex:none;min-width:0;font-size:13px;line-height:1.35}
+  #restoreText{display:none}
+  .restore-banner.expanded #restoreText{display:inline}
+  .restore-toggle{display:inline-flex;min-height:44px;padding:6px 12px;
+    font-size:var(--fs-1);border-radius:999px;white-space:nowrap}
+  .restore-banner .chips{grid-column:1/-1;display:flex;flex-wrap:nowrap;
+    gap:6px;width:100%;margin:0}
+  .restore-banner .chips button{flex:1 1 0;min-height:44px;padding:6px 4px;
+    font-size:var(--fs-1);line-height:1.2;border-radius:10px;white-space:normal}
+  .restore-long{display:none}
+}
+@media(max-width:720px){
+  footer nav{margin-left:0;width:100%;justify-content:space-between}
+  .foot-link{padding:6px 4px}
+}
+@media(max-width:920px) and (max-height:700px){
+  .stage-area{min-height:0}
+  .settings{height:min(52dvh,440px);max-height:calc(100dvh - 216px)}
+  .tl-track{height:32px}
+  .upload-card .sub{display:none}
+  #status{min-height:16px}
+}
 @media print{
-  .app-dialog,footer{display:none!important}
+  .app-dialog,footer,.mobile-tool-bar{display:none!important}
   body{height:auto;overflow:visible}
 }
 </style>
@@ -596,9 +693,11 @@ footer nav{display:flex;align-items:center;gap:0 var(--s-1);margin-left:auto;fle
   <div class="inner">
     <p><strong id="restoreTitle">Auto-saved project found.</strong>
     <span id="restoreText">Restore your settings, captions and script from this device? Media files are never saved, so re-add them after restoring.</span></p>
+    <button type="button" class="restore-toggle" id="restoreToggleBtn"
+      aria-expanded="false" aria-controls="restoreText">Details</button>
     <div class="chips">
-      <button type="button" class="primary" id="restoreYesBtn">Restore auto-save</button>
-      <button type="button" id="restoreDownloadBtn">Download it as project JSON</button>
+      <button type="button" class="primary" id="restoreYesBtn">Restore<span class="restore-long"> auto-save</span></button>
+      <button type="button" id="restoreDownloadBtn">Download<span class="restore-long"> it as project</span> JSON</button>
       <button type="button" id="restoreNoBtn">Start fresh</button>
     </div>
   </div>
@@ -640,12 +739,13 @@ footer nav{display:flex;align-items:center;gap:0 var(--s-1);margin-left:auto;fle
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <aside class="settings" aria-label="Tool settings">
-      <div class="sheet-handle" aria-hidden="true"></div>
+    <aside class="settings" id="settingsPanel" aria-label="Tool settings">
+      <div class="sheet-handle" id="sheetHandle" aria-hidden="true"></div>
       <div id="toolIntro">
         <div class="tool-intro-row">
           <h2 id="toolTitle">Edit</h2>
           <a id="toolGuideLink" href="assets/tools/video-editor/">Tool guide</a>
+          <button type="button" id="sheetCloseBtn" aria-label="Close tool settings"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <p id="toolDesc">Trim the start and end, change speed, then export. Drag the purple handles on the timeline below.</p>
       </div>
@@ -982,6 +1082,24 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <button id="setEndBtn" type="button">Set end here</button>
     </div>
   </div>
+  <nav class="mobile-tool-bar" id="mobileToolBar" aria-label="Editor tools">
+    <button type="button" data-tool="video-editor" aria-label="Open Trim tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.8 20 19M8.2 16.2 20 5"/></svg>Trim</button>
+    <button type="button" data-tool="captions" aria-label="Open Captions tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M7 15.5h7M14.5 12H17"/></svg>Captions</button>
+    <button type="button" data-tool="video-resize" aria-label="Open Resize tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Resize</button>
+    <button type="button" data-tool="audio-cleanup" aria-label="Open Audio cleanup tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4M9 7v10M13 4v16M17 8v8M21 11v2"/></svg>Audio</button>
+    <button type="button" data-tool="motion-titles" aria-label="Open Text and motion titles tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+    <button type="button" data-tool="video-effects" aria-label="Open Effects tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.4L19.5 10l-5.6 1.6L12 17l-1.9-5.4L4.5 10l5.6-1.6L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>Effects</button>
+    <button type="button" data-tool="templates" aria-label="Open Templates tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5V20"/></svg>Templates</button>
+    <button type="button" data-tool="export" aria-label="Open Export tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4.5 19.5h15"/></svg>Export</button>
+    <button type="button" data-tool="auto-cut" aria-label="Open Auto-cut tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h3l2-6 3 12 2.5-8H20"/></svg>Auto-cut</button>
+    <button type="button" data-tool="colour-grading" aria-label="Open Colour grading tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>Colour</button>
+    <button type="button" data-tool="voiceover" aria-label="Open Voiceover tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Voiceover</button>
+    <button type="button" data-tool="subtitles" aria-label="Open Subtitles tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M6.5 11h7M6.5 15h11"/></svg>Subtitles</button>
+    <button type="button" data-tool="b-roll-finder" aria-label="Open B-roll finder tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>B-roll</button>
+    <button type="button" data-tool="storyboard" aria-label="Open Storyboard tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="13" y="4" width="7.5" height="7" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7" rx="1.5"/><rect x="13" y="13" width="7.5" height="7" rx="1.5"/></svg>Story</button>
+    <button type="button" data-tool="media-organizer" aria-label="Open Files and media organizer tool" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V6.5z"/></svg>Files</button>
+    <button type="button" class="mobile-all" data-open-dialog="toolsDialog" aria-label="Open all 15 tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg>All tools</button>
+  </nav>
 </div>
 
 </main>
@@ -1259,12 +1377,35 @@ function showToast(msg){var t=$("toolToast");if(!t)return;
   t.textContent=msg;t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer=setTimeout(function(){t.classList.remove("show")},3600)}
+function isMobileLayout(){
+  return !!(window.matchMedia&&window.matchMedia("(max-width:920px)").matches)}
+function syncMobileToolBar(){
+  var open=document.body.classList.contains("sheet-open");
+  document.querySelectorAll("#mobileToolBar button[data-tool]").forEach(function(b){
+    var on=b.dataset.tool===currentToolSlug;
+    b.classList.toggle("on",on);
+    if(on)b.setAttribute("aria-current","true");
+    else b.removeAttribute("aria-current");
+    b.setAttribute("aria-expanded",on&&open?"true":"false")})}
+function openSettingsSheet(){
+  if(!isMobileLayout())return;
+  document.body.classList.add("sheet-open");
+  var settings=$("settingsPanel");if(settings)settings.scrollTop=0;
+  syncMobileToolBar()}
+function closeSettingsSheet(focusBack){
+  var wasOpen=document.body.classList.contains("sheet-open");
+  document.body.classList.remove("sheet-open");
+  syncMobileToolBar();
+  if(wasOpen&&focusBack&&isMobileLayout()){
+    var b=document.querySelector('#mobileToolBar button[data-tool="'+currentToolSlug+'"]');
+    if(b)b.focus({preventScroll:true})}}
 function markSelectedTool(slug){
   document.querySelectorAll("#toolGrid a").forEach(function(a){
     var on=!!slug&&a.getAttribute("href")==="#/tool/"+slug;
     a.classList.toggle("selected",on);
     if(on)a.setAttribute("aria-current","true");
-    else a.removeAttribute("aria-current")})}
+    else a.removeAttribute("aria-current")});
+  syncMobileToolBar()}
 function setToolHash(slug){
   var target="#/tool/"+slug;
   if(window.location.hash===target)return;
@@ -1288,6 +1429,7 @@ function openTool(slug,opts){
   setMetaDesc(tool[5]);
   markSelectedTool(slug);
   if(opts.updateHash!==false)setToolHash(slug);
+  if(opts.sheet)openSettingsSheet();
   if(opts.scroll)scrollToEditor(opts.instant);
   if(opts.announce!==false){
     showToast(""+label+" opened");
@@ -1302,6 +1444,23 @@ document.querySelectorAll(".tabs button").forEach(function(b){
       $("toolDesc").textContent=b.dataset.desc||""}
     syncTabRoute(b.dataset.tab);
     if(window.innerWidth<=920)scrollToEditor()})});
+/* Mobile bottom bar: all 15 tools, horizontally scrollable. Tapping one
+   selects it, opens its settings bottom sheet, and confirms with the
+   toast + status line from openTool. */
+document.querySelectorAll("#mobileToolBar button[data-tool]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(openTool(b.dataset.tool,{scroll:true,announce:true,sheet:true})){
+      var bar=$("mobileToolBar");
+      if(bar&&bar.scrollTo){
+        var reduce=window.matchMedia&&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        bar.scrollTo({left:b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2,
+          behavior:reduce?"auto":"smooth"})}}})});
+$("sheetCloseBtn").addEventListener("click",function(){closeSettingsSheet(true)});
+$("sheetHandle").addEventListener("click",function(){closeSettingsSheet(true)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&document.body.classList.contains("sheet-open"))
+    closeSettingsSheet(true)});
 /* Every #/tool/... link — tool cards, how-to steps, FAQ and footer —
    opens that tool in the editor and scrolls to it. Intercepting the
    click (instead of only listening for hashchange) also makes tapping
@@ -1314,7 +1473,7 @@ document.addEventListener("click",function(e){
   if(!a)return;
   e.preventDefault();
   closeDialogs();
-  openTool(a.getAttribute("href").slice(7),{scroll:true,announce:true})});
+  openTool(a.getAttribute("href").slice(7),{scroll:true,announce:true,sheet:true})});
 /* ---------- UI icons: one outline family, 24 grid, 1.5 stroke, rounded.
    These are fixed strings only — user text is never inserted as HTML. ---------- */
 function iconSvg(paths){return '<svg class="ic" viewBox="0 0 24 24" fill="none" '+
@@ -1368,9 +1527,9 @@ function applyRoute(opts){
     if(dlg&&opts.announce)openDialog(dlg);
     return;
   }
-  currentToolSlug=null;
+  currentToolSlug="video-editor";
   showTab("edit");
-  markSelectedTool(null);
+  markSelectedTool("video-editor");
   $("toolTitle").textContent="Edit";
   $("toolDesc").textContent="Trim the start and end, change speed, then export. Drag the purple handles on the timeline below.";
   document.title="Free Video Editor Online \u2014 No Watermark, Auto-Cut & Captions";
@@ -2158,6 +2317,7 @@ $("exportTopBtn").addEventListener("click",function(){showTab("export");
   $("toolTitle").textContent="Export";
   $("toolDesc").textContent="Free, no watermark. Your video is made on this device.";
   syncTabRoute("export");
+  openSettingsSheet();
   scrollToEditor();
   showToast("Export opened");
   status("Export opened. Your video is made on this device, with no watermark.")});
@@ -2616,7 +2776,15 @@ window.addEventListener("beforeunload",function(){
     if(JSON.stringify(snap)!==JSON.stringify(currentSnap))currentSnap=snap;
     saveAutosave()}});
 function hideRestoreBanner(){pendingRestore=null;
-  $("restoreBanner").classList.add("hidden")}
+  $("restoreBanner").classList.add("hidden");
+  $("restoreBanner").classList.remove("expanded");
+  $("restoreToggleBtn").setAttribute("aria-expanded","false");
+  $("restoreToggleBtn").textContent="Details"}
+$("restoreToggleBtn").addEventListener("click",function(){
+  var banner=$("restoreBanner");
+  var expanded=banner.classList.toggle("expanded");
+  this.setAttribute("aria-expanded",expanded?"true":"false");
+  this.textContent=expanded?"Hide":"Details"});
 $("restoreYesBtn").addEventListener("click",function(){
   if(!pendingRestore)return;var data=pendingRestore;hideRestoreBanner();
   restoreSnapshot(data.snapshot);currentSnap=captureSnapshot();
@@ -2707,8 +2875,8 @@ document.addEventListener("keydown",function(e){
     applyAudioSettings();scheduleHistory();
     status($("muteAudio").checked?"Muted.":"Sound on.")}
   else if(key==="f"||key==="F")saveFrame();
-  else if(key==="e"||key==="E")openTool("export",{scroll:true,announce:true});
-  else if(key==="c"||key==="C")openTool("captions",{scroll:true,announce:true});
+  else if(key==="e"||key==="E")openTool("export",{scroll:true,announce:true,sheet:true});
+  else if(key==="c"||key==="C")openTool("captions",{scroll:true,announce:true,sheet:true});
   else if(key==="?")showShortcuts()});
 
 /* ---------- dialogs (tools / before-after / help) + top-bar sample ---------- */
@@ -2764,6 +2932,20 @@ $("selfTestBtn").addEventListener("click",function(){
     return safeName("../../etc/passwd","x")==="-..-etc-passwd"&&
            safeName("","video")==="video"&&safeName("CON")==="_CON"&&
            safeName("name...")==="name"});
+  check("Mobile bottom bar has all 15 tools + All tools",function(){
+    var btns=document.querySelectorAll("#mobileToolBar button[data-tool]");
+    if(btns.length!==15||!document.querySelector("#mobileToolBar .mobile-all"))
+      return false;
+    var seen={},ok=true;
+    btns.forEach(function(b){
+      if(seen[b.dataset.tool]||!toolBySlug(b.dataset.tool)||
+         !b.querySelector("svg")||!b.textContent.trim())ok=false;
+      seen[b.dataset.tool]=true});
+    return ok&&typeof openSettingsSheet==="function"&&
+      typeof closeSettingsSheet==="function"&&!!$("sheetCloseBtn")});
+  check("Compact collapsible auto-save banner",function(){
+    return !!$("restoreToggleBtn")&&
+      $("restoreToggleBtn").getAttribute("aria-controls")==="restoreText"});
   check("Tool cards open matching editor panels",function(){
     var ok=true;
     document.querySelectorAll("#toolGrid a").forEach(function(a){
