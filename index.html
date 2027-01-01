@@ -154,13 +154,7 @@ a{color:var(--accent-text)}
 .brand .mark .ic{width:20px;height:20px}
 .brand .mark{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--on-accent);
   display:grid;place-items:center}
-.steps{display:flex;align-items:center;gap:var(--s-1);margin:0 auto;color:var(--muted);
-  font-size:var(--fs-2);font-weight:700;list-style:none;padding:0}
-.steps .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
-  background:var(--panel-3);color:var(--ink);font-size:var(--fs-1);font-weight:700;margin-right:var(--s-1)}
-.steps .sep{color:var(--text-faint);display:inline-flex;align-items:center}
 .top-actions{display:flex;gap:var(--s-1);align-items:center;margin-left:auto}
-.steps + .top-actions{margin-left:0}
 #themeBtn{min-height:44px;padding:var(--s-1) var(--s-2);white-space:nowrap}
 
 /* ---------- editor shell ---------- */
@@ -274,41 +268,6 @@ html[data-theme="light"] .tl-playhead::before{border-top-color:var(--ink)}
 .tl-bottom button{min-height:44px;font-size:var(--fs-2);padding:var(--s-1) var(--s-2)}
 .tl-bottom #seek{flex:1}
 
-/* ---------- below the editor (SEO / help) ---------- */
-.below{max-width:1120px;margin:0 auto;padding:var(--s-1) var(--s-2) var(--s-3)}
-.panel-card{background:var(--surface-raised);border:1px solid var(--border-soft);
-  border-radius:24px;padding:var(--s-4);margin-top:var(--s-2);box-shadow:var(--shadow)}
-.panel-card>h2{font-size:var(--fs-4);line-height:1.25;letter-spacing:-.02em}
-.section-head{max-width:760px}
-.section-head h2{font-size:var(--fs-4);line-height:1.25;margin:0 0 var(--s-1);letter-spacing:-.02em}
-.section-head p{color:var(--muted);margin:0 0 var(--s-1)}
-.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s-2);margin:var(--s-2) 0 0}
-.tools a{display:flex;flex-direction:column;gap:var(--s-1);border:1px solid var(--line-soft);
-  background:var(--surface);border-radius:var(--radius);color:var(--text);
-  text-decoration:none;padding:var(--s-2);position:relative;min-height:136px;cursor:pointer;
-  transition:border-color .16s ease,background .16s ease;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.tools a:hover{border-color:var(--accent);background:var(--surface-raised)}
-.tools a:active{background:var(--accent-soft);border-color:var(--accent)}
-.tools a.selected{border-color:var(--accent);background:var(--accent-soft);
-  box-shadow:inset 0 0 0 1px var(--accent)}
-.tools a.selected::after{content:"Open in editor";position:absolute;top:var(--s-1);right:var(--s-1);
-  background:var(--accent);color:#fff;font-size:var(--fs-1);font-weight:700;
-  padding:4px var(--s-1);border-radius:999px}
-.tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent-text);
-  font-weight:700;font-size:var(--fs-1)}
-.tools h3{margin:0;font-size:var(--fs-3);letter-spacing:-.01em}
-.tools p{margin:0;color:var(--muted);font-size:var(--fs-2);flex:1}
-.tools .open{font-weight:700;font-size:var(--fs-2);color:var(--accent-text);
-  display:inline-flex;align-items:center;gap:var(--s-1)}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-2);margin:var(--s-2) 0 0}
-.step{border:1px solid var(--border-soft);background:var(--surface);border-radius:var(--radius);
-  padding:var(--s-2)}
-.step .n{width:32px;height:32px;border-radius:50%;background:var(--surface-sunken);
-  color:var(--text);border:1px solid var(--border);
-  display:grid;place-items:center;font-weight:700;margin-bottom:var(--s-1)}
-.step h3{margin:0 0 var(--s-1);font-size:var(--fs-3)}
-.step p{margin:0;color:var(--muted);font-size:var(--fs-2)}
 details{border:1px solid var(--line-soft);border-radius:var(--radius);
   padding:var(--s-1) var(--s-2);margin:var(--s-1) 0;background:var(--surface)}
 summary{cursor:pointer;font-weight:700;font-size:var(--fs-3);min-height:44px;display:flex;align-items:center}
@@ -317,14 +276,6 @@ details b{color:var(--ink)}
 pre{white-space:pre-wrap;word-break:break-word;background:var(--stage);color:var(--ink);
   border:1px solid var(--line-soft);border-radius:12px;padding:var(--s-2);font-size:var(--fs-1);line-height:1.5}
 .test-pass{color:var(--success-text);font-weight:700}.test-fail{color:var(--warn);font-weight:700}
-footer{max-width:1120px;margin:0 auto;padding:var(--s-3) var(--s-2) var(--s-4);color:var(--muted);
-  font-size:var(--fs-2);line-height:1.5}
-footer nav{display:flex;flex-wrap:wrap;gap:0 var(--s-2);margin:var(--s-1) 0}
-footer nav a{color:var(--muted);text-decoration:none;font-weight:700;
-  padding:var(--s-1) 0;display:inline-flex;align-items:center;min-height:44px}
-footer nav a:hover{color:var(--ink)}
-/* keep scroll targets clear of the sticky top bar */
-.editor-shell,.settings,.below section[id]{scroll-margin-top:64px}
 /* confirmation toast when a tool card/link opens a tool */
 #toolToast{position:fixed;left:50%;z-index:80;pointer-events:none;
   bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);
@@ -343,14 +294,6 @@ footer nav a:hover{color:var(--ink)}
 .preset-grid button{display:block;text-align:left;line-height:1.5}
 .preset-grid button b{display:block}
 .preset-grid button span{color:var(--muted);font-weight:700;font-size:var(--fs-1)}
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--s-2);margin-top:var(--s-2)}
-.tool-guide{border:1px solid var(--border-soft);background:var(--surface);border-radius:var(--radius);padding:var(--s-2);scroll-margin-top:72px}
-.tool-guide h3{margin:0 0 var(--s-1);font-size:var(--fs-3);letter-spacing:-.01em}
-.tool-guide p,.tool-guide li{color:var(--muted);font-size:var(--fs-2)}
-.tool-guide ol{margin:var(--s-1) 0;padding-left:24px}
-.tool-guide details{margin:var(--s-1) 0}
-.tool-guide .guide-links{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-2)}
-.tool-guide .guide-links a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:var(--s-1)}
 kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);background:var(--panel-3);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px}
 #exportStatus{font-size:var(--fs-2);color:var(--text-muted);min-height:24px;margin:var(--s-1) 0}
 #autosaveStatus{font-size:var(--fs-2);color:var(--muted)}
@@ -414,7 +357,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
 .ba-side p{color:var(--muted);margin:0 0 var(--s-1)}
 .ba-side .chips{margin-top:0}
 .ba-side output{font-weight:700;font-size:var(--fs-2)}
-/* ---------- tool pages publish list + project import review ---------- */
+/* ---------- tool guide page list (Tools dialog) + project import review ---------- */
 .tool-pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
   gap:var(--s-1);margin:var(--s-2) 0 0;padding:0;list-style:none}
 .tool-pages a{display:flex;align-items:center;gap:var(--s-1);min-height:44px;
@@ -436,7 +379,6 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
   .ba-hook{font-size:var(--fs-3)}
 }
 @media(max-width:920px){
-  .steps{display:none}
   .top-actions{margin-left:auto}
   .editor-shell{height:auto;min-height:0}
   .editor-main{display:contents}
@@ -449,14 +391,10 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
   .rail button{flex:1 1 21%;min-height:56px}
   .settings{order:4;border-left:none;border-top:1px solid var(--line-soft);
     overflow:visible;padding:var(--s-2) var(--s-2) var(--s-3)}
-  .panel-card{padding:var(--s-3) var(--s-2);border-radius:16px}
   .upload-card{padding:var(--s-3) var(--s-2)}
   .cap-grid{grid-template-columns:72px 72px 1fr}
   .cap-grid button{grid-column:1/-1}
   .grid3{grid-template-columns:1fr 1fr}
-  .steps-grid{grid-template-columns:1fr}
-  .tools{grid-template-columns:1fr}
-  .guide-grid{grid-template-columns:1fr}
   .preset-grid{grid-template-columns:1fr}
   #sourceLabel{display:none}
   .transport .time{min-width:0}
@@ -478,6 +416,159 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
   .editor-shell{height:auto}
   .settings{overflow:visible;border:none}
 }
+
+/* ---------- app shell: full-screen tool, no page scroll ---------- */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-bottom:0}
+.topbar{position:relative;flex:none;background:var(--surface-raised);
+  -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.top-tag{color:var(--muted);font-size:var(--fs-1);font-weight:700;white-space:nowrap;
+  border-left:1px solid var(--border-soft);padding-left:var(--s-2)}
+.top-history{display:flex;gap:4px;margin-left:var(--s-1);
+  border-left:1px solid var(--border-soft);padding-left:var(--s-2)}
+button.icon-btn{padding:var(--s-1);min-width:44px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.restore-banner{flex:none}
+.editor-shell{flex:1;min-height:0;height:auto}
+.editor-main{grid-template-columns:92px minmax(0,1fr) 360px}
+.stage-area{background:var(--surface-sunken);
+  background-image:radial-gradient(var(--border-soft) 1px,transparent 1px);
+  background-size:24px 24px}
+html[data-theme="dark"] .stage-area{background-image:radial-gradient(var(--border-soft) 1px,transparent 1px)}
+.tool-intro-row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s-2)}
+#toolGuideLink{font-weight:700;font-size:var(--fs-2);white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:44px}
+.sheet-handle{display:none}
+.sub-sep{display:none}
+.rail{gap:2px;padding:6px}
+.rail button{min-height:50px;padding:6px 2px}
+.rail button svg{width:22px;height:22px}
+.tl-clip{background:repeating-linear-gradient(90deg,var(--surface-sunken) 0 46px,var(--border-soft) 46px 48px)}
+/* slim footer status bar */
+footer{flex:none;display:flex;align-items:center;gap:var(--s-2);flex-wrap:wrap;
+  background:var(--surface-raised);border-top:1px solid var(--border-soft);
+  padding:0 var(--s-2);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  color:var(--muted);font-size:var(--fs-2)}
+.foot-note{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer nav{display:flex;align-items:center;gap:0 var(--s-1);margin-left:auto;flex-wrap:wrap}
+.foot-link{border:none;background:transparent;color:var(--muted);font-weight:700;
+  font-size:var(--fs-2);text-decoration:none;padding:var(--s-1);
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;border-radius:8px}
+.foot-link:hover{background:var(--surface-sunken);color:var(--text);border-color:transparent}
+.foot-link .ic{width:16px;height:16px}
+/* dialogs: tools / before-after / help live here, not in the page flow */
+.app-dialog{border:1px solid var(--border-soft);border-radius:20px;padding:0;
+  background:var(--surface-raised);color:var(--text);
+  width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 48px);
+  box-shadow:0 24px 64px rgba(20,22,34,.28)}
+.app-dialog.dialog-wide{width:min(920px,calc(100vw - 32px))}
+.app-dialog::backdrop{background:rgba(12,12,20,.48);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dialog-body{padding:var(--s-3);overflow-y:auto;max-height:calc(100dvh - 48px)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s-2);
+  position:sticky;top:calc(var(--s-3) * -1);background:var(--surface-raised);
+  padding:var(--s-2) 0;margin-top:calc(var(--s-2) * -1);z-index:1}
+.dialog-head h2{font-size:var(--fs-4);line-height:1.25;margin:0;letter-spacing:-.02em}
+.dialog-intro{color:var(--muted);margin:0 0 var(--s-2)}
+.dialog-sub{font-size:var(--fs-3);margin:var(--s-3) 0 var(--s-1)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s-2)}
+.tools a{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line-soft);
+  background:var(--surface);border-radius:var(--radius);color:var(--text);
+  text-decoration:none;padding:var(--s-2);position:relative;cursor:pointer;
+  transition:border-color .16s ease,background .16s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tools a:hover{border-color:var(--accent);background:var(--surface-raised)}
+.tools a:active{background:var(--accent-soft);border-color:var(--accent)}
+.tools a.selected{border-color:var(--accent);background:var(--accent-soft);
+  box-shadow:inset 0 0 0 1px var(--accent)}
+.tools a.selected::after{content:"Open in editor";position:absolute;top:var(--s-1);right:var(--s-1);
+  background:var(--accent);color:#fff;font-size:var(--fs-1);font-weight:700;
+  padding:4px var(--s-1);border-radius:999px}
+.tools .num{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent-text);
+  font-weight:700;font-size:var(--fs-1)}
+.tools h3{margin:0;font-size:var(--fs-3);letter-spacing:-.01em}
+.tools p{margin:0;color:var(--muted);font-size:var(--fs-2);flex:1}
+.tools .open{font-weight:700;font-size:var(--fs-2);color:var(--accent-text);
+  display:inline-flex;align-items:center;gap:var(--s-1)}
+.how-steps{list-style:none;margin:0 0 var(--s-2);padding:0;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:var(--s-2)}
+.how-steps li{border:1px solid var(--border-soft);background:var(--surface);
+  border-radius:var(--radius);padding:var(--s-2);display:flex;flex-direction:column;gap:4px}
+.how-steps span{color:var(--muted);font-size:var(--fs-2)}
+@media(max-width:1100px){.top-tag{display:none}}
+@media(max-width:920px){
+  .editor-main{display:contents}
+  .stage-area{order:1;flex:1 1 auto;min-height:252px;padding:var(--s-1) var(--s-2) 0}
+  .stage{flex:1;min-height:0}
+  canvas#preview{max-height:100%}
+  .transport{padding-top:var(--s-1);flex-wrap:nowrap}
+  .transport button{padding:var(--s-1)}
+  #status{min-height:18px;padding:0;font-size:var(--fs-1)}
+  .timeline{order:2;flex:none;padding:var(--s-1) var(--s-2)}
+  .tl-top{display:none}
+  .tl-track{height:40px}
+  .rail{order:3;flex:none;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;
+    border-right:none;border-top:1px solid var(--line-soft);
+    padding:var(--s-1);overflow:visible;background:var(--surface-raised)}
+  .rail button{min-height:48px;padding:4px 2px;font-size:11px;gap:2px}
+  .rail button svg{width:20px;height:20px}
+  .settings{order:4;flex:0 1 24dvh;min-height:104px;border-left:none;
+    border-top:1px solid var(--line-soft);border-radius:20px 20px 0 0;
+    box-shadow:0 -8px 24px rgba(20,22,34,.08);
+    overflow-y:auto;padding:0 var(--s-2) var(--s-3)}
+  .sheet-handle{display:block;position:sticky;top:0;z-index:2;height:20px;
+    background:var(--surface-raised)}
+  .sheet-handle::before{content:"";position:absolute;left:50%;top:8px;
+    transform:translateX(-50%);width:48px;height:4px;border-radius:999px;
+    background:var(--border)}
+  .upload-card{padding:14px var(--s-2);gap:var(--s-1);
+    width:min(416px,calc(100% - 16px));
+    max-height:calc(100% - 8px);overflow-y:auto}
+  .upload-card .big{font-size:18px}
+  .upload-card .sub br{display:none}
+  .upload-card .sub-sep{display:inline}
+  #uploadBtn{min-height:48px;padding:var(--s-1) var(--s-3);font-size:var(--fs-3)}
+  .upload-card .sample-btn{min-height:44px;font-size:var(--fs-1);padding:var(--s-1) var(--s-2)}
+  .upload-card .sub{font-size:11px;line-height:1.4}
+  .cap-grid{grid-template-columns:72px 72px 1fr}
+  .cap-grid button{grid-column:1/-1}
+  .grid3{grid-template-columns:1fr 1fr}
+  .preset-grid{grid-template-columns:1fr}
+  #sourceLabel{display:none}
+  .transport .time{min-width:0}
+  .how-steps{grid-template-columns:1fr}
+  .dialog-body{padding:var(--s-2)}
+  .dialog-head{top:calc(var(--s-2) * -1)}
+}
+@media(max-width:920px) and (max-height:700px){
+  .stage-area{min-height:224px}
+  .settings{flex-basis:24dvh;min-height:104px}
+  .rail button{min-height:44px}
+  .upload-card .sub{display:none}
+  #status{min-height:0}
+}
+@media(max-width:720px){
+  #openBtn{display:none}
+  #themeBtn span{display:none}
+  .foot-note{display:none}
+  footer nav{margin-left:0;width:100%;justify-content:space-between}
+  .foot-wide-only,#shortcutsBtn{display:none}
+}
+@media(max-width:460px){
+  .topbar{gap:4px;padding:0 var(--s-1)}
+  .brand h1{display:none}
+  .top-history{margin-left:0;padding-left:var(--s-1)}
+  .top-actions{gap:4px}
+  .top-actions button{padding:var(--s-1);font-size:var(--fs-2)}
+  #frameBtn{display:none}
+  .slider-row{grid-template-columns:96px 1fr 48px}
+  .tools{grid-template-columns:1fr}
+}
+@media print{
+  .app-dialog,footer{display:none!important}
+  body{height:auto;overflow:visible}
+}
 </style>
 </head>
 <body>
@@ -485,15 +576,16 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
   <div class="brand">
     <span class="mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>
     <h1>Free Video Editor <span class="sr-only">online — no watermark, no sign-up, auto-cut and captions</span></h1>
+    <span class="top-tag" aria-hidden="true">15 free tools · no watermark</span>
   </div>
-  <ol class="steps" aria-label="How it works">
-    <li><span class="n">1</span>Upload</li><li class="sep" aria-hidden="true"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
-    <li><span class="n">2</span>Edit</li><li class="sep" aria-hidden="true"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
-    <li><span class="n">3</span>Export</li>
-  </ol>
+  <div class="top-history" role="group" aria-label="History">
+    <button class="icon-btn" id="undoBtn" type="button" disabled aria-label="Undo last change"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6 4.5 10l4 4"/><path d="M4.5 10H15a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="icon-btn" id="redoBtn" type="button" disabled aria-label="Redo change"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 6 4 4-4 4"/><path d="M19.5 10H9a5 5 0 0 0 0 10h3"/></svg></button>
+  </div>
   <div class="top-actions">
-    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><span>Dark</span></button>
+    <button id="sampleTopBtn" type="button" aria-label="Try a sample video, made on your device"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Sample</span></button>
     <button id="openBtn" type="button" aria-label="Open video, audio or images">Open</button>
+    <button id="themeBtn" type="button" aria-pressed="false" aria-label="Switch to dark theme"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg><span>Dark</span></button>
     <button class="go" id="exportTopBtn" type="button">Export</button>
   </div>
 </header>
@@ -523,9 +615,10 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
       <button type="button" data-tab="colour" data-title="Colour" data-desc="One-tap looks, or fine-tune brightness, contrast and warmth."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="13.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>Colour</button>
       <button type="button" data-tab="resize" data-title="Resize" data-desc="Fit your video for Reels, Shorts, TikTok or YouTube."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>Resize</button>
       <button type="button" data-tab="broll" data-title="B-roll" data-desc="Get stock search words from your script and overlay B-roll."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg>B-roll</button>
-      <button type="button" data-tab="story" data-title="Storyboard" data-desc="Turn your script into scenes, shots and captions."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="13" y="4" width="7.5" height="7" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7" rx="1.5"/><rect x="13" y="13" width="7.5" height="7" rx="1.5"/></svg>Storyboard</button>
+      <button type="button" data-tab="story" data-title="Storyboard" data-desc="Turn your script into scenes, shots and captions."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="13" y="4" width="7.5" height="7" rx="1.5"/><rect x="3.5" y="13" width="7.5" height="7" rx="1.5"/><rect x="13" y="13" width="7.5" height="7" rx="1.5"/></svg>Story</button>
       <button type="button" data-tab="files" data-title="Files" data-desc="Your media, organised. Files stay on your device — nothing is uploaded."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9v8A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17V6.5z"/></svg>Files</button>
       <button type="button" data-tab="templates" data-title="Templates" data-desc="One-tap looks for Shorts, YouTube, product ads and podcast clips."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5V20"/></svg>Templates</button>
+      <button type="button" data-tab="export" data-title="Export" data-desc="Free, no watermark. Your video is made on this device."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4.5 19.5h15"/></svg>Export</button>
     </nav>
 
     <section class="stage-area" aria-label="Preview">
@@ -535,7 +628,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
           <div class="big">Drop your video here</div>
           <button type="button" class="primary" id="uploadBtn">Upload video</button>
           <button type="button" class="sample-btn" id="sampleBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Try a sample video (made on your device)</span></button>
-          <div class="sub">Free · No sign-up · No watermark<br>Files stay on your device</div>
+          <div class="sub">Free · No sign-up · No watermark<span class="sub-sep"> · </span><br>Files stay on your device</div>
         </div>
       </div>
       <div class="transport">
@@ -543,16 +636,17 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--fs-1);back
         <button id="playBtn" class="primary" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Play</span></button>
         <span class="time" id="timeLabel">00:00.0 / 00:10.0</span>
         <button id="frameBtn" type="button">Save frame</button>
-        <button id="undoBtn" type="button" disabled aria-label="Undo last change"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6 4.5 10l4 4"/><path d="M4.5 10H15a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>
-        <button id="redoBtn" type="button" disabled aria-label="Redo change"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.5 6 4 4-4 4"/><path d="M19.5 10H9a5 5 0 0 0 0 10h3"/></svg><span>Redo</span></button>
-        <button id="shortcutsBtn" type="button" aria-label="Show keyboard shortcuts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17.5 10h.01M7 14h10"/></svg><span>Shortcuts</span></button>
       </div>
       <div id="status" role="status" aria-live="polite"></div>
     </section>
 
-    <aside class="settings panel-card-wrap" aria-label="Tool settings">
+    <aside class="settings" aria-label="Tool settings">
+      <div class="sheet-handle" aria-hidden="true"></div>
       <div id="toolIntro">
-        <h2 id="toolTitle">Edit</h2>
+        <div class="tool-intro-row">
+          <h2 id="toolTitle">Edit</h2>
+          <a id="toolGuideLink" href="assets/tools/video-editor/">Tool guide</a>
+        </div>
         <p id="toolDesc">Trim the start and end, change speed, then export. Drag the purple handles on the timeline below.</p>
       </div>
     <div class="panel active" id="panel-edit">
@@ -890,14 +984,15 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
   </div>
 </div>
 
-<div class="below">
-<section class="panel-card section" id="tools" aria-labelledby="toolsTitle">
-  <div class="section-head">
-  <h2 id="toolsTitle">All 15 tools, free for everyone</h2>
-  <p>Use the full editor above, or open one tool on its own link if you only need one job done.
-  Everything runs in your browser — no account, no payment, no API key, no upload.</p>
-  </div>
-  <div class="tools" id="toolGrid">
+</main>
+<dialog class="app-dialog dialog-wide" id="toolsDialog" aria-labelledby="toolsTitle">
+  <div class="dialog-body">
+    <div class="dialog-head">
+      <h2 id="toolsTitle">All 15 tools, free for everyone</h2>
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="dialog-intro">Open any tool in the editor. Everything runs in your browser — no account, no payment, no upload, no watermark.</p>
+    <div class="tools" id="toolGrid">
       <a href="#/tool/video-editor" aria-label="Open the free Video editing tool"><span class="num">01</span><h3>Video editing</h3><p>Trim, speed and fit your clip, then preview every change live.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
       <a href="#/tool/auto-cut" aria-label="Open the free Auto-cut silences tool"><span class="num">02</span><h3>Auto-cut silences</h3><p>Remove silent gaps automatically for instant jump cuts.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
       <a href="#/tool/captions" aria-label="Open the free Caption generator tool"><span class="num">03</span><h3>Caption generator</h3><p>Add stylish captions and burn them into your video.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
@@ -914,13 +1009,36 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <a href="#/tool/templates" aria-label="Open the free Video templates tool"><span class="num">14</span><h3>Video templates</h3><p>One-tap looks for Shorts, YouTube, product ads and podcast clips.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
       <a href="#/tool/export" aria-label="Open the free Export tool"><span class="num">15</span><h3>Export</h3><p>Video with no watermark, plus SRT, thumbnail PNG and project JSON.</p><span class="open">Open tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></span></a>
     </div>
-</section>
-<section class="panel-card section" id="before-after" aria-labelledby="baTitle">
-  <div class="section-head">
-  <h2 id="baTitle">Before / after — see what each tool does</h2>
-  <p>Drag the slider to compare. This is a drawn demo scene, not a real video — open the matching tool or try the sample video to see it on a real clip.</p>
+    <h3 class="dialog-sub">Tool guide pages</h3>
+    <p class="dialog-intro">Each tool also has its own guide page with steps and answers.</p>
+    <ul class="tool-pages" id="toolPageList">
+    <li><a href="assets/tools/video-editor/">Video editor <span class="mono">/tools/video-editor/</span></a></li>
+    <li><a href="assets/tools/auto-cut/">Auto-cut silences <span class="mono">/tools/auto-cut/</span></a></li>
+    <li><a href="assets/tools/captions/">Caption generator <span class="mono">/tools/captions/</span></a></li>
+    <li><a href="assets/tools/b-roll-finder/">B-roll finder <span class="mono">/tools/b-roll-finder/</span></a></li>
+    <li><a href="assets/tools/video-effects/">Video effects <span class="mono">/tools/video-effects/</span></a></li>
+    <li><a href="assets/tools/colour-grading/">Colour grading <span class="mono">/tools/colour-grading/</span></a></li>
+    <li><a href="assets/tools/voiceover/">Voiceover preview <span class="mono">/tools/voiceover/</span></a></li>
+    <li><a href="assets/tools/video-resize/">Video resize <span class="mono">/tools/video-resize/</span></a></li>
+    <li><a href="assets/tools/subtitles/">SRT subtitles <span class="mono">/tools/subtitles/</span></a></li>
+    <li><a href="assets/tools/storyboard/">Storyboard <span class="mono">/tools/storyboard/</span></a></li>
+    <li><a href="assets/tools/media-organizer/">Media organizer <span class="mono">/tools/media-organizer/</span></a></li>
+    <li><a href="assets/tools/motion-titles/">Motion titles <span class="mono">/tools/motion-titles/</span></a></li>
+    <li><a href="assets/tools/audio-cleanup/">Audio cleanup <span class="mono">/tools/audio-cleanup/</span></a></li>
+    <li><a href="assets/tools/templates/">Templates &amp; presets <span class="mono">/tools/templates/</span></a></li>
+    <li><a href="assets/tools/export/">Export, no watermark <span class="mono">/tools/export/</span></a></li>
+  </ul>
+    <p class="small">Publish files: <a href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHVybHNldCB4bWxucz0iaHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvPC9sb2M+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4xLjA8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvdmlkZW8tZWRpdG9yLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvYXV0by1jdXQvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9jYXB0aW9ucy88L2xvYz48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzL2Itcm9sbC1maW5kZXIvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92aWRlby1lZmZlY3RzLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvY29sb3VyLWdyYWRpbmcvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92b2ljZW92ZXIvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92aWRlby1yZXNpemUvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9zdWJ0aXRsZXMvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9zdG9yeWJvYXJkLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvbWVkaWEtb3JnYW5pemVyLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvbW90aW9uLXRpdGxlcy88L2xvYz48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzL2F1ZGlvLWNsZWFudXAvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy90ZW1wbGF0ZXMvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9leHBvcnQvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KPC91cmxzZXQ+Cg==" download>sitemap.xml</a> · <a href="data:text/plain;base64,VXNlci1hZ2VudDogKgpBbGxvdzogLwpTaXRlbWFwOiBodHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3NpdGVtYXAueG1sCg==" download>robots.txt</a></p>
   </div>
-  <div class="ba-wrap">
+</dialog>
+<dialog class="app-dialog dialog-wide" id="baDialog" aria-labelledby="baTitle">
+  <div class="dialog-body">
+    <div class="dialog-head">
+      <h2 id="baTitle">Before / after — see what each tool does</h2>
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p class="dialog-intro">Drag the slider to compare. This is a drawn demo scene, not a real video — open the matching tool or try the sample video to see it on a real clip.</p>
+    <div class="ba-wrap">
     <div>
       <div class="ba-stage" id="baStage">
         <div class="ba-layer ba-before" aria-hidden="true">
@@ -952,125 +1070,21 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <p><a href="#/tool/captions" id="baToolLink">Open the Caption generator tool</a></p>
     </div>
   </div>
-</section>
-<section class="panel-card section" id="tool-pages" aria-labelledby="toolPagesTitle">
-  <div class="section-head">
-  <h2 id="toolPagesTitle">One page per tool — ready to publish</h2>
-  <p>Each tool also has its own static guide page with a unique title, steps and FAQ, linking straight into that tool in the editor. They are prepared in the publish folder (<span class="mono">assets/tools/</span>); on the public site they live under <span class="mono">/tools/</span> so search engines can rank each tool on its own.</p>
   </div>
-  <ul class="tool-pages" id="toolPageList">
-    <li><a href="assets/tools/video-editor/">Video editor <span class="mono">/tools/video-editor/</span></a></li>
-    <li><a href="assets/tools/auto-cut/">Auto-cut silences <span class="mono">/tools/auto-cut/</span></a></li>
-    <li><a href="assets/tools/captions/">Caption generator <span class="mono">/tools/captions/</span></a></li>
-    <li><a href="assets/tools/b-roll-finder/">B-roll finder <span class="mono">/tools/b-roll-finder/</span></a></li>
-    <li><a href="assets/tools/video-effects/">Video effects <span class="mono">/tools/video-effects/</span></a></li>
-    <li><a href="assets/tools/colour-grading/">Colour grading <span class="mono">/tools/colour-grading/</span></a></li>
-    <li><a href="assets/tools/voiceover/">Voiceover preview <span class="mono">/tools/voiceover/</span></a></li>
-    <li><a href="assets/tools/video-resize/">Video resize <span class="mono">/tools/video-resize/</span></a></li>
-    <li><a href="assets/tools/subtitles/">SRT subtitles <span class="mono">/tools/subtitles/</span></a></li>
-    <li><a href="assets/tools/storyboard/">Storyboard <span class="mono">/tools/storyboard/</span></a></li>
-    <li><a href="assets/tools/media-organizer/">Media organizer <span class="mono">/tools/media-organizer/</span></a></li>
-    <li><a href="assets/tools/motion-titles/">Motion titles <span class="mono">/tools/motion-titles/</span></a></li>
-    <li><a href="assets/tools/audio-cleanup/">Audio cleanup <span class="mono">/tools/audio-cleanup/</span></a></li>
-    <li><a href="assets/tools/templates/">Templates &amp; presets <span class="mono">/tools/templates/</span></a></li>
-    <li><a href="assets/tools/export/">Export, no watermark <span class="mono">/tools/export/</span></a></li>
-  </ul>
-  <p class="small">Publish pack also includes <a href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHVybHNldCB4bWxucz0iaHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvPC9sb2M+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4xLjA8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvdmlkZW8tZWRpdG9yLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvYXV0by1jdXQvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9jYXB0aW9ucy88L2xvYz48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzL2Itcm9sbC1maW5kZXIvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92aWRlby1lZmZlY3RzLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvY29sb3VyLWdyYWRpbmcvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92b2ljZW92ZXIvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy92aWRlby1yZXNpemUvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9zdWJ0aXRsZXMvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9zdG9yeWJvYXJkLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvbWVkaWEtb3JnYW5pemVyLzwvbG9jPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuODwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vc2FhZC1raGFuLTAwMS5naXRodWIuaW8vZnJlZS12aWRlby1lZGl0b3IvdG9vbHMvbW90aW9uLXRpdGxlcy88L2xvYz48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3Rvb2xzL2F1ZGlvLWNsZWFudXAvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy90ZW1wbGF0ZXMvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9zYWFkLWtoYW4tMDAxLmdpdGh1Yi5pby9mcmVlLXZpZGVvLWVkaXRvci90b29scy9leHBvcnQvPC9sb2M+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KPC91cmxzZXQ+Cg==" download>sitemap.xml</a> (home + all 15 tool pages) and <a href="data:text/plain;base64,VXNlci1hZ2VudDogKgpBbGxvdzogLwpTaXRlbWFwOiBodHRwczovL3NhYWQta2hhbi0wMDEuZ2l0aHViLmlvL2ZyZWUtdmlkZW8tZWRpdG9yL3NpdGVtYXAueG1sCg==" download>robots.txt</a> — copy <span class="mono">assets/tools/</span> to <span class="mono">/tools/</span> and those two files to the site root when publishing.</p>
-</section>
-<section class="panel-card section" id="guides" aria-labelledby="guidesTitle">
-  <div class="section-head">
-  <h2 id="guidesTitle">Free online video tools — guides for every tool</h2>
-  <p>Each tool opens on its own link in the editor above. Read the short guide, then tap
-  “Open this tool” to use it on your clip — free, no sign-up, no watermark, nothing uploaded.</p>
-  </div>
-  <div class="guide-grid">
-<article class="tool-guide" id="guide-video-editor">
-<h3>Free online video editor — trim and speed up video</h3><p>Trim the start and end on the timeline, change playback speed from 0.5× to 2×, and preview every change live before you export.</p><ol><li>Upload a clip or try the sample video.</li><li>Drag the purple timeline handles to trim.</li><li>Pick a speed, then export with no watermark.</li></ol>
-<details><summary>Do I need to install anything?</summary><p>No. The editor runs in your browser tab and your file is never uploaded.</p></details>
-<div class="guide-links"><a href="#/tool/video-editor">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/auto-cut">Auto-cut silences</a><a href="#/tool/video-resize">Resize video</a></div></article>
-<article class="tool-guide" id="guide-auto-cut">
-<h3>Remove silence from video online free — auto-cut jump cuts</h3><p>Auto-cut scans your clip's audio, finds silent gaps, and skips them in preview and export, so a talking video becomes tight jump cuts without manual cutting.</p><ol><li>Open a video or audio file.</li><li>Tap Find silences and check the gaps found.</li><li>Keep Skip silent parts on and export.</li></ol>
-<details><summary>Why did it find no silences?</summary><p>Try a higher dB number, for example -30 instead of -38, if the speech is quiet. Some phone codecs cannot be scanned in a browser; the tool says so honestly.</p></details>
-<div class="guide-links"><a href="#/tool/auto-cut">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/captions">Caption generator</a><a href="#/tool/audio-cleanup">Audio cleanup</a></div></article>
-<article class="tool-guide" id="guide-captions">
-<h3>Caption generator free — burn captions into video</h3><p>Add caption lines with start and end seconds, style them bold yellow, lime or classic white, and burn them into the export so people can watch with sound off.</p><ol><li>Type a line and its seconds, or dictate it.</li><li>Pick a caption preset in Templates.</li><li>Export — captions are burned in.</li></ol>
-<details><summary>Can captions be made from my script?</summary><p>Yes. Write the script in Storyboard and tap Make captions from script; lines are spread across your trim and you can adjust each one.</p></details>
-<div class="guide-links"><a href="#/tool/captions">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/subtitles">SRT subtitles</a><a href="#/tool/motion-titles">Motion titles</a></div></article>
-<article class="tool-guide" id="guide-b-roll-finder">
-<h3>B-roll finder — stock search words from your script</h3><p>Turn your script or captions into exact search phrases for free stock sites like Pexels and Pixabay, then overlay the clip you download as a full-screen cutaway or corner window.</p><ol><li>Write your script in Storyboard.</li><li>Tap Suggest B-roll and copy a phrase.</li><li>Download a clip, add it here, set its seconds.</li></ol>
-<details><summary>Does it download stock video for me?</summary><p>No — it gives you the search words. You download from the stock site yourself, so you see the licence terms before using a clip.</p></details>
-<div class="guide-links"><a href="#/tool/b-roll-finder">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/storyboard">Storyboard generator</a><a href="#/tool/media-organizer">Media organizer</a></div></article>
-<article class="tool-guide" id="guide-video-effects">
-<h3>Video effects online — fade, zoom and slide transitions</h3><p>Add a fade, zoom-in or slide-up opening, a slow Ken Burns zoom through the clip, and a fade out at the end, all previewed live.</p><ol><li>Open Effects and pick a transition.</li><li>Set its length in seconds.</li><li>Turn on slow zoom for photos and still shots.</li></ol>
-<details><summary>Do effects work on photos?</summary><p>Yes. Open an image, set how long it shows with trim, and the zoom and transitions apply the same way.</p></details>
-<div class="guide-links"><a href="#/tool/video-effects">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/colour-grading">Colour grading</a><a href="#/tool/templates">Video templates</a></div></article>
-<article class="tool-guide" id="guide-colour-grading">
-<h3>Colour grading online free — cinematic video looks</h3><p>One-tap looks (Vivid, Cinematic, Warm, Cool, Black &amp; white, Vintage) plus brightness, contrast, saturation, hue, warmth and vignette sliders for fine control.</p><ol><li>Pick a look to start.</li><li>Fine-tune with the sliders.</li><li>Reset colour any time to compare.</li></ol>
-<details><summary>Will grading slow my phone down?</summary><p>The preview is a live canvas filter and export records in real time; trimming long 4K clips first keeps it smooth.</p></details>
-<div class="guide-links"><a href="#/tool/colour-grading">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/video-effects">Video effects</a><a href="#/tool/templates">Video templates</a></div></article>
-<article class="tool-guide" id="guide-voiceover">
-<h3>Voiceover preview — hear your script in device voices</h3><p>Type a script and hear it spoken in your device's voices, with language filter, speed and pitch control, to rehearse timing before you record.</p><ol><li>Type the voiceover script.</li><li>Pick a voice and language.</li><li>Tap Speak preview and adjust speed.</li></ol>
-<details><summary>Can the voice be recorded into my export?</summary><p>Browsers do not let pages record this voice. Use it to rehearse, then record your own voice and add it as a file.</p></details>
-<div class="guide-links"><a href="#/tool/voiceover">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/audio-cleanup">Audio cleanup</a><a href="#/tool/storyboard">Storyboard generator</a></div></article>
-<article class="tool-guide" id="guide-video-resize">
-<h3>Resize video for Reels, Shorts and TikTok online</h3><p>Fit any clip to 9:16 for Reels, Shorts and TikTok, 16:9 for YouTube, 1:1 square or 4:5 feed — fill the screen with a crop, or fit the whole video over a blurred background.</p><ol><li>Pick the size for your platform.</li><li>Choose Fill or Fit (blur background).</li><li>Export at the new size.</li></ol>
-<details><summary>Which size for TikTok, Reels and Shorts?</summary><p>All three are 9:16 vertical. The platform presets in Templates set size, captions and export quality in one tap.</p></details>
-<div class="guide-links"><a href="#/tool/video-resize">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/templates">Platform presets</a><a href="#/tool/captions">Caption generator</a></div></article>
-<article class="tool-guide" id="guide-subtitles">
-<h3>SRT subtitle maker — download and import subtitles</h3><p>The same caption lines can be downloaded as an SRT file for YouTube, or you can import an existing SRT and burn it into the video instead.</p><ol><li>Add or import caption lines.</li><li>Tap Download SRT.</li><li>Upload the SRT with your video on YouTube.</li></ol>
-<details><summary>Burned captions or SRT — which is better?</summary><p>Burned captions show everywhere, including muted feeds. SRT lets viewers toggle languages on YouTube. You can do both from the same lines.</p></details>
-<div class="guide-links"><a href="#/tool/subtitles">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/captions">Caption generator</a><a href="#/tool/export">Export</a></div></article>
-<article class="tool-guide" id="guide-storyboard">
-<h3>Storyboard generator — script to scenes and shots</h3><p>Paste a script and get scenes with shot types, spoken timings, visual ideas and on-screen text, ready to film in order or download as text.</p><ol><li>Write one sentence per scene.</li><li>Tap Make storyboard.</li><li>Film in order, or make captions from the same script.</li></ol>
-<details><summary>How are scene times worked out?</summary><p>From word count at a normal speaking pace — a planning estimate you can adjust while filming.</p></details>
-<div class="guide-links"><a href="#/tool/storyboard">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/b-roll-finder">B-roll finder</a><a href="#/tool/voiceover">Voiceover preview</a></div></article>
-<article class="tool-guide" id="guide-media-organizer">
-<h3>Media organizer — sort, tag and rename footage</h3><p>Keep every clip, photo and audio file in one list: rename, tag, set the main clip and B-roll, sort by name, type or size, and download a CSV file list.</p><ol><li>Add your files.</li><li>Rename and tag each one.</li><li>Set main clip and B-roll with one tap.</li></ol>
-<details><summary>Are my files stored online?</summary><p>No. Files live only in this browser tab; auto-save keeps settings only, never media. Re-add files after a reload.</p></details>
-<div class="guide-links"><a href="#/tool/media-organizer">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/b-roll-finder">B-roll finder</a><a href="#/tool/export">Export</a></div></article>
-<article class="tool-guide" id="guide-motion-titles">
-<h3>Motion titles and lower thirds — animated text on video</h3><p>Add a bold hook title, a name-bar lower third or a center title with slide, fade or pop animation, timed to appear and hide when you choose.</p><ol><li>Type the big title and small line.</li><li>Pick style and animation.</li><li>Set show/hide seconds and colour.</li></ol>
-<details><summary>How long should a hook title stay?</summary><p>Two to four seconds is usually enough to read; set Hide at so it leaves before your main point.</p></details>
-<div class="guide-links"><a href="#/tool/motion-titles">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/captions">Caption generator</a><a href="#/tool/templates">Video templates</a></div></article>
-<article class="tool-guide" id="guide-audio-cleanup">
-<h3>Audio cleanup online — noise gate and volume levelling</h3><p>Push down quiet background hiss with a noise gate, even out loud and quiet parts with a compressor, and set overall volume or mute before export.</p><ol><li>Turn on the noise gate for hissy rooms.</li><li>Keep the compressor on for even levels.</li><li>Preview, then export with cleaned audio.</li></ol>
-<details><summary>What gate level should I use?</summary><p>Start at 0.030 and raise it until hiss drops between words; too high can clip soft speech, so preview first.</p></details>
-<div class="guide-links"><a href="#/tool/audio-cleanup">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/auto-cut">Auto-cut silences</a><a href="#/tool/voiceover">Voiceover preview</a></div></article>
-<article class="tool-guide" id="guide-templates">
-<h3>Free video templates and platform presets</h3><p>One-tap platform presets for TikTok, Reels, Shorts, YouTube, feed and square posts set size, captions and export quality; look templates add colour and title style.</p><ol><li>Open Templates and tap your platform.</li><li>Adjust captions or colour if you like.</li><li>Export — presets never change your words or files.</li></ol>
-<details><summary>Do presets change my video content?</summary><p>No. They only change settings: size, fit, caption style, title style, colour look and export quality.</p></details>
-<div class="guide-links"><a href="#/tool/templates">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/video-resize">Resize video</a><a href="#/tool/export">Export</a></div></article>
-<article class="tool-guide" id="guide-export">
-<h3>Export video free with no watermark — MP4 or WebM</h3><p>Export records your edit in real time with trim, auto-cut skips, titles, burned captions, colour, zoom, B-roll and cleaned audio included, with progress and cancel.</p><ol><li>Pick an export preset: fast, balanced or high.</li><li>Tap Export and keep the tab visible.</li><li>Download the finished file — no watermark.</li></ol>
-<details><summary>MP4 or WebM?</summary><p>Chrome and Edge usually export MP4; other browsers export WebM, which YouTube accepts. The Export tab tells you before you start.</p></details>
-<div class="guide-links"><a href="#/tool/export">Open this tool <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h15M14 6l6 6-6 6"/></svg></a><a href="#/tool/subtitles">SRT subtitles</a><a href="#/tool/video-editor">Video editor</a></div></article>
-  </div>
-</section>
-<section class="panel-card section" id="how" aria-labelledby="howTitle">
-  <div class="section-head">
-    <h2 id="howTitle">How to edit a video free online</h2>
-    <p>No install and no account. The whole edit happens on your device, so it works with private footage too.</p>
-  </div>
-  <div class="steps-grid">
-    <article class="step"><div class="n" aria-hidden="true">1</div>
-      <h3>Open your clip</h3>
-      <p>Tap “Upload video”, or drag files onto the preview. A demo scene is loaded first so you can test every tool.</p></article>
-    <article class="step"><div class="n" aria-hidden="true">2</div>
-      <h3>Edit with any tool</h3>
-      <p>Trim, <a href="#/tool/auto-cut">auto-cut silences</a>, add <a href="#/tool/captions">captions</a>,
-      <a href="#/tool/video-resize">resize for Shorts or YouTube</a>, grade colour and add motion titles.</p></article>
-    <article class="step"><div class="n" aria-hidden="true">3</div>
-      <h3>Export, no watermark</h3>
-      <p>Export the video, an <a href="#/tool/subtitles">SRT subtitle file</a>, a thumbnail PNG or your project JSON. Free, with nothing stamped on it.</p></article>
-  </div>
-</section>
-
-<section class="panel-card section" id="faq" aria-labelledby="faqTitle">
-  <div class="section-head">
-    <h2 id="faqTitle">Free video editor — questions</h2>
-    <p>Straight answers, including the honest browser limits.</p>
-  </div>
-  <details><summary>Is this video editor really free with no watermark?</summary>
+</dialog>
+<dialog class="app-dialog " id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dialog-body">
+    <div class="dialog-head">
+      <h2 id="helpTitle">Help</h2>
+      <button type="button" class="icon-btn dialog-close" data-close-dialog aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <ol class="how-steps">
+      <li><b>1 · Open your clip</b><span>Tap Upload video, drag files onto the preview, or try the sample.</span></li>
+      <li><b>2 · Edit with any tool</b><span>Trim, auto-cut silences, add captions, resize, grade colour, add titles.</span></li>
+      <li><b>3 · Export, no watermark</b><span>Video, SRT subtitles, thumbnail PNG or project JSON — free.</span></li>
+    </ol>
+    <h3 class="dialog-sub" id="faqTitle">Questions</h3>
+    <details><summary>Is this video editor really free with no watermark?</summary>
     <p>Yes. All 15 tools are free, there is no sign-up, and exports have no watermark. There is no paid plan locking the tools.</p></details>
   <details><summary>Are my videos uploaded to a server?</summary>
     <p>No. Files are read and edited locally in your browser tab. Nothing is uploaded, and there are no accounts, trackers or external scripts.</p></details>
@@ -1086,15 +1100,11 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
     <p>Settings, captions and your script auto-save in this browser on your device only, and undo/redo covers mistakes. After a reload — or if the tab crashed — the editor asks before restoring, and you can download the auto-save as a project JSON instead. Media files are never saved or uploaded, so re-add them after restoring. You can also download/import the whole project as JSON in the Files tab, and clear the auto-save there.</p></details>
   <details><summary>What format does the export use, MP4 or WebM?</summary>
     <p>It depends on your browser. Chrome and Edge usually export MP4; other browsers export WebM, which YouTube and most editors accept. The Export tab tells you before you start.</p></details>
-</section>
-
-<section class="panel-card section" aria-labelledby="trustTitle">
-  <h2 id="trustTitle">Self-test, security &amp; deployment</h2>
-  <p class="small">Run the built-in test any time. It checks this browser and every tool's logic on the spot — nothing leaves your device.</p>
-  <div class="chips"><button type="button" class="primary" id="selfTestBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Run full self-test</span></button></div>
-  <div id="selfTestOut" aria-live="polite"></div>
-
-  <details>
+    <h3 class="dialog-sub" id="trustTitle">Security, privacy &amp; self-test</h3>
+    <p class="dialog-intro">Run the built-in test any time. It checks this browser and every tool's logic on the spot — nothing leaves your device.</p>
+    <div class="chips"><button type="button" class="primary" id="selfTestBtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg><span>Run full self-test</span></button></div>
+    <div id="selfTestOut" aria-live="polite"></div>
+    <details>
     <summary>Security &amp; privacy (how this app protects you)</summary>
     <ul>
       <li><b>No upload, ever.</b> Files are read locally in your browser tab. There is no server, account, analytics, tracker, ad, API key or external script/font.</li>
@@ -1106,97 +1116,7 @@ Changes auto-save on this device (settings only, never your media files); <kbd>C
       <li><b>Honest limits:</b> a browser tab cannot do server-grade virus scanning — only open media files from people you trust, as with any app.</li>
     </ul>
   </details>
-
-  <details>
-    <summary>Deployment checklist (free static hosting)</summary>
-    <p>This is one static HTML file with no backend, environment variables or secrets, made for free hosting on <b>GitHub Pages</b> (also Netlify, Vercel or Cloudflare Pages), or opened directly as a file. The canonical, Open Graph and structured-data URLs point to <span class="mono">https://saad-khan-001.github.io/free-video-editor/</span> — if the site moves to a custom domain, update those URLs in the page head.</p>
-    <ul>
-      <li><b>SEO already in this page:</b> keyword title + meta description, canonical URL, robots meta, Open Graph + Twitter cards, one H1, semantic sections, crawlable links to all 15 tool deep links, and WebApplication + FAQ structured data (JSON-LD) matching the visible FAQ. No external fonts or scripts, so it loads fast.</li>
-      <li><b>Publish pack is prepared:</b> 15 static tool pages in <span class="mono">assets/tools/&lt;slug&gt;/index.html</span> (plus a tools index), <span class="mono">assets/sitemap.xml</span> and <span class="mono">assets/robots.txt</span>. When publishing, copy <span class="mono">assets/tools/</span> to <span class="mono">/tools/</span> in the repo and the sitemap/robots files to the repo root. Each tool page has a unique title, description, canonical, steps, FAQ and a link into its <span class="mono">#/tool/…</span> deep link. Their contents are:</li>
-    </ul>
-    <pre># robots.txt
-User-agent: *
-Allow: /
-Sitemap: https://saad-khan-001.github.io/free-video-editor/sitemap.xml</pre>
-    <pre>&lt;!-- sitemap.xml --&gt;
-&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/&lt;/loc&gt;&lt;changefreq&gt;weekly&lt;/changefreq&gt;&lt;priority&gt;1.0&lt;/priority&gt;&lt;/url&gt;
-&lt;/urlset&gt;</pre>
-    <ul>
-      <li><b>Note:</b> <span class="mono">#/tool/…</span> deep links and the guide sections on this page are one page to search engines (the part after # is not indexed separately), which is why the separate <span class="mono">/tools/</span> pages above now exist. The prepared sitemap already lists them — submit it in Search Console only after the pages are live at those URLs, so no sitemap URL 404s.</li>
-    </ul>
-    <pre>&lt;!-- Tool-page sitemap entries (already in assets/sitemap.xml; live once /tools/ is published) --&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-editor/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/auto-cut/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/captions/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/b-roll-finder/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-effects/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/colour-grading/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/voiceover/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/video-resize/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/subtitles/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/storyboard/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/media-organizer/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/motion-titles/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/audio-cleanup/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/templates/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;
-  &lt;url&gt;&lt;loc&gt;https://saad-khan-001.github.io/free-video-editor/tools/export/&lt;/loc&gt;&lt;changefreq&gt;monthly&lt;/changefreq&gt;&lt;priority&gt;0.8&lt;/priority&gt;&lt;/url&gt;</pre>
-    <ul>
-      <li><b>After publishing:</b> verify the site in Google Search Console, submit the sitemap, and request indexing for the home page. Add a 1200×630 <span class="mono">og-image.png</span> in the repo and an <span class="mono">og:image</span> meta tag for richer social shares.</li>
-    </ul>
-    <ul>
-      <li>Serve over <b>HTTPS</b> only (required for microphone dictation and some export features).</li>
-      <li>Add these security headers where the host allows (Netlify/Vercel/Cloudflare support a headers file; GitHub Pages does not set custom headers):</li>
-    </ul>
-    <pre>Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'
-X-Content-Type-Options: nosniff
-Referrer-Policy: no-referrer
-Permissions-Policy: microphone=(self), camera=(), geolocation=()
-Cross-Origin-Opener-Policy: same-origin</pre>
-    <ul>
-      <li><b>Cache/versioning:</b> give each release a new filename or query version (e.g. <span class="mono">index.html?v=2</span>) so users never get a stale mix.</li>
-      <li><b>Rollback:</b> keep the previous HTML file; rolling back is re-uploading that one file.</li>
-      <li><b>Before publishing:</b> run the self-test above in Chrome, Edge, Firefox and Safari; test one real phone video end-to-end (open → trim → captions → export → play the download).</li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>About, privacy &amp; terms</summary>
-    <p><b>About:</b> a free browser video editor with 15 tools — editing, auto-cut, captions, B-roll help, effects, colour grading, voiceover preview, resize, subtitles, storyboard, media organizer, motion titles, audio cleanup, templates and export. Each tool also opens on its own link (for example <span class="mono">#/tool/captions</span>) for people who need only one job.</p>
-    <p><b>Privacy:</b> your media never leaves your device. Settings auto-save in your browser's local storage on your device only (clearable in the Files tab); media files are not stored. There is no account, no upload, no analytics and no tracking in this app. If ads or analytics are added later on a public website, this section and a cookie/consent notice must be updated first, and the editor core must stay usable without them.</p>
-    <p><b>Terms (plain words):</b> use it free for personal and commercial videos. You are responsible for having rights to the media, music, fonts and stock clips you use, and for checking exports before publishing. The tool is provided as-is, with no guarantee that every codec or browser feature works everywhere — honest limits are shown in the app.</p>
-  </details>
-
-  <details>
-    <summary>Earning from traffic — honest monetization plan</summary>
-    <ul>
-      <li><b>Keep the core free:</b> no watermark, no sign-up wall. Trust and repeat visitors are the traffic asset.</li>
-      <li><b>Google AdSense</b> (after public deployment on your own domain): apply only with real original content pages around the tools (guides per tool), privacy policy, about and contact pages. Place at most 1–2 clearly separated ad units outside the editor controls so nobody clicks by accident. <b>Never click your own ads</b> and never ask others to — that bans the account.</li>
-      <li><b>No fake ads:</b> until a real ad network approves the site, show no ad-looking boxes. A reserved slot is marked in the page code as a comment only.</li>
-      <li><b>Affiliates:</b> only tools you truly use (stock sites, hosting, microphones), always labelled “affiliate link — I may earn a commission”, never disguised as a download button.</li>
-      <li><b>Donations / support:</b> a voluntary “Support this free tool” link (for example Ko-fi or Buy Me a Coffee) once a payout route works in your country; verify payout eligibility first.</li>
-      <li><b>Later, optional:</b> paid extras must be genuinely extra (batch export, brand kits) — never lock the 15 free tools behind payment after promising free.</li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>Traffic plan — getting people to each tool</summary>
-    <ul>
-      <li><b>One search page per tool:</b> publish a short guide page for each tool targeting its keyword — “remove silence from video online free”, “caption generator free no watermark”, “resize video for reels online”, “SRT subtitle maker”, “storyboard generator from script” — each linking straight to that tool's deep link.</li>
-      <li><b>Demo Shorts/Reels:</b> 20-second before/after clips per tool (silence auto-cut is the strongest hook), posted on YouTube Shorts, TikTok, Instagram and Pinterest with the tool link.</li>
-      <li><b>Pinterest:</b> one pin per tool guide, same system as the budgeting pins — problem title, simple visual, link to the tool page.</li>
-      <li><b>Launch:</b> Product Hunt and relevant free-tool directories once the public site and guides are live; answer comments honestly about browser limits.</li>
-      <li><b>SEO basics:</b> unique title + description per guide page, fast static hosting, HTTPS, sitemap, and internal links between related tools (captions ↔ subtitles ↔ auto-cut).</li>
-      <li><b>Measure:</b> add privacy-respecting analytics only after updating the privacy section; track which single-tool pages bring visitors, then make more guides like those.</li>
-    </ul>
-  </details>
-
-  <!-- Reserved ad slot (inactive): when AdSense is approved on the public site,
-       place ONE clearly separated ad unit here, below the editor — never over
-       controls, never disguised as a button. No ads run in this build. -->
-
-  <details id="shortcutsDetails">
+    <details id="shortcutsDetails">
     <summary>Keyboard shortcuts</summary>
     <ul>
       <li><kbd>Space</kbd> or <kbd>K</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> back / forward 2 seconds (<kbd>Shift</kbd> = 5 seconds) · <kbd>J</kbd>/<kbd>L</kbd> back / forward 5 seconds</li>
@@ -1207,26 +1127,17 @@ Cross-Origin-Opener-Policy: same-origin</pre>
       <li>Shortcuts pause while you are typing in a box, so your text editing keys keep working.</li>
     </ul>
   </details>
-</section>
-</div>
-</main>
+  </div>
+</dialog>
 <footer>
-  <p><strong>Free Video Editor</strong> — editing, auto-cut, captions, subtitles, B-roll help, effects,
-  colour grading, voiceover preview, resizing, storyboard, media organizer, motion titles, audio cleanup,
-  templates and export. Free for everyone, on your device, with no watermark.</p>
-  <nav aria-label="Popular tools">
-    <a href="#/tool/auto-cut">Auto-cut silences</a>
-    <a href="#/tool/captions">Caption generator</a>
-    <a href="#/tool/subtitles">SRT subtitles</a>
-    <a href="#/tool/video-resize">Resize for Reels &amp; Shorts</a>
-    <a href="#/tool/colour-grading">Colour grading</a>
-    <a href="#/tool/storyboard">Storyboard generator</a>
-    <a href="#tools">All 15 tools</a>
-    <a href="#guides">Tool guides</a>
-    <a href="#faq">FAQ</a>
+  <p class="foot-note"><strong>Free Video Editor</strong> · No watermark · Files stay on your device</p>
+  <nav aria-label="More">
+    <button type="button" class="foot-link" data-open-dialog="toolsDialog">All 15 tools</button>
+    <button type="button" class="foot-link foot-wide-only" data-open-dialog="baDialog">Before / after</button>
+    <a class="foot-link" href="assets/tools/">Tool guides</a>
+    <button type="button" class="foot-link" data-open-dialog="helpDialog">Help &amp; FAQ</button>
+    <button class="foot-link" id="shortcutsBtn" type="button" aria-label="Show keyboard shortcuts"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M17.5 10h.01M7 14h10"/></svg><span>Shortcuts</span></button>
   </nav>
-  <p class="small">Your media never leaves your device. You are responsible for having rights to the media,
-  music and stock clips you use, and for checking exports before publishing.</p>
 </footer>
 
 <div id="toolToast" aria-hidden="true"></div>
@@ -1338,6 +1249,8 @@ var TAB_SLUG={edit:"video-editor",autocut:"auto-cut",captions:"captions",
   colour:"colour-grading",resize:"video-resize",broll:"b-roll-finder",
   story:"storyboard",files:"media-organizer",templates:"templates",export:"export"};
 var currentToolSlug=null,toastTimer=null,suppressHashChange=false;
+function setGuideLink(slug){var a=$("toolGuideLink");
+  if(a&&slug)a.href="assets/tools/"+slug+"/"}
 function toolBySlug(slug){return TOOLS.filter(function(t){return t[4]===slug})[0]||null}
 function toolLabel(tool){
   var h=document.querySelector('#toolGrid a[href="#/tool/'+tool[4]+'"] h3');
@@ -1357,19 +1270,16 @@ function setToolHash(slug){
   if(window.location.hash===target)return;
   try{history.pushState(null,"",target)}
   catch(e){suppressHashChange=true;window.location.hash=target}}
-function scrollToEditor(instant){
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Desktop: the whole editor. Mobile: the settings panel, where the
-     opened tool's controls are — scrolling only to the preview would
-     again look like the tap did nothing. */
-  var target=window.innerWidth<=920?document.querySelector(".settings"):$("editor");
-  if(!target)return;
-  requestAnimationFrame(function(){
-    target.scrollIntoView({behavior:(instant||reduce)?"auto":"smooth",block:"start"})})}
+function scrollToEditor(){
+  /* The editor is a full-screen app: the page never scrolls. Opening a
+     tool just returns its settings panel (the mobile bottom sheet) to
+     the top so the first controls are visible. */
+  var settings=document.querySelector(".settings");
+  if(settings)settings.scrollTop=0}
 function openTool(slug,opts){
   opts=opts||{};
   var tool=toolBySlug(slug);if(!tool)return false;
-  currentToolSlug=slug;
+  currentToolSlug=slug;setGuideLink(slug);
   showTab(tool[3]);
   var label=toolLabel(tool);
   $("toolTitle").textContent=label;
@@ -1385,7 +1295,7 @@ function openTool(slug,opts){
   return true}
 function syncTabRoute(tab){
   var slug=TAB_SLUG[tab];if(!slug)return;
-  currentToolSlug=slug;markSelectedTool(slug);setToolHash(slug)}
+  currentToolSlug=slug;setGuideLink(slug);markSelectedTool(slug);setToolHash(slug)}
 document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click",function(){showTab(b.dataset.tab);
     if(b.dataset.title){$("toolTitle").textContent=b.dataset.title;
@@ -1403,6 +1313,7 @@ document.addEventListener("click",function(e){
     (a.getAttribute("href")||"").indexOf("#/tool/")===0))a=a.parentNode;
   if(!a)return;
   e.preventDefault();
+  closeDialogs();
   openTool(a.getAttribute("href").slice(7),{scroll:true,announce:true})});
 /* ---------- UI icons: one outline family, 24 grid, 1.5 stroke, rounded.
    These are fixed strings only — user text is never inserted as HTML. ---------- */
@@ -1434,9 +1345,9 @@ $("themeBtn").addEventListener("click",function(){
 
 (function buildTools(){var g=$("toolGrid");if(g.children.length)return;
   TOOLS.forEach(function(t){var a=el("a");a.href="#/tool/"+t[4];
-    var head=el("b");var num=el("span","num",t[0]+" ");head.appendChild(num);
-    head.appendChild(document.createTextNode(t[1]));
-    a.appendChild(head);a.appendChild(document.createTextNode(t[2]));
+    a.appendChild(el("span","num",t[0]));
+    a.appendChild(el("h3",null,t[1]));
+    a.appendChild(el("p",null,t[2]));
     g.appendChild(a)})})();
 function setMetaDesc(text){var m=document.querySelector('meta[name="description"]');
   if(m)m.setAttribute("content",text)}
@@ -1449,8 +1360,12 @@ function applyRoute(opts){
       announce:!!opts.announce,updateHash:false}))return;
     /* Unknown tool slug: fall through to the plain editor below. */
   }else if(hash&&hash.indexOf("#/")!==0){
-    /* Plain in-page anchor (#tools, #faq): let the browser scroll
-       there and leave the currently open tool untouched. */
+    /* Legacy anchors from the old long page (#tools, #faq, #guides…)
+       open the matching dialog; the homepage itself is the app only. */
+    var dlg={"#tools":"toolsDialog","#tool-pages":"toolsDialog",
+      "#guides":"toolsDialog","#before-after":"baDialog",
+      "#faq":"helpDialog","#how":"helpDialog"}[hash];
+    if(dlg&&opts.announce)openDialog(dlg);
     return;
   }
   currentToolSlug=null;
@@ -2760,7 +2675,9 @@ function initHistoryAndAutosave(){
 
 /* ---------- keyboard ---------- */
 function showShortcuts(){var d=$("shortcutsDetails");
-  if(d){d.open=true;d.scrollIntoView({behavior:"auto",block:"start"})}}
+  openDialog("helpDialog");
+  if(d){d.open=true;
+    requestAnimationFrame(function(){d.scrollIntoView({behavior:"auto",block:"start"})})}}
 $("shortcutsBtn").addEventListener("click",showShortcuts);
 document.addEventListener("keydown",function(e){
   var tag=(e.target&&e.target.tagName)||"";
@@ -2793,6 +2710,21 @@ document.addEventListener("keydown",function(e){
   else if(key==="e"||key==="E")openTool("export",{scroll:true,announce:true});
   else if(key==="c"||key==="C")openTool("captions",{scroll:true,announce:true});
   else if(key==="?")showShortcuts()});
+
+/* ---------- dialogs (tools / before-after / help) + top-bar sample ---------- */
+function openDialog(id){var d=$(id);if(!d)return;
+  if(typeof d.showModal==="function"){if(!d.open)d.showModal()}
+  else d.setAttribute("open","")}
+function closeDialogs(){
+  document.querySelectorAll("dialog.app-dialog[open]").forEach(function(d){
+    if(typeof d.close==="function")d.close();else d.removeAttribute("open")})}
+document.querySelectorAll("[data-open-dialog]").forEach(function(b){
+  b.addEventListener("click",function(){openDialog(b.dataset.openDialog)})});
+document.querySelectorAll("[data-close-dialog]").forEach(function(b){
+  b.addEventListener("click",closeDialogs)});
+document.querySelectorAll("dialog.app-dialog").forEach(function(d){
+  d.addEventListener("click",function(e){if(e.target===d)closeDialogs()})});
+$("sampleTopBtn").addEventListener("click",function(){$("sampleBtn").click()});
 
 /* ---------- self-test ---------- */
 $("selfTestBtn").addEventListener("click",function(){
@@ -2871,12 +2803,11 @@ $("selfTestBtn").addEventListener("click",function(){
   check("Export format (MP4 or WebM)",function(){return !!pickMime()});
   check("Audio cleanup graph",function(){
     return (window.AudioContext||window.webkitAudioContext)?true:"WebAudio missing"});
-  check("15 tool guide sections with unique headings",function(){
-    var guides=document.querySelectorAll(".tool-guide"),seen={},ok=guides.length===15;
-    guides.forEach(function(gd){var h=gd.querySelector("h3");
-      if(!h||seen[h.textContent])ok=false;seen[h.textContent]=1;
-      if(!gd.querySelector('a[href^="#/tool/"]'))ok=false});
-    return ok});
+  check("Homepage is app only; guides on separate tool pages",function(){
+    return document.querySelectorAll(".tool-guide,.below").length===0&&
+      !!$("toolsDialog")&&!!$("helpDialog")&&
+      document.querySelectorAll("#toolPageList a").length===15&&
+      $("toolGuideLink").getAttribute("href").indexOf("assets/tools/")===0});
   check("Platform, caption and export presets",function(){
     return Object.keys(PRESETS).length===6&&!!PRESETS.tiktok&&!!PRESETS.reels&&
       !!PRESETS.shorts&&Object.keys(CAP_PRESETS).length===8&&
